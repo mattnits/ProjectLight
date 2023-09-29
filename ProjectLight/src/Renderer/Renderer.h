@@ -1,0 +1,21 @@
+#pragma once
+#include <glm/fwd.hpp>
+
+class VertexArray;
+class Shader;
+
+class Renderer {
+    public:
+        static void CreateRenderer(glm::mat4 ProjectionMatrix);
+        static void DestroyRenderer();
+        static void SetClearColour(const glm::vec4& color);
+		static void Clear();
+        static void Render(Shader* shader, unsigned int vertexArray);
+        static void RenderBuffer(Shader* shader, VertexArray* va);
+
+        static glm::mat4 GetModelViewMatrix();
+
+        static glm::mat4 ProjectionMatrix;
+        static glm::mat4 ViewMatrix;
+        static glm::mat4 ModelMatrix;
+};

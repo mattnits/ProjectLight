@@ -141,6 +141,7 @@
     <ClCompile Include="src\Events\Events.cpp" />
     <ClCompile Include="src\Logs\Logs.cpp" />
     <ClCompile Include="src\OpenGL\VertexArray.cpp" />
+    <ClCompile Include="src\Renderer\Renderer.cpp" />
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
@@ -151,6 +152,7 @@
     <ClInclude Include="src\Events\Events.h" />
     <ClInclude Include="src\Logs\Logs.h" />
     <ClInclude Include="src\OpenGL\VertexArray.h" />
+    <ClInclude Include="src\Renderer\Renderer.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Window\ProjectWindow.h" />
   </ItemGroup>

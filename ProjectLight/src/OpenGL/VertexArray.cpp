@@ -1,7 +1,9 @@
 #include "VertexArray.h"
 #include <glad/glad.h>
+#include <vector>
 
 VertexArray::VertexArray() {
+    
     float positions[] = {
         -1.0f,-1.0f,-1.0f, // triangle 1 : begin
         -1.0f,-1.0f, 1.0f,
