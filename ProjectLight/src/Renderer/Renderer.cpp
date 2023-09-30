@@ -1,22 +1,25 @@
 #include <glad/glad.h>
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtx/string_cast.hpp>
+#include <iostream>
 
 #include "Renderer.h"
 #include "../OpenGL/VertexArray.h"
 #include "../Shaders/Shader.h"
+#include "../Logs/Logs.h"
 
 glm::mat4 Renderer::ProjectionMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ViewMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ModelMatrix = glm::mat4(1.0f);
+glm::vec3 Renderer::CameraPosition = glm::vec3(0.0f);
+float Renderer::CameraRotation = 0.0f;
 
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
     Renderer::ProjectionMatrix = ProjectionMatrix;
-    Renderer::ViewMatrix = glm::lookAt(
-        glm::vec3(4,3,3), // Camera is at (4,3,3), in World Space
-        glm::vec3(0,0,0), // and looks at the origin
-        glm::vec3(0,1,0)  // Head is up (set to 0,-1,0 to look upside-down)
-    );
+    Renderer::CameraPosition = glm::vec3(0,0,15);
+    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 0, 1));
+    Renderer::ViewMatrix = glm::inverse(transform);
 }
 
 void Renderer::DestroyRenderer() {
@@ -35,6 +38,18 @@ glm::mat4 Renderer::GetModelViewMatrix() {
     glm::mat4 mvp = glm::mat4(1.0f);
     mvp = Renderer::ProjectionMatrix * Renderer::ViewMatrix * Renderer::ModelMatrix; // Remember, matrix multiplication is the other way around
     return mvp;
+}
+
+void Renderer::UpdateCamera(int x, int y, int z) {
+    Renderer::CameraPosition = glm::vec3(Renderer::CameraPosition.x + x, Renderer::CameraPosition.y + y, Renderer::CameraPosition.z + z);
+    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 0, 1));
+    Renderer::ViewMatrix = glm::inverse(transform);
+    Logs::CreateLog(std::string("Camera at position: ") + 
+        std::to_string(Renderer::CameraPosition.x) + ", " + 
+        std::to_string(Renderer::CameraPosition.y) + ", " + 
+        std::to_string(Renderer::CameraPosition.z),
+        Data
+    );
 }
 
 void Renderer::Render(Shader* shader, unsigned int vertexArray) {

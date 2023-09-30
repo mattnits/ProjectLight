@@ -8,6 +8,7 @@
 #include "../Shaders/Shader.h"
 #include "../Events/Events.h"
 #include "../Renderer/Renderer.h"
+#include "../Input/UserInput.h"
 #include "../../Utils/Utils.cpp"
 
 #include <iostream>
@@ -58,12 +59,13 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
 
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
     Renderer::CreateRenderer(ProjectionMatrix);
-
+    UserInput::Init(m_Window);
 }
 
 void ProjectWindow::Update() {
     //m_Renderer->Update();
     //m_Scene->Render();
+    UserInput::IsScrollWheelMoved();
     Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
     Renderer::Clear();
 

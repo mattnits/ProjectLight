@@ -6,3 +6,7 @@
 
 #define ACTION_OPEN_CREATIVE 20
 #define ACTION_OPEN_SHUTDOWN 21
+#define ACTION_MOVE_UP       22
+#define ACTION_MOVE_DOWN     23
+#define ACTION_MOVE_LEFT     24
+#define ACTION_MOVE_RIGHT    25
