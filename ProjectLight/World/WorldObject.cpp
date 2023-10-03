@@ -5,6 +5,6 @@
 WorldObject::WorldObject(Shader* shader, VertexArray* vertexArray): m_Shader(shader), m_VertexArray(vertexArray) {}
 
 WorldObject::~WorldObject() {
-    m_Shader = nullptr;
-    m_VertexArray = nullptr;
+    delete m_Shader;
+    delete m_VertexArray;
 }
