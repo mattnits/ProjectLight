@@ -8,13 +8,14 @@
 #include "../Shaders/Shader.h"
 #include "../Events/Events.h"
 #include "../Renderer/Renderer.h"
+#include "../Input/UserInput.h"
 #include "../../Utils/Utils.cpp"
+#include "../../World/World.h"
 
 #include <iostream>
 
 ProjectWindow::ProjectWindow(): m_Window(nullptr) {
     glfwInit();
-
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 4);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -25,6 +26,7 @@ ProjectWindow::~ProjectWindow() {
     Logs::CreateLog("Destroying window", Warning);
     glfwDestroyWindow(m_Window);
     m_Window = nullptr;
+    World::Destroy();
     glfwTerminate();
 }
 
@@ -58,19 +60,17 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
 
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
     Renderer::CreateRenderer(ProjectionMatrix);
-
+    UserInput::Init(m_Window);
+    World::Init();
+    World::CreateItems();
 }
 
 void ProjectWindow::Update() {
-    //m_Renderer->Update();
-    //m_Scene->Render();
+    UserInput::IsScrollWheelMoved();
     Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
     Renderer::Clear();
 
-    Shader shader = Shader("Cube/Cube.vert", "Cube/Cube.frag");
-    VertexArray va = VertexArray();
-
-    Renderer::RenderBuffer(&shader, &va);
+    World::Render();
 
     glfwSwapBuffers(m_Window);
     glfwPollEvents();

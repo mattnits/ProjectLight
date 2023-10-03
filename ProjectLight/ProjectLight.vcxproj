@@ -139,22 +139,28 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\App.cpp" />
     <ClCompile Include="src\Events\Events.cpp" />
+    <ClCompile Include="src\Input\UserInput.cpp" />
     <ClCompile Include="src\Logs\Logs.cpp" />
     <ClCompile Include="src\OpenGL\VertexArray.cpp" />
     <ClCompile Include="src\Renderer\Renderer.cpp" />
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
+    <ClCompile Include="World\WorldObject.cpp" />
+    <ClCompile Include="World\World.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\glad\include\glad\glad.h" />
     <ClInclude Include="src\App.h" />
     <ClInclude Include="src\Events\Events.h" />
+    <ClInclude Include="src\Input\UserInput.h" />
     <ClInclude Include="src\Logs\Logs.h" />
     <ClInclude Include="src\OpenGL\VertexArray.h" />
     <ClInclude Include="src\Renderer\Renderer.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Window\ProjectWindow.h" />
+    <ClInclude Include="World\WorldObject.h" />
+    <ClInclude Include="World\World.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Shaders\Triangle\Triangle.vert" />
