@@ -1,5 +1,5 @@
 #pragma once
-#include <glm/fwd.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 class VertexArray;
 class Shader;
@@ -11,7 +11,7 @@ class Renderer {
         static void SetClearColour(const glm::vec4& color);
 		static void Clear();
 
-        static void UpdateCamera(int x, int y, int z); 
+        static void UpdateCamera(int x, int y, int z, float rotation, glm::vec3 rotationAxis = glm::vec3(0, 0, 1)); 
 
         static void Render(Shader* shader, unsigned int vertexArray);
         static void RenderBuffer(Shader* shader, VertexArray* va);

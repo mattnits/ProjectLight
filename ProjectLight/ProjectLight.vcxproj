@@ -146,6 +146,8 @@
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
+    <ClCompile Include="World\WorldObject.cpp" />
+    <ClCompile Include="World\World.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\glad\include\glad\glad.h" />
@@ -157,6 +159,8 @@
     <ClInclude Include="src\Renderer\Renderer.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Window\ProjectWindow.h" />
+    <ClInclude Include="World\WorldObject.h" />
+    <ClInclude Include="World\World.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Shaders\Triangle\Triangle.vert" />

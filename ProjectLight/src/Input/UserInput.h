@@ -10,6 +10,10 @@ class UserInput {
         static void IsScrollWheelMoved();
         static std::pair<float, float> GetMousePosition();
 
+        static void SetMouseDownPosition(std::pair<float, float> coords);
+        static std::pair<float, float> GetMouseDownPosition() {return m_MouseDownLocation; }
+
+
         static void SetScrollRatio(int val) { m_ScrollRatio += val; }
         static int GetScrollRatio() { return m_ScrollRatio; }
     
@@ -17,6 +21,7 @@ class UserInput {
         static GLFWwindow* m_Window;
 		static bool m_IsPressed;
         static int m_ScrollRatio;
+        static std::pair<float, float> m_MouseDownLocation;
 };
 
 

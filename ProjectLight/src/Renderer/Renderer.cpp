@@ -18,7 +18,7 @@ float Renderer::CameraRotation = 0.0f;
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
     Renderer::ProjectionMatrix = ProjectionMatrix;
     Renderer::CameraPosition = glm::vec3(0,0,15);
-    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 0, 1));
+    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 1, 0));
     Renderer::ViewMatrix = glm::inverse(transform);
 }
 
@@ -40,9 +40,10 @@ glm::mat4 Renderer::GetModelViewMatrix() {
     return mvp;
 }
 
-void Renderer::UpdateCamera(int x, int y, int z) {
+void Renderer::UpdateCamera(int x, int y, int z, float rotation, glm::vec3 rotationAxis) {
     Renderer::CameraPosition = glm::vec3(Renderer::CameraPosition.x + x, Renderer::CameraPosition.y + y, Renderer::CameraPosition.z + z);
-    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 0, 1));
+    Renderer::CameraRotation += rotation;
+    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, rotationAxis);
     Renderer::ViewMatrix = glm::inverse(transform);
     Logs::CreateLog(std::string("Camera at position: ") + 
         std::to_string(Renderer::CameraPosition.x) + ", " + 
