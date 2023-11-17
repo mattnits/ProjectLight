@@ -25,5 +25,7 @@ class Renderer {
         static glm::mat4 ModelMatrix;
         static glm::vec3 CameraPosition;
         static float CameraRotation;
-
+    private:
+        static void Render3DWorldObject(WorldObject* worldObject);
+        static void Render2DWorldObject(WorldObject* worldObject);
 };

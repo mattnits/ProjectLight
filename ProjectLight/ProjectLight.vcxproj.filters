@@ -54,6 +54,9 @@
     <ClCompile Include="World\WorldObject.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="World\WorldObjects\Grid\Grid.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\glad\include\glad\glad.h">
@@ -89,8 +92,13 @@
     <ClInclude Include="World\WorldObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="World\WorldObjects\Grid\Grid.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Shaders\Triangle\Triangle.vert" />
+    <None Include="src\Shaders\Grid\Grid.frag" />
+    <None Include="src\Shaders\Grid\Grid.vert" />
   </ItemGroup>
 </Project>

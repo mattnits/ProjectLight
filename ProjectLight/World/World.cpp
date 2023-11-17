@@ -9,7 +9,7 @@
 std::vector<WorldObject*>* World::m_WorldObjects = nullptr;
 
 void World::Destroy() {
-    for ( int i = 0; i < m_WorldObjects->size(); i++) {       
+    for (int i = 0; i < m_WorldObjects->size(); i++) {       
         delete m_WorldObjects->at(i);    
     }    
     m_WorldObjects->clear(); 
@@ -20,8 +20,13 @@ void World::Init() {
 }
 
 void World::CreateItems() {
-    VertexArray* va = new VertexArray();
-    m_WorldObjects->push_back(new WorldObject(new Shader("Cube/Cube.vert", "Cube/Cube.frag"), va));
+    // VertexArray* va = new VertexArray();
+    // m_WorldObjects->push_back(new WorldObject(new Shader("Cube/Cube.vert", "Cube/Cube.frag"), va));
+
+
+    glm::vec3 tempArr[] = { {0,0,0}, {1,0,0} };
+    VertexArray* va2 = new VertexArray(tempArr, false);
+    m_WorldObjects->push_back(new WorldObject(new Shader("Grid/Grid.vert", "Grid/Grid.frag"), va2));
 }
 
 void World::Render() {

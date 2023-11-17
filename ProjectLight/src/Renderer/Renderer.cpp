@@ -18,7 +18,8 @@ float Renderer::CameraRotation = 0.0f;
 
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
     Renderer::ProjectionMatrix = ProjectionMatrix;
-    Renderer::CameraPosition = glm::vec3(0,0,15);
+    // Renderer::CameraPosition = glm::vec3(0,0,15);
+    Renderer::CameraPosition = glm::vec3(3,3,3);
     glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 1, 0));
     Renderer::ViewMatrix = glm::inverse(transform);
 }
@@ -69,7 +70,7 @@ void Renderer::RenderBuffer(Shader* shader, VertexArray* va) {
     shader->UploadUniformMat4("MVP", mvp);
 
     glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va->getArray());
+    glBindBuffer(GL_ARRAY_BUFFER, va->GetArray());
     glVertexAttribPointer(
         0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
         3,                  // size
@@ -84,6 +85,13 @@ void Renderer::RenderBuffer(Shader* shader, VertexArray* va) {
 }
 
 void Renderer::RenderWorldObject(WorldObject* worldObject) {
+    VertexArray va = worldObject->GetVertexArray();
+    if (va.Is3D())  Render3DWorldObject(worldObject);
+    else            Render2DWorldObject(worldObject);
+}
+
+
+void Renderer::Render3DWorldObject(WorldObject* worldObject) {
     Shader shader = worldObject->GetShader();
     VertexArray va = worldObject->GetVertexArray();
     shader.Bind();
@@ -91,7 +99,7 @@ void Renderer::RenderWorldObject(WorldObject* worldObject) {
     shader.UploadUniformMat4("MVP", mvp);
 
     glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va.getArray());
+    glBindBuffer(GL_ARRAY_BUFFER, va.GetArray());
     glVertexAttribPointer(
         0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
         3,                  // size
@@ -102,5 +110,27 @@ void Renderer::RenderWorldObject(WorldObject* worldObject) {
     );
     // Draw the triangle !
     glDrawArrays(GL_TRIANGLES, 0, 36); // Starting from vertex 0; 3 vertices total -> 1 triangle
+    glDisableVertexAttribArray(0);
+}
+
+void Renderer::Render2DWorldObject(WorldObject* worldObject) {
+    Shader shader = worldObject->GetShader();
+    VertexArray va = worldObject->GetVertexArray();
+    shader.Bind();
+    glm::mat4 mvp = GetModelViewMatrix();
+    shader.UploadUniformMat4("MVP", mvp);
+
+    glEnableVertexAttribArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, va.GetArray());
+    glVertexAttribPointer(
+        0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
+        3,                  // size
+        GL_FLOAT,           // type
+        GL_FALSE,           // normalized?
+        0,                  // stride
+        (void*)0            // array buffer offset
+    );
+    
+    glDrawArrays(GL_LINES, 0, 2);
     glDisableVertexAttribArray(0);
 }
