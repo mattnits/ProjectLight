@@ -2,6 +2,9 @@
 
 #include "World.h"
 #include "WorldObject.h"
+#include "../src/Objects/Cube.h"
+#include "../src/Objects/Line/Line.h"
+#include "../src/Objects/Triangle/Triangle.h"
 #include "../src/OpenGL/VertexArray.h"
 #include "../src/Shaders/Shader.h"
 #include "../src/Renderer/Renderer.h"
@@ -20,12 +23,14 @@ void World::Init() {
 }
 
 void World::CreateItems() {
-    VertexArray* va = new VertexArray();
-    m_WorldObjects->push_back(new WorldObject(new Shader("Cube/Cube.vert", "Cube/Cube.frag"), va));
+    m_WorldObjects->push_back(new Line());
+    // m_WorldObjects->push_back(new Triangle());
+    // m_WorldObjects->push_back(new Cube());
+
 }
 
 void World::Render() {
     for (auto obj = m_WorldObjects->cbegin(); obj != m_WorldObjects->cend(); ++obj) {
-        Renderer::RenderWorldObject(*obj);
+        (*obj)->Render();
     }
 }

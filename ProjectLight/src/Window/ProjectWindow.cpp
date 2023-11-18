@@ -67,7 +67,9 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
 
 void ProjectWindow::Update() {
     UserInput::IsScrollWheelMoved();
-    Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
+    // Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
+    Renderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
+
     Renderer::Clear();
 
     World::Render();

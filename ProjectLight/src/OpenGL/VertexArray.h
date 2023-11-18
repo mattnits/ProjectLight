@@ -5,6 +5,7 @@ class VertexArray {
 	public:
 		VertexArray();
 		VertexArray(glm::vec4 positions[]);
+		VertexArray(float positions[], int size);
 
 		unsigned int getArray() { return m_VertexArray; }
 		int getNumVerticies() { return m_numVertices; }

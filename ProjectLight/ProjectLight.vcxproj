@@ -135,7 +135,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\Objects\Cube.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="src\Objects\Line\Line.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\App.cpp" />
     <ClCompile Include="src\Events\Events.cpp" />
@@ -145,12 +147,15 @@
     <ClCompile Include="src\Renderer\Renderer.cpp" />
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
+    <ClCompile Include="src\Objects\Triangle\Triangle.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
     <ClCompile Include="World\WorldObject.cpp" />
     <ClCompile Include="World\World.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Objects\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
+    <ClInclude Include="src\Objects\Line\Line.h" />
     <ClInclude Include="src\App.h" />
     <ClInclude Include="src\Events\Events.h" />
     <ClInclude Include="src\Input\UserInput.h" />
@@ -159,10 +164,13 @@
     <ClInclude Include="src\Renderer\Renderer.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Window\ProjectWindow.h" />
+    <ClInclude Include="src\Objects\Triangle\Triangle.h" />
     <ClInclude Include="World\WorldObject.h" />
     <ClInclude Include="World\World.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="src\Shaders\Line\Line.frag" />
+    <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Triangle\Triangle.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

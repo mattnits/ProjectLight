@@ -4,13 +4,13 @@
 
 class WorldObject {
     public:
-        WorldObject(Shader* shader, VertexArray* vertexArray);
-        ~WorldObject();
-
         VertexArray GetVertexArray() { return *m_VertexArray; }
         Shader GetShader() { return *m_Shader; }
+        void virtual Render() {}
+        void virtual SetVertexArray() {}
+        void virtual SetShaders() {}
 
-    private:
+    protected:
         Shader* m_Shader;
         VertexArray* m_VertexArray;
 };

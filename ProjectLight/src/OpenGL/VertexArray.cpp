@@ -2,7 +2,7 @@
 #include <glad/glad.h>
 #include <vector>
 #include <stdio.h>
-
+#include <iostream>
 
 VertexArray::VertexArray() {
     
@@ -62,4 +62,14 @@ VertexArray::VertexArray(glm::vec4 positions[]) {
     glBindBuffer(GL_ARRAY_BUFFER, m_vertexBuffer);
 
     glBufferData(GL_ARRAY_BUFFER, sizeof(positions), positions, GL_STATIC_DRAW);
+}
+
+VertexArray::VertexArray(float positions[], int size) {
+    glGenVertexArrays(1, &m_VertexArray);
+    glBindVertexArray(m_VertexArray);
+
+    glGenBuffers(1, &m_vertexBuffer);
+    glBindBuffer(GL_ARRAY_BUFFER, m_vertexBuffer);
+
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * size, positions, GL_STATIC_DRAW);
 }

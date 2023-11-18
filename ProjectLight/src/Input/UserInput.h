@@ -14,7 +14,7 @@ class UserInput {
         static std::pair<float, float> GetMouseDownPosition() {return m_MouseDownLocation; }
 
 
-        static void SetScrollRatio(int val) { m_ScrollRatio += val; }
+        static void SetScrollRatio(double val) { m_ScrollRatio += val; }
         static int GetScrollRatio() { return m_ScrollRatio; }
     
     private:

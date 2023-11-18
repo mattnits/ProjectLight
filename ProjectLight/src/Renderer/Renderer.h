@@ -16,7 +16,6 @@ class Renderer {
 
         static void Render(Shader* shader, unsigned int vertexArray);
         static void RenderBuffer(Shader* shader, VertexArray* va);
-        static void RenderWorldObject(WorldObject* worldObject);
 
         static glm::mat4 GetModelViewMatrix();
 
