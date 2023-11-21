@@ -14,6 +14,7 @@ glm::mat4 Renderer::ProjectionMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ViewMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ModelMatrix = glm::mat4(1.0f);
 glm::vec3 Renderer::CameraPosition = glm::vec3(0.0f);
+bool Renderer::WireframeActive = false;
 float Renderer::CameraRotation = 0.0f;
 
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {

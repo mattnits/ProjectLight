@@ -3,9 +3,8 @@
 
 class VertexArray {
 	public:
-		VertexArray();
 		VertexArray(glm::vec4 positions[]);
-		VertexArray(float positions[], int size);
+		VertexArray(float positions[], int size, int index = 1);
 
 		unsigned int getArray() { return m_VertexArray; }
 		int getNumVerticies() { return m_numVertices; }

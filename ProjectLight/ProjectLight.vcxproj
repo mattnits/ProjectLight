@@ -137,6 +137,7 @@
   <ItemGroup>
     <ClCompile Include="src\Objects\Cube.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp" />
     <ClCompile Include="src\Objects\Line\Line.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\App.cpp" />
@@ -155,6 +156,7 @@
   <ItemGroup>
     <ClInclude Include="src\Objects\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
+    <ClInclude Include="src\Objects\Hexagon\Hexagon.h" />
     <ClInclude Include="src\Objects\Line\Line.h" />
     <ClInclude Include="src\App.h" />
     <ClInclude Include="src\Events\Events.h" />
@@ -169,6 +171,8 @@
     <ClInclude Include="World\World.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="src\Shaders\Hexagon\Hexagon.frag" />
+    <None Include="src\Shaders\Hexagon\Hexagon.vert" />
     <None Include="src\Shaders\Line\Line.frag" />
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Triangle\Triangle.vert" />

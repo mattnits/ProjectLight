@@ -63,6 +63,9 @@
     <ClCompile Include="src\Objects\Triangle\Triangle.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\glad\include\glad\glad.h">
@@ -107,10 +110,15 @@
     <ClInclude Include="src\Objects\Triangle\Triangle.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\Objects\Hexagon\Hexagon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Shaders\Triangle\Triangle.vert" />
     <None Include="src\Shaders\Line\Line.frag" />
     <None Include="src\Shaders\Line\Line.vert" />
+    <None Include="src\Shaders\Hexagon\Hexagon.vert" />
+    <None Include="src\Shaders\Hexagon\Hexagon.frag" />
   </ItemGroup>
 </Project>

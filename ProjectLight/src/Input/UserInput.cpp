@@ -63,6 +63,14 @@ void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods
 		// EventSystem::AddEvent(ADDRESS_RENDERER, ACTION_MOVE_RIGHT);
         Renderer::UpdateCamera(0, 0, 0, 1);
 	}
+
+	if (key == GLFW_KEY_LEFT_CONTROL && action == GLFW_PRESS) {
+		// EventSystem::AddEvent(ADDRESS_RENDERER, ACTION_MOVE_RIGHT);
+		
+		bool value = Renderer::GetWireframeValue();
+		std::cout << value << "\n";
+        Renderer::SetWireframeValue(!value);
+	}
 }
 
 void MouseCallback(GLFWwindow* window, int button, int action, int mods) {

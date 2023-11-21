@@ -18,11 +18,15 @@ class Renderer {
         static void RenderBuffer(Shader* shader, VertexArray* va);
 
         static glm::mat4 GetModelViewMatrix();
+        static bool GetWireframeValue() { return WireframeActive; }
+        static void SetWireframeValue(bool value) { WireframeActive = value; }
 
+    protected:
         static glm::mat4 ProjectionMatrix;
         static glm::mat4 ViewMatrix;
         static glm::mat4 ModelMatrix;
         static glm::vec3 CameraPosition;
         static float CameraRotation;
+        static bool WireframeActive;
 
 };
