@@ -70,7 +70,7 @@ void Renderer::RenderBuffer(Shader* shader, VertexArray* va) {
     shader->UploadUniformMat4("MVP", mvp);
 
     glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va->getArray());
+    glBindBuffer(GL_ARRAY_BUFFER, va->GetArray());
     glVertexAttribPointer(
         0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
         3,                  // size

@@ -36,7 +36,7 @@ void Triangle::Render() {
     // shader.UploadUniformVec3("color", glm::vec3(0.3f, 0.5f, 0.4f));
 
     glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va.getArray());
+    glBindBuffer(GL_ARRAY_BUFFER, va.GetArray());
     glVertexAttribPointer(
         0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
         3,                  // size

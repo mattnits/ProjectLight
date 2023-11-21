@@ -18,92 +18,54 @@ Hexagon::~Hexagon() {
 
 void Hexagon::SetVertexArray() {
     // Goes counter clockwise
+    // float positions[] = {
+    //     0.0f, 0.0f, -1.0f, // Top Left
+    //     -1.0f, 0.5f, -1.0f,
+    //     0.0f, 1.0f, -1.0f, 
+
+    //     -1.0f, 0.5f,-1.0f, // Bottom Left
+    //     -1.0f, -0.5f,-1.0f,
+    //     0.0f, 0.0f,-1.0f, 
+
+    //     -1.0f, -0.5f,-1.0f, 
+    //     0.0f, -1.0f,-1.0f,
+    //     0.0f, 0.0f,-1.0f, 
+
+    //     1.0f, -0.5f, -1.0f, 
+    //     0.0f, -1.0f, -1.0f,
+    //     0.0f, 0.0f, -1.0f,
+
+    //     1.0f, -0.5f,-1.0f, 
+    //     1.0f, 0.5f,-1.0f,
+    //     0.0f, 0.0f,-1.0f,
+
+    //     0.0f, 1.0f,-1.0f, 
+    //     1.0f, 0.5f,-1.0f,
+    //     0.0f, 0.0f,-1.0f,
+    // };
+
+    // Goes counter clockwise
     float positions[] = {
-        0.0f, 0.0f, -1.0f, // Top Left
-        -1.0f, 0.5f, -1.0f,
-        0.0f, 1.0f, -1.0f, 
-
-        -1.0f, 0.5f,-1.0f, // Bottom Left
-        -1.0f, -0.5f,-1.0f,
-        0.0f, 0.0f,-1.0f, 
-
-        -1.0f, -0.5f,-1.0f, 
-        0.0f, -1.0f,-1.0f,
-        0.0f, 0.0f,-1.0f, 
-
-        1.0f, -0.5f, -1.0f, 
-        0.0f, -1.0f, -1.0f,
-        0.0f, 0.0f, -1.0f,
-
-        1.0f, -0.5f,-1.0f, 
-        1.0f, 0.5f,-1.0f,
-        0.0f, 0.0f,-1.0f,
-
-        0.0f, 1.0f,-1.0f, 
-        1.0f, 0.5f,-1.0f,
-        0.0f, 0.0f,-1.0f,
-
-        // 0.0f, 0.0f, 1.0f, // Top Left
-        // -1.0f, 0.5f, 1.0f,
-        // 0.0f, 1.0f, 1.0f, 
-
-        // -1.0f, 0.5f, 1.0f, // Bottom Left
-        // -1.0f, -0.5f, 1.0f,
-        // 0.0f, 0.0f, 1.0f, 
-
-        // -1.0f, -0.5f, 1.0f, 
-        // 0.0f, -1.0f, 1.0f,
-        // 0.0f, 0.0f, 1.0f, 
-
-        // 1.0f, -0.5f, 1.0f, 
-        // 0.0f, -1.0f, 1.0f,
-        // 0.0f, 0.0f, 1.0f,
-
-        // 1.0f, -0.5f, 1.0f, 
-        // 1.0f, 0.5f, 1.0f,
-        // 0.0f, 0.0f, 1.0f,
-
-        // 0.0f, 1.0f, 1.0f, 
-        // 1.0f, 0.5f, 1.0f,
-        // 0.0f, 0.0f, 1.0f,
-
-        // -1.0f,-1.0f,-1.0f, // triangle 1 : begin
-        // -1.0f,-1.0f, 1.0f,
-        // -1.0f, 1.0f, 1.0f, // triangle 1 : end
-        // 1.0f,-1.0f, 1.0f,
-        // -1.0f,-1.0f,-1.0f,
-        // 1.0f,-1.0f,-1.0f,
-        // 1.0f, 1.0f,-1.0f,
-        // 1.0f,-1.0f,-1.0f,
-        // -1.0f,-1.0f,-1.0f,
-        // -1.0f,-1.0f,-1.0f,
-        // -1.0f, 1.0f, 1.0f,
-        // -1.0f, 1.0f,-1.0f,
-        // 1.0f,-1.0f, 1.0f,
-        // -1.0f,-1.0f, 1.0f,
-        // -1.0f,-1.0f,-1.0f,
-        // -1.0f, 1.0f, 1.0f,
-        // -1.0f,-1.0f, 1.0f,
-        // 1.0f,-1.0f, 1.0f,
-        // 1.0f, 1.0f, 1.0f,
-        // 1.0f,-1.0f,-1.0f,
-        // 1.0f, 1.0f,-1.0f,
-        // 1.0f,-1.0f,-1.0f,
-        // 1.0f, 1.0f, 1.0f,
-        // 1.0f,-1.0f, 1.0f,
-        // 1.0f, 1.0f, 1.0f,
-        // 1.0f, 1.0f,-1.0f,
-        // -1.0f, 1.0f,-1.0f,
-        // 1.0f, 1.0f, 1.0f,
-        // -1.0f, 1.0f,-1.0f,
-        // -1.0f, 1.0f, 1.0f,
-        // 1.0f, 1.0f, 1.0f,
-        // -1.0f, 1.0f, 1.0f,
-        // 1.0f,-1.0f, 1.0f
+        0.0f, 0.0f, -1.0f,   // 0
+        0.0f, 1.0f, -1.0f,   // 1
+        -1.0f, 0.5f, -1.0f,  // 2
+        -1.0f, -0.5f, -1.0f, // 3
+        0.0f, -1.0f, -1.0f,  // 4
+        1.0f, -0.5f, -1.0f,  // 5
+        1.0f, 0.5f, -1.0f,   // 6
     };
 
+    unsigned int indices[] = {
+        1, 2, 0,
+        2, 3, 0,
+        3, 4, 0,
+        4, 5, 0,
+        5, 6, 0,
+        1, 6, 0,
+    };
 
-    m_VertexArray = new VertexArray(positions, 54);
+    m_VertexArray = new VertexArray(positions, 21);
+    m_VertexArray->SetElementBuffer(indices, 18);
 }
 
 void Hexagon::SetColorArray() {
@@ -145,36 +107,27 @@ void Hexagon::SetShaders() {
 void Hexagon::Render() {
     Shader shader = Hexagon::GetShader();
     VertexArray va = Hexagon::GetVertexArray();
-    VertexArray ca = Hexagon::GetColorArray();
-    shader.Bind();
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
+    shader.Bind();
     shader.UploadUniformMat4("MVP", mvp);
 
-    glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va.getArray());
-    glVertexAttribPointer(
-        0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
-        3,                  // size
-        GL_FLOAT,           // type
-        GL_FALSE,           // normalized?
-        0,                  // stride
-        (void*)0            // array buffer offset
-    );
+    glBindVertexArray(va.GetArray());
 
-    if (ca.getArray() != NULL) {
-        glEnableVertexAttribArray(1);
-        glBindBuffer(GL_ARRAY_BUFFER, ca.getArray());
-        glVertexAttribPointer(
-            1,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
-            4,                  // size
-            GL_FLOAT,           // type
-            GL_FALSE,           // normalized?
-            0,                  // stride
-            (void*)0            // array buffer offset
-        );
-    }
+    // if (ca.GetArray() != NULL) {
+    //     glEnableVertexAttribArray(1);
+    //     glBindBuffer(GL_ARRAY_BUFFER, ca.GetArray());
+    //     glVertexAttribPointer(
+    //         1,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
+    //         4,                  // size
+    //         GL_FLOAT,           // type
+    //         GL_FALSE,           // normalized?
+    //         0,                  // stride
+    //         (void*)0            // array buffer offset
+    //     );
+    // }
 
-    glDrawArrays(GL_TRIANGLES, 0, 18); // Starting from vertex 0; 3 vertices total -> 1 triangle
-    glDisableVertexAttribArray(0);
-    glDisableVertexAttribArray(1);
+    // glDrawArrays(GL_TRIANGLES, 0, 18); // Starting from vertex 0; 3 vertices total -> 1 triangle
+    glDrawElements(GL_TRIANGLES, 18, GL_UNSIGNED_INT, 0);
+    // glDisableVertexAttribArray(0);
+    // glDisableVertexAttribArray(1);
 }

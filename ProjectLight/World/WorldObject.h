@@ -5,7 +5,7 @@
 class WorldObject {
     public:
         VertexArray GetVertexArray() { return *m_VertexArray; }
-        VertexArray GetColorArray() { return m_ColorArray != nullptr ? *m_ColorArray : NULL; }
+        VertexArray GetColorArray() { return *m_ColorArray; }
         Shader GetShader() { return *m_Shader; }
         void virtual Render() {}
         void virtual SetVertexArray() {}
