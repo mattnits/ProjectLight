@@ -3,6 +3,7 @@
 #include "World.h"
 #include "WorldObject.h"
 #include "../src/Objects/Hexagon/Hexagon.h"
+#include "../src/Objects/Tile/Tile.h"
 #include "../src/Objects/Cube.h"
 #include "../src/Objects/Line/Line.h"
 #include "../src/Objects/Triangle/Triangle.h"
@@ -24,10 +25,14 @@ void World::Init() {
 }
 
 void World::CreateItems() {
-    // m_WorldObjects->push_back(new Line());
+    // m_WorldObjects->push_back(new Line( glm::vec3( 0.0f, 0.0f, 0.0f ), glm::vec3( 2.0f, 0.0f, 0.0f ), true, glm::vec4(1.0f, 0.0f, 0.0f, 1.0f ) ) );
+    // m_WorldObjects->push_back(new Line( glm::vec3( 0.0f, 0.0f, 0.0f ), glm::vec3( 0.0f, 2.0f, 0.0f ), false, glm::vec4(0.0f, 1.0f, 0.0f, 1.0f ) ) );
+    // m_WorldObjects->push_back(new Line( glm::vec3( 0.0f, 0.0f, 0.0f ), glm::vec3( 0.0f, 0.0f, 2.0f ), glm::vec4(0.0f, 0.0f, 1.0f, 1.0f ) ) );
     // m_WorldObjects->push_back(new Triangle());
     // m_WorldObjects->push_back(new Cube());
-    m_WorldObjects->push_back(new Hexagon());
+    // m_WorldObjects->push_back(new Hexagon());
+    m_WorldObjects->push_back(new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), true));
+
 }
 
 void World::Render() {

@@ -1,14 +1,14 @@
-#pragma once
-#include "../../World//WorldObject.h"
+// #pragma once
+// #include "../../World//WorldObject.h"
 
-class Hexagon : public WorldObject {
-    public:
-        Hexagon();
-        ~Hexagon();
+// class Hexagon : public WorldObject {
+//     public:
+//         Hexagon();
+//         ~Hexagon();
 
-        void Render();
-    private:
-        void SetVertexArray();
-        void SetColorArray();
-        void SetShaders();
-};
+//         void Render();
+//     private:
+//         void SetVertexArray();
+//         void SetColorArray();
+//         void SetShaders();
+// };

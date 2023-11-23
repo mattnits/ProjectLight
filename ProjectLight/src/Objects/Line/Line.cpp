@@ -4,9 +4,10 @@
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 
-Line::Line() {
-    SetVertexArray();
+Line::Line(glm::vec3 start, glm::vec3 end,  bool test, glm::vec4 color) {
+    SetVertexArray(start, end);
     SetShaders();
+    m_Color = color;
 }
 
 Line::~Line() {
@@ -14,12 +15,12 @@ Line::~Line() {
     delete m_VertexArray;
 }
 
-void Line::SetVertexArray() {
+void Line::SetVertexArray(glm::vec3 start, glm::vec3 end) {
     float positions[] = {
-        0.0f, 0.0f, 0.0f,
-        0.0f, 1.0f, 1.0f,
+        start.x, start.y, start.z,
+        end.x, end.y, end.z,
     };
-    m_VertexArray = new VertexArray(positions, 6);
+    m_VertexArray = new VertexArray(positions, 6, false);
 }
 
 void Line::SetShaders() {
@@ -31,19 +32,9 @@ void Line::Render() {
     VertexArray va = Line::GetVertexArray();
     shader.Bind();
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
-    // shader.UploadUniformMat4("MVP", mvp);
-    shader.UploadUniformVec3("color", glm::vec3(0.3f, 0.5f, 0.4f));
-
-    glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va.GetArray());
-    glVertexAttribPointer(
-        0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
-        3,                  // size
-        GL_FLOAT,           // type
-        GL_FALSE,           // normalized?
-        3 * sizeof(float),  // stride
-        (void*)0            // array buffer offset
-    );
+    shader.UploadUniformMat4("MVP", mvp);
+    shader.UploadUniformVec3("color", m_Color);
+    glBindBuffer(GL_ARRAY_BUFFER, va.GetVertexBuffer());
     glDrawArrays(GL_LINES, 0, 2);
-    glDisableVertexAttribArray(0);    
+      
 }

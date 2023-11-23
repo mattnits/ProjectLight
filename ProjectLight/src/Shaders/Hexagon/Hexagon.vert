@@ -1,8 +1,8 @@
 #version 400
         
 layout(location = 0) in vec3 a_position;
-layout(location = 1) in vec4 a_color;
 
+uniform vec4 a_color;
 out vec4 vColor;
 
 uniform mat4 MVP;

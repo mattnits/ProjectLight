@@ -1,13 +1,13 @@
-#pragma once
-#include "../../World//WorldObject.h"
+// #pragma once
+// #include "../../World//WorldObject.h"
 
-class Triangle : public WorldObject {
-    public:
-        Triangle();
-        ~Triangle();
+// class Triangle : public WorldObject {
+//     public:
+//         Triangle();
+//         ~Triangle();
 
-        void Render();
-    private:
-        void SetVertexArray();
-        void SetShaders();
-};
+//         void Render();
+//     private:
+//         void SetVertexArray();
+//         void SetShaders();
+// };
