@@ -15,7 +15,7 @@ std::vector<WorldObject*>* World::m_WorldObjects = nullptr;
 
 void World::Destroy() {
     for ( int i = 0; i < m_WorldObjects->size(); i++) {       
-        delete m_WorldObjects->at(i);    
+        delete m_WorldObjects->at(i);
     }    
     m_WorldObjects->clear(); 
 }
@@ -31,8 +31,7 @@ void World::CreateItems() {
     // m_WorldObjects->push_back(new Triangle());
     // m_WorldObjects->push_back(new Cube());
     // m_WorldObjects->push_back(new Hexagon());
-    m_WorldObjects->push_back(new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), true));
-
+    m_WorldObjects->push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f)) );
 }
 
 void World::Render() {

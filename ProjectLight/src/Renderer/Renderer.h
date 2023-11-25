@@ -20,7 +20,8 @@ class Renderer {
         static glm::mat4 GetModelViewMatrix();
         static bool GetWireframeValue() { return WireframeActive; }
         static void SetWireframeValue(bool value) { WireframeActive = value; }
-        static float DegreeToRadian(float degrees);
+        static float DegreesToRadians(float degrees);
+        static float RadiansToDegrees(float radians);
 
     protected:
         static glm::mat4 ProjectionMatrix;
@@ -29,5 +30,7 @@ class Renderer {
         static glm::vec3 CameraPosition;
         static float CameraRotation;
         static bool WireframeActive;
+
+        static void UpdateCameraRotation(float radians);
 
 };

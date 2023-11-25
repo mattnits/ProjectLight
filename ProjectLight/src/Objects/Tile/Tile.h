@@ -4,7 +4,7 @@
 class Tile : public WorldObject {
     public:
         Tile();
-        Tile(glm::vec4 color, bool back);
+        Tile(glm::vec4 color, glm::vec3 position);
         ~Tile();
 
         void Render();

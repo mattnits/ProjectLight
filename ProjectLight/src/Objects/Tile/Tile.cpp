@@ -10,11 +10,11 @@ Tile::Tile() {
     SetShaders();
 }
 
-Tile::Tile(glm::vec4 color, bool back) {
+Tile::Tile(glm::vec4 color, glm::vec3 position) {
     SetVertexArray();
     SetShaders();
     m_Color = color;
-    m_Back = back;
+    m_Position = position;
 }
 
 Tile::~Tile() {
@@ -57,8 +57,10 @@ void Tile::SetVertexArray() {
         12, 13, 7,
         8, 13, 7,
 
-        // 1, 8, 9,
-        // 2, 9, 8,
+        // 1, 8, 2,
+        // 2, 8, 9,
+        // 2, 10, 3,
+        // 3, 10, 11,
     };
 
     m_NumIndices = 36;
@@ -79,6 +81,7 @@ void Tile::Render() {
     shader.Bind();
     shader.UploadUniformMat4("MVP", mvp);
     shader.UploadUniformVec4("a_color", m_Color);
+    shader.UploadUniformVec3("a_transform", m_Position);
 
     glBindVertexArray(va.GetArrayBuffer());
     glDrawElements(GL_TRIANGLES, m_NumIndices, GL_UNSIGNED_INT, 0);

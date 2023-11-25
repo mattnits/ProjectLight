@@ -15,13 +15,13 @@ glm::mat4 Renderer::ProjectionMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ViewMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ModelMatrix = glm::mat4(1.0f);
 glm::vec3 Renderer::CameraPosition = glm::vec3(0.0f);
-bool Renderer::WireframeActive = false;
 float Renderer::CameraRotation = 0.0f;
+bool Renderer::WireframeActive = false;
 
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
     Renderer::ProjectionMatrix = ProjectionMatrix;
-    Renderer::CameraPosition = glm::vec3(0, 0, 5);
-    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), DegreeToRadian(Renderer::CameraRotation), glm::vec3(1, 0, 0));
+    Renderer::CameraPosition = glm::vec3(0, 1.5, 5);
+    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(1, 0, 0));
     Renderer::ViewMatrix = glm::inverse(transform);
 }
 
@@ -45,20 +45,35 @@ glm::mat4 Renderer::GetModelViewMatrix() {
 
 void Renderer::UpdateCamera(float x, float y, float z, float rotation, glm::vec3 rotationAxis) {
     Renderer::CameraPosition = glm::vec3(Renderer::CameraPosition.x + x, Renderer::CameraPosition.y + y, Renderer::CameraPosition.z + z);
-    Renderer::CameraRotation += DegreeToRadian(rotation);
+    Renderer::UpdateCameraRotation(rotation);
     glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, rotationAxis);
     Renderer::ViewMatrix = glm::inverse(transform);
     Logs::CreateLog(std::string("Camera at position: ") + 
         std::to_string(Renderer::CameraPosition.x) + ", " + 
         std::to_string(Renderer::CameraPosition.y) + ", " + 
         std::to_string(Renderer::CameraPosition.z) + " Rotation: " +
-        std::to_string(CameraRotation),
+        std::to_string(CameraRotation) + " radians = " +
+        std::to_string(RadiansToDegrees(CameraRotation)) + " degrees ",
         Data
     );
 }
 
-float Renderer::DegreeToRadian(float degrees) {
-    return degrees * ( glm::pi<float>() / 180);
+void Renderer::UpdateCameraRotation(float rotation) {
+    float radians = DegreesToRadians(rotation) + Renderer::CameraRotation;
+    if (radians < 0) {
+        radians = 6.28319 + radians;
+    } else if (radians > 6.283) {
+        radians = 6.283 - radians;
+    }
+    Renderer::CameraRotation = radians;
+}
+
+float Renderer::DegreesToRadians(float degrees) {    
+    return degrees *  glm::pi<float>() / 180;
+}
+
+float Renderer::RadiansToDegrees(float radians) {
+    return radians * 180 / glm::pi<float>();
 }
 
 void Renderer::Render(Shader* shader, unsigned int vertexArray) {
