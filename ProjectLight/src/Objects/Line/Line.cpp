@@ -3,6 +3,7 @@
 #include "../../Renderer/Renderer.h"
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
+#include <iostream>
 
 Line::Line(glm::vec3 start, glm::vec3 end, glm::vec4 color) {
     m_Start = start;
@@ -35,15 +36,14 @@ void Line::SetVertexArray() {
 
 void Line::SetShaders() {
     m_Shader = new Shader("Line/Line.vert", "Line/Line.frag");
+    m_Shader->Bind();
+    std::cout << m_Color.x << ", " << m_Color.y << ", " << m_Color.z << "\n";
+    m_Shader->UploadUniformVec3("color", m_Color);
 }
 
 void Line::Render() {
-    Shader shader = Line::GetShader();
-    shader.Bind();
-    glm::mat4 mvp = Renderer::GetModelViewMatrix();
-    shader.UploadUniformMat4("MVP", mvp);
-    shader.UploadUniformVec3("color", m_Color);
     glBindVertexArray(m_VertexArray->GetArrayBuffer());
+    glm::mat4 mvp = Renderer::GetModelViewMatrix();
+    m_Shader->UploadUniformMat4("MVP", mvp);
     glDrawArrays(GL_LINES, 0, 2);
-      
 }

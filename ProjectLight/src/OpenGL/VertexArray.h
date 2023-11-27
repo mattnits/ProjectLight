@@ -5,13 +5,6 @@ class VertexArray {
 	public:
 		VertexArray(float vertices[], int size, bool hasElementBuffer = false);
 
-		// VertexArray(const VertexArray&) = delete;
-		// VertexArray& operator=(const VertexArray &) = delete;
-		
-		// VertexArray(const VertexArray&& other);
-		// VertexArray(VertexArray&& other);
-		// VertexArray& operator=(VertexArray&& other) noexcept;
-
 		void SetElementBuffer(unsigned int indicies[], int size);
 		void SetColorBuffer(float colors[], int size);
 
