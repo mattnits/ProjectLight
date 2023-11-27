@@ -64,45 +64,41 @@ void Tile::SetVertexArray() {
 
     m_NumIndices = 36;
 
-    m_VertexArray.reset(new VertexArray(vertices, 42, true));
-    m_VertexArray->SetElementBuffer(indices, m_NumIndices);
+    glGenVertexArrays(1, &m_VAO);
+    glGenBuffers(1, &m_VBO);
+    glGenBuffers(1, &m_EBO);
+    glBindVertexArray(m_VAO);
 
-    // glGenVertexArrays(1, &m_VAO);
-    // glGenBuffers(1, &m_VBO);
-    // glGenBuffers(1, &m_EBO);
-    // glBindVertexArray(m_VAO);
+    glBindBuffer(GL_ARRAY_BUFFER, m_VBO); 
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 42, vertices, GL_STATIC_DRAW);
 
-    // glBindBuffer(GL_ARRAY_BUFFER, m_VBO); 
-    // glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 42, vertices, GL_STATIC_DRAW);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * m_NumIndices, indices, GL_STATIC_DRAW);
 
-    // glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
-    // glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * m_NumIndices, indices, GL_STATIC_DRAW);
-
-    // glEnableVertexAttribArray(0);
-    // glVertexAttribPointer(
-    //     0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
-    //     3,                  // size
-    //     GL_FLOAT,           // type
-    //     GL_FALSE,           // normalized?
-    //     0,  // stride
-    //     (void*)0            // array buffer offset
-    // );
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(
+        0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
+        3,                  // size
+        GL_FLOAT,           // type
+        GL_FALSE,           // normalized?
+        0,  // stride
+        (void*)0            // array buffer offset
+    );
     
-    // glBindBuffer(GL_ARRAY_BUFFER, 0); 
-    // glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0); 
+    glBindVertexArray(0);
 }
 
 void Tile::SetShaders() {
     m_Shader = new Shader("Hexagon/Hexagon.vert", "Hexagon/Hexagon.frag");
-    
+    m_Shader->Bind();
 }
 
 void Tile::Render() {
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
-    m_Shader->Bind();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);
-    glBindVertexArray(m_VertexArray->GetArrayBuffer());
+    glBindVertexArray(m_VAO);
     glDrawElements(GL_TRIANGLES, m_NumIndices, GL_UNSIGNED_INT, 0);
 }
