@@ -150,6 +150,7 @@
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
     <ClCompile Include="src\Objects\Triangle\Triangle.cpp" />
+    <ClCompile Include="src\Time\Time.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
     <ClCompile Include="World\WorldObject.cpp" />
     <ClCompile Include="World\World.cpp" />
@@ -169,6 +170,7 @@
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Window\ProjectWindow.h" />
     <ClInclude Include="src\Objects\Triangle\Triangle.h" />
+    <ClInclude Include="src\Time\Time.h" />
     <ClInclude Include="World\WorldObject.h" />
     <ClInclude Include="World\World.h" />
   </ItemGroup>
