@@ -5,10 +5,10 @@ class WorldObject;
 
 class World {
     public:
-        static void Init();
-        static void Destroy();
-        static void CreateItems();
-        static void Render();
+        World();
+        void Destroy();
+        void CreateItems();
+        void Render();
     private:
-        static std::vector<WorldObject*> *m_WorldObjects;
+        std::vector<WorldObject*> m_WorldObjects;
 };

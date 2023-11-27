@@ -19,7 +19,6 @@ Tile::Tile(glm::vec4 color, glm::vec3 position) {
 
 Tile::~Tile() {
     delete m_Shader;
-    delete m_VertexArray;
 }
 
 void Tile::SetVertexArray() {
@@ -64,8 +63,7 @@ void Tile::SetVertexArray() {
     };
 
     m_NumIndices = 36;
-
-    m_VertexArray = new VertexArray(vertices, 42, true);
+    m_VertexArray.reset(new VertexArray(vertices, 42, true));
     m_VertexArray->SetElementBuffer(indices, m_NumIndices);
 
 }
@@ -76,13 +74,12 @@ void Tile::SetShaders() {
 
 void Tile::Render() {
     Shader shader = Tile::GetShader();
-    VertexArray va = Tile::GetVertexArray();
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
     shader.Bind();
     shader.UploadUniformMat4("MVP", mvp);
     shader.UploadUniformVec4("a_color", m_Color);
     shader.UploadUniformVec3("a_transform", m_Position);
 
-    glBindVertexArray(va.GetArrayBuffer());
+    glBindVertexArray(Tile::m_VertexArray->GetArrayBuffer());
     glDrawElements(GL_TRIANGLES, m_NumIndices, GL_UNSIGNED_INT, 0);
 }

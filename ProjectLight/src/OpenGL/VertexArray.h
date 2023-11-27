@@ -4,18 +4,22 @@
 class VertexArray {
 	public:
 		VertexArray(float vertices[], int size, bool hasElementBuffer = false);
-		VertexArray(float vertices[], int posSize, unsigned int indicies[], int indSize);
+
+		// VertexArray(const VertexArray&) = delete;
+		// VertexArray& operator=(const VertexArray &) = delete;
+		
+		// VertexArray(const VertexArray&& other);
+		// VertexArray(VertexArray&& other);
+		// VertexArray& operator=(VertexArray&& other) noexcept;
 
 		void SetElementBuffer(unsigned int indicies[], int size);
 		void SetColorBuffer(float colors[], int size);
 
-		unsigned int GetArrayBuffer() { return m_VertexArray; }
-		unsigned int GetVertexBuffer() { return m_VertexBuffer; }
+		unsigned int GetArrayBuffer() { return m_VAO; }
+		unsigned int GetVertexBuffer() { return m_VBO; }
 		unsigned int GetElementBuffer() { return m_ElementBuffer; }
-		int GetNumVerticies() { return m_numVertices; }
 
 	private:
-		unsigned int m_VertexArray, m_VertexBuffer, m_ElementBuffer, m_ColorBuffer;
-		int m_numVertices;
+		unsigned int m_VAO, m_VBO, m_ElementBuffer, m_ColorBuffer;
 
 };

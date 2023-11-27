@@ -1,11 +1,10 @@
 #pragma once
 #include "../src/OpenGL/VertexArray.h"
 #include "../src/Shaders/Shader.h"
+#include <memory>
 
 class WorldObject {
     public:
-        VertexArray GetVertexArray() { return *m_VertexArray; }
-        VertexArray GetColorArray() { return *m_ColorArray; }
         Shader GetShader() { return *m_Shader; }
         void virtual Render() {}
         void virtual SetVertexArray() {}
@@ -13,8 +12,7 @@ class WorldObject {
 
     protected:
         Shader* m_Shader;
-        VertexArray* m_VertexArray;
-        VertexArray* m_ColorArray;
+        std::shared_ptr<VertexArray> m_VertexArray;
         glm::vec3 m_Position;
         float m_SizeRatio;
 };
