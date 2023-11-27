@@ -3,14 +3,16 @@
 
 class VertexArray {
 	public:
-		VertexArray();
-		VertexArray(glm::vec4 positions[]);
+		VertexArray(float vertices[], int size, bool hasElementBuffer = false);
 
-		unsigned int getArray() { return m_VertexArray; }
-		int getNumVerticies() { return m_numVertices; }
+		void SetElementBuffer(unsigned int indicies[], int size);
+		void SetColorBuffer(float colors[], int size);
+
+		unsigned int GetArrayBuffer() { return m_VAO; }
+		unsigned int GetVertexBuffer() { return m_VBO; }
+		unsigned int GetElementBuffer() { return m_ElementBuffer; }
 
 	private:
-		unsigned int m_VertexArray, m_vertexBuffer, m_ElementBuffer;
-		int m_numVertices;
+		unsigned int m_VAO, m_VBO, m_ElementBuffer, m_ColorBuffer;
 
 };

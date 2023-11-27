@@ -81,16 +81,25 @@ void Shader::Unbind() const {
 }
 
 // SHADER MUST BE BOUND FIRST
-void Shader::UploadUniformMat4(const std::string& name, const glm::mat4& matrix) {
-    GLint location = glGetUniformLocation(m_RendererID, name.c_str());
-    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
-}
-
 void Shader::UploadFloat(const std::string& name, const float value) {
     GLint location = glGetUniformLocation(m_RendererID, name.c_str());
     glUniform1f(location, value);
 }
 
+void Shader::UploadUniformVec3(const std::string& name, const glm::vec3& vec) {
+    GLint location = glGetUniformLocation(m_RendererID, name.c_str());
+    glUniform3fv(location, 1, glm::value_ptr(vec));
+}
+
+void Shader::UploadUniformVec4(const std::string& name, const glm::vec4& vec) {
+    GLint location = glGetUniformLocation(m_RendererID, name.c_str());
+    glUniform4fv(location, 1, glm::value_ptr(vec));
+}
+
+void Shader::UploadUniformMat4(const std::string& name, const glm::mat4& matrix) {
+    GLint location = glGetUniformLocation(m_RendererID, name.c_str());
+    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
+}
 
 // https://learnopengl.com/Getting-started/Shaders
 // Used to read shader files and convert them to strings

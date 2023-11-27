@@ -2,6 +2,7 @@
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtx/string_cast.hpp>
+#include <glm/ext/scalar_constants.hpp>
 #include <iostream>
 
 #include "Renderer.h"
@@ -15,11 +16,12 @@ glm::mat4 Renderer::ViewMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ModelMatrix = glm::mat4(1.0f);
 glm::vec3 Renderer::CameraPosition = glm::vec3(0.0f);
 float Renderer::CameraRotation = 0.0f;
+bool Renderer::WireframeActive = false;
 
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
     Renderer::ProjectionMatrix = ProjectionMatrix;
-    Renderer::CameraPosition = glm::vec3(0,0,15);
-    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(0, 1, 0));
+    Renderer::CameraPosition = glm::vec3(0, 1.5, 5);
+    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(1, 0, 0));
     Renderer::ViewMatrix = glm::inverse(transform);
 }
 
@@ -41,17 +43,37 @@ glm::mat4 Renderer::GetModelViewMatrix() {
     return mvp;
 }
 
-void Renderer::UpdateCamera(int x, int y, int z, float rotation, glm::vec3 rotationAxis) {
+void Renderer::UpdateCamera(float x, float y, float z, float rotation, glm::vec3 rotationAxis) {
     Renderer::CameraPosition = glm::vec3(Renderer::CameraPosition.x + x, Renderer::CameraPosition.y + y, Renderer::CameraPosition.z + z);
-    Renderer::CameraRotation += rotation;
+    Renderer::UpdateCameraRotation(rotation);
     glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, rotationAxis);
     Renderer::ViewMatrix = glm::inverse(transform);
     Logs::CreateLog(std::string("Camera at position: ") + 
         std::to_string(Renderer::CameraPosition.x) + ", " + 
         std::to_string(Renderer::CameraPosition.y) + ", " + 
-        std::to_string(Renderer::CameraPosition.z),
+        std::to_string(Renderer::CameraPosition.z) + " Rotation: " +
+        std::to_string(CameraRotation) + " radians = " +
+        std::to_string(RadiansToDegrees(CameraRotation)) + " degrees ",
         Data
     );
+}
+
+void Renderer::UpdateCameraRotation(float rotation) {
+    float radians = DegreesToRadians(rotation) + Renderer::CameraRotation;
+    if (radians < 0) {
+        radians = 6.28319 + radians;
+    } else if (radians > 6.283) {
+        radians = 6.283 - radians;
+    }
+    Renderer::CameraRotation = radians;
+}
+
+float Renderer::DegreesToRadians(float degrees) {    
+    return degrees *  glm::pi<float>() / 180;
+}
+
+float Renderer::RadiansToDegrees(float radians) {
+    return radians * 180 / glm::pi<float>();
 }
 
 void Renderer::Render(Shader* shader, unsigned int vertexArray) {
@@ -69,29 +91,7 @@ void Renderer::RenderBuffer(Shader* shader, VertexArray* va) {
     shader->UploadUniformMat4("MVP", mvp);
 
     glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va->getArray());
-    glVertexAttribPointer(
-        0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
-        3,                  // size
-        GL_FLOAT,           // type
-        GL_FALSE,           // normalized?
-        0,                  // stride
-        (void*)0            // array buffer offset
-    );
-    // Draw the triangle !
-    glDrawArrays(GL_TRIANGLES, 0, 36); // Starting from vertex 0; 3 vertices total -> 1 triangle
-    glDisableVertexAttribArray(0);
-}
-
-void Renderer::RenderWorldObject(WorldObject* worldObject) {
-    Shader shader = worldObject->GetShader();
-    VertexArray va = worldObject->GetVertexArray();
-    shader.Bind();
-    glm::mat4 mvp = GetModelViewMatrix();
-    shader.UploadUniformMat4("MVP", mvp);
-
-    glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va.getArray());
+    glBindBuffer(GL_ARRAY_BUFFER, va->GetVertexBuffer());
     glVertexAttribPointer(
         0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
         3,                  // size

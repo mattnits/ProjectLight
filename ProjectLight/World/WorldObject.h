@@ -1,16 +1,18 @@
 #pragma once
 #include "../src/OpenGL/VertexArray.h"
 #include "../src/Shaders/Shader.h"
+#include <memory>
 
 class WorldObject {
     public:
-        WorldObject(Shader* shader, VertexArray* vertexArray);
-        ~WorldObject();
-
-        VertexArray GetVertexArray() { return *m_VertexArray; }
         Shader GetShader() { return *m_Shader; }
+        void virtual Render() {}
+        void virtual SetVertexArray() {}
+        void virtual SetShaders() {}
 
-    private:
+    protected:
         Shader* m_Shader;
-        VertexArray* m_VertexArray;
+        std::shared_ptr<VertexArray> m_VertexArray;
+        glm::vec3 m_Position;
+        float m_SizeRatio;
 };

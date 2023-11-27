@@ -7,13 +7,14 @@ class Shader {
 public:
 	Shader(std::string vertexSrc, std::string fragmentSrc);
 	~Shader();
-
 	
 	void Bind() const;
 	void Unbind() const;
 
-	void UploadUniformMat4(const std::string& name, const glm::mat4& matrix);
 	void UploadFloat(const std::string& name, const float value);
+	void UploadUniformVec3(const std::string& name, const glm::vec3& vec);
+	void UploadUniformVec4(const std::string& name, const glm::vec4& vec);
+	void UploadUniformMat4(const std::string& name, const glm::mat4& matrix);
 
 private:
 	uint32_t m_RendererID;

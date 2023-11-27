@@ -26,7 +26,6 @@ ProjectWindow::~ProjectWindow() {
     Logs::CreateLog("Destroying window", Warning);
     glfwDestroyWindow(m_Window);
     m_Window = nullptr;
-    World::Destroy();
     glfwTerminate();
 }
 
@@ -61,16 +60,18 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
     Renderer::CreateRenderer(ProjectionMatrix);
     UserInput::Init(m_Window);
-    World::Init();
-    World::CreateItems();
+    m_World.reset(new World());
+    m_World->CreateItems();
 }
 
 void ProjectWindow::Update() {
     UserInput::IsScrollWheelMoved();
-    Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
+    // Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
+    Renderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
+
     Renderer::Clear();
 
-    World::Render();
+    m_World->Render();
 
     glfwSwapBuffers(m_Window);
     glfwPollEvents();

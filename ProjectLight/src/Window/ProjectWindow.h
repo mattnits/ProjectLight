@@ -2,6 +2,7 @@
 
 struct GLFWwindow;
 class World;
+#include <memory>
 
 class ProjectWindow {
     public:
@@ -14,5 +15,6 @@ class ProjectWindow {
         inline virtual void* GetWindow() const { return m_Window; }
     private:
         GLFWwindow* m_Window;
+        std::unique_ptr<World> m_World;
 };
 
