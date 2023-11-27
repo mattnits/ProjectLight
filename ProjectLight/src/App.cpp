@@ -5,6 +5,7 @@
 #include "./Window/ProjectWindow.h"
 #include "./Logs/Logs.h"
 #include "../Utils/Utils.cpp"
+#include "./Time/Time.h"
 
 // The core of the engine
 // All aspects of the engine go through here
@@ -17,19 +18,20 @@ App::App() :
     accumulateTime(0.f)
 {
 
-    Screen = new ProjectWindow();
+    m_Screen = new ProjectWindow();
+    m_Time.reset(new Time());
     
     EventSystem::CreateQueue();
 
     Logs::CreateLog("Engine starting...", Warning);
     // intervalTime = 1.0 / 300; // The 300 is the max frames. See .h file for more (NOT USED)
 
-    Screen->Create(1920, 1080, false); // TODO: This will be changes when config files are made
+    m_Screen->Create(1920, 1080, false); // TODO: This will be changes when config files are made
 }
 
 App::~App() {
     Logs::CreateLog("Engine stopped successfully!", Info);
-    delete Screen;
+    delete m_Screen;
     EventSystem::DeleteQueue();
 }
 
@@ -48,18 +50,18 @@ void App::Run() {
 }
 
 void App::Update() {
-    //std::string s = "Delta: " + std::to_string(Clock.GetDeltaTime()) + " Elapsed: " + std::to_string(Clock.GetElapsedTime()) + " FrameRate: " + std::to_string(Clock.GetFrameRate());
-    // Logs.createLog(Info, s, std::source_location::current());
+    std::string s = "Delta: " + std::to_string(m_Time->GetDeltaTime()) + " Elapsed: " + std::to_string(m_Time->GetElapsedTime()) + " FrameRate: " + std::to_string(m_Time->GetFrameRate());
+    Logs::CreateLog(s.c_str(), Info);
 
-    //Clock.Update();
-    //accumulateTime += Clock.GetDeltaTime();
+    m_Time->Update();
+    accumulateTime += m_Time->GetDeltaTime();
 
     // Update time for all other classes (Ex. Events, audio, render, etc)
     // Maybe pass event to every update and then have a poll function in event that takes a component to check whether there is an event for that component
     EventSystem::Poll();
     CheckForEvent();
     if (m_isGameRunning) {
-        Screen->Update();
+        m_Screen->Update();
     }
     EventSystem::ClearCurrentValue();
 }

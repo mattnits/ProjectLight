@@ -1,6 +1,7 @@
 #pragma once
-
+#include <memory>
 class ProjectWindow;
+class Time;
 
 class App {
 public:
@@ -19,5 +20,6 @@ private:
     double runningTime;
     double accumulateTime;
     
-    class ProjectWindow* Screen;
+    class ProjectWindow* m_Screen;
+    std::unique_ptr<Time> m_Time;
 };
