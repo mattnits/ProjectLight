@@ -30,7 +30,7 @@ void World::CreateItems() {
     // m_WorldObjects->push_back(new Cube());
     // m_WorldObjects->push_back(new Hexagon());
     m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f)) );
-    m_WorldObjects.push_back( new Tile(glm::vec4(0.0f, 0.0f, 1.0f, 1.0f), glm::vec3(2.0f, 0.0f, 0.0f)) );
+    m_WorldObjects.push_back( new Tile(glm::vec4(0.0f, 0.0f, 1.0f, 1.0f), glm::vec3(1.0f, 0.0f, 0.0f)) );
 
 }
 

@@ -4,6 +4,7 @@
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 #include <iostream>
+#include <vector>
 
 Tile::Tile() {
     SetVertexArray();
@@ -24,21 +25,50 @@ Tile::~Tile() {
 void Tile::SetVertexArray() {
     // Goes counter clockwise
     float vertices[] = {
-        0.0f, 1.0f, 0.0f,   // 0
-        0.0f, 1.0f, 1.0f,   // 1
-        -1.0f, 1.0f, 0.5f,  // 2
-        -1.0f, 1.0f, -0.5f, // 3
-        0.0f, 1.0f, -1.0f,  // 4
-        1.0f, 1.0f, -0.5f,  // 5
-        1.0f, 1.0f, 0.5f,   // 6
+        0.0f, 1.0f, 0.0f,    // 0
+        0.0f, 1.0f, 0.5f,    // 1
+        -0.5f, 1.0f, 0.25f,  // 2
+        -0.5f, 1.0f, -0.25f, // 3
+        0.0f, 1.0f, -0.5f,   // 4
+        0.5f, 1.0f, -0.25f,  // 5
+        0.5f, 1.0f, 0.25f,   // 6
 
-        0.0f, 0.0f, 0.0,   // 7
-        0.0f, 0.0f, 1.0,   // 8
-        -1.0f, 0.0f, 0.5,  // 9
-        -1.0f, 0.0f, -0.5, // 10
-        0.0f, 0.0f, -1.0,  // 11
-        1.0f, 0.0f, -0.5,  // 12
-        1.0f, 0.0f, 0.5,   // 13
+        0.0f, 0.0f, 0.0,     // 7
+        0.0f, 0.0f, 0.5,     // 8
+        -0.5f, 0.0f, 0.25,   // 9
+        -0.5f, 0.0f, -0.25,  // 10
+        0.0f, 0.0f, -0.5,    // 11
+        0.5f, 0.0f, -0.25,   // 12
+        0.5f, 0.0f, 0.25,    // 13
+    };
+
+    std::vector<unsigned int> test = {
+        1, 2, 0,
+        2, 3, 0,
+        3, 4, 0,
+        4, 5, 0,
+        5, 6, 0,
+        1, 6, 0,
+
+        8, 9, 7,
+        9, 10, 7,
+        10, 11, 7,
+        11, 12, 7,
+        12, 13, 7,
+        8, 13, 7,
+
+        1, 8, 2,
+        2, 8, 9,
+        2, 3, 9,
+        3, 9, 10,
+        3, 4, 10,
+        4, 10, 11,
+        4, 5, 11,
+        5, 11, 12,
+        5, 6, 12,
+        6, 12, 13,
+        6, 1, 13,
+        1, 13, 8,
     };
 
     unsigned int indices[] = {
@@ -81,7 +111,7 @@ void Tile::SetVertexArray() {
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 42, vertices, GL_STATIC_DRAW);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * m_NumIndices, indices, GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * m_NumIndices, test.data(), GL_STATIC_DRAW);
 
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(
