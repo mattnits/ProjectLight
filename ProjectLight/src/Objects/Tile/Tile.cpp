@@ -100,7 +100,7 @@ void Tile::SetVertexArray() {
         1, 13, 8,
     };
 
-    m_NumIndices = 72;
+    m_NumIndices = test.size();
 
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_VBO);

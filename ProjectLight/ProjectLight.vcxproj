@@ -135,7 +135,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\Objects\Cube.cpp" />
+    <ClCompile Include="src\Objects\Cube\Cube.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp" />
     <ClCompile Include="src\Objects\Line\Line.cpp" />
@@ -156,7 +156,7 @@
     <ClCompile Include="World\World.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\Objects\Cube.h" />
+    <ClInclude Include="src\Objects\Cube\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
     <ClInclude Include="src\Objects\Hexagon\Hexagon.h" />
     <ClInclude Include="src\Objects\Line\Line.h" />

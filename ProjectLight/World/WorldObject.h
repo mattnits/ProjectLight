@@ -14,5 +14,9 @@ class WorldObject {
         Shader* m_Shader;
         std::shared_ptr<VertexArray> m_VertexArray;
         glm::vec3 m_Position;
+        glm::vec3 m_Size;
         float m_SizeRatio;
+        glm::vec4 m_Color;
+        int m_NumIndices;
+        unsigned int m_VAO, m_VBO, m_EBO;
 };

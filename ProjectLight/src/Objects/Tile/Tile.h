@@ -11,8 +11,4 @@ class Tile : public WorldObject {
     private:
         void SetVertexArray();
         void SetShaders();
-        glm::vec4 m_Color;
-        bool m_Back;
-        int m_NumIndices;
-        unsigned int m_VAO, m_VBO, m_EBO;
 };
