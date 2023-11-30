@@ -6,6 +6,8 @@
 #include <glm/glm.hpp>
 #include <iostream>
 #include <memory>
+#include <ft2build.h>
+#include FT_FREETYPE_H  
 
 #include "./src/App.h"
 
@@ -31,7 +33,7 @@ void operator delete(void* memory, size_t size) {
 }
 
 int main() {
-	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 	Metrics.CurrentUsage();
 	static App app;
 	Metrics.CurrentUsage();
