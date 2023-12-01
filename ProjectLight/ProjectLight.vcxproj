@@ -104,7 +104,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/include;$(SolutionDir)/ProjectLight/external/glad/include;$(SolutionDir)/ProjectLight/external/glew-2.1.0/include;$(SolutionDir)/ProjectLight/external/glm;$(SolutionDir)/ProjectLight/external/stb;$(SolutionDir)/ProjectLight/external/freetype/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/include;$(SolutionDir)/ProjectLight/external/glad/include;$(SolutionDir)/ProjectLight/external/glew-2.1.0/include;$(SolutionDir)/ProjectLight/external/glm;$(SolutionDir)/ProjectLight/external/stb;$(SolutionDir)/ProjectLight/external/freetype/include;$(SolutionDir)/ProjectLight/external/bullet3/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -122,7 +122,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/include;$(SolutionDir)/ProjectLight/external/glad/include;$(SolutionDir)/ProjectLight/external/glew-2.1.0/include;$(SolutionDir)/ProjectLight/external/glm;$(SolutionDir)/ProjectLight/external/stb;$(SolutionDir)/ProjectLight/external/freetype/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/include;$(SolutionDir)/ProjectLight/external/glad/include;$(SolutionDir)/ProjectLight/external/glew-2.1.0/include;$(SolutionDir)/ProjectLight/external/glm;$(SolutionDir)/ProjectLight/external/stb;$(SolutionDir)/ProjectLight/external/freetype/include;$(SolutionDir)/ProjectLight/external/bullet3/src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
