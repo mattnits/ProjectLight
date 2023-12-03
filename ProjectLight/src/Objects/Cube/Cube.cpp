@@ -20,15 +20,15 @@ Cube::~Cube() {
 
 void Cube::SetVertexArray() {
     float vertices[] = {
-        -0.5f, 1.0f, 0.5f,   // 0
-        -0.5f, 1.0f, -0.5f,  // 1
-        0.5f, 1.0f, -0.5f,   // 2
-        0.5f, 1.0f, 0.5f,    // 3
+        -0.25f, 1.0f, 0.25f,   // 0
+        -0.25f, 1.0f, -0.25f,  // 1
+        0.25f, 1.0f, -0.25f,   // 2
+        0.25f, 1.0f, 0.25f,    // 3
 
-        -0.5f, 0.0f, 0.5f,   // 4
-        -0.5f, 0.0f, -0.5f,  // 5
-        0.5f, 0.0f, -0.5f,   // 6
-        0.5f, 0.0f, 0.5f,    // 7
+        -0.25f, 0.0f, 0.25f,   // 4
+        -0.25f, 0.0f, -0.25f,  // 5
+        0.25f, 0.0f, -0.25f,   // 6
+        0.25f, 0.0f, 0.25f,    // 7
     };
 
     std::vector<unsigned int> indices = {
@@ -78,11 +78,22 @@ void Cube::SetShaders() {
     m_Shader->Bind();
 }
 
-
-void Cube::Render() {
+void Cube::CheckCollision(std::vector<WorldObject*> objects) {
     collider->CheckCollision();
+    for (auto obj = objects.cbegin(); obj != objects.cend(); ++obj) {
+        if ( (*obj)->GetPosition().x == m_Position.x && (*obj)->GetPosition().z == m_Position.z
+            && (*obj)->GetPosition().y < m_Position.y && (*obj)->GetPosition().y >= (m_Position.y + collider->GetVelocity()) ) {
+            collider->SetCollision(true);
+            m_Position.y == (*obj)->GetPosition().y;
+            break;
+        }
+    }
     m_Position.y += collider->GetVelocity();
     std::cout << m_Position.y << "\n";
+}
+
+
+void Cube::Render() {
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);

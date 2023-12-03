@@ -2,7 +2,7 @@
 
 class Collider {
     public:
-        float virtual GetVelocity();
+        float virtual GetVelocity() { return 0.0f; }
     protected:
         float m_Velocity;
         bool m_Collision;

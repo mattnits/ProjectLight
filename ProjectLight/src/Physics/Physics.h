@@ -1,2 +1,2 @@
 
-const float GRAVITY = -9.0f; 
+const float GRAVITY = -3.0f; 

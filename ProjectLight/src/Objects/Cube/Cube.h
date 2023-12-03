@@ -9,6 +9,10 @@ class Cube : public WorldObject {
         ~Cube();
 
         void Render();
+        void CheckCollision(std::vector<WorldObject*> objects);
+        
+        glm::vec3 GetPosition() { return m_Position; }
+       
     private:
         void SetVertexArray();
         void SetShaders();

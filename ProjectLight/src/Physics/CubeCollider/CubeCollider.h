@@ -7,4 +7,8 @@ class CubeCollider : Collider {
 
         void CheckCollision();
         float GetVelocity() { return m_Velocity; }
+        void SetCollision(bool col) { 
+            m_Collision = col;
+            m_Velocity = 0; 
+        }
 };

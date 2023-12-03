@@ -2,6 +2,7 @@
 #include "../src/OpenGL/VertexArray.h"
 #include "../src/Shaders/Shader.h"
 #include <memory>
+#include <vector>
 
 class WorldObject {
     public:
@@ -9,6 +10,8 @@ class WorldObject {
         void virtual Render() {}
         void virtual SetVertexArray() {}
         void virtual SetShaders() {}
+        void virtual CheckCollision(std::vector<WorldObject*>) {}
+        glm::vec3 virtual GetPosition() { return m_Position;  }
 
     protected:
         Shader* m_Shader;
