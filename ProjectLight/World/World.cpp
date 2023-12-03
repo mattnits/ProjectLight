@@ -11,7 +11,6 @@
 #include "../src/Shaders/Shader.h"
 #include "../src/Renderer/Renderer.h"
 #include <memory>
-#include "btBulletDynamicsCommon.h"
 
 World::World() {}
 

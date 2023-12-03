@@ -1,5 +1,7 @@
 #pragma once
 #include "../../World//WorldObject.h"
+#include "../../Physics/CubeCollider/CubeCollider.h"
+#include <memory>
 
 class Cube : public WorldObject {
     public:
@@ -10,4 +12,5 @@ class Cube : public WorldObject {
     private:
         void SetVertexArray();
         void SetShaders();
+        std::unique_ptr<CubeCollider> collider;
 };

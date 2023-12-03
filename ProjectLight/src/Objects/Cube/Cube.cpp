@@ -4,12 +4,14 @@
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 #include <vector>
+#include <iostream>
 
 Cube::Cube(glm::vec3 position, glm::vec3 size, glm::vec4 color) {
     SetVertexArray();
     SetShaders();
     m_Color = color;
     m_Position = position;
+    collider.reset(new CubeCollider());
 }
 
 Cube::~Cube() {
@@ -78,6 +80,9 @@ void Cube::SetShaders() {
 
 
 void Cube::Render() {
+    collider->CheckCollision();
+    m_Position.y += collider->GetVelocity();
+    std::cout << m_Position.y << "\n";
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);
