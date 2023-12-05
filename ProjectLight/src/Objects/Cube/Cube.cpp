@@ -83,7 +83,6 @@ void Cube::SetShaders() {
 void Cube::CheckCollision(std::vector<WorldObject*> objects) {
     collider->CheckCollision();
     for (auto obj = objects.cbegin(); obj != objects.cend(); ++obj) {
-        std::cout << (*obj)->GetPosition().x << ", "  << m_Position.x <<  "<< X >> " <<   (*obj)->GetPosition().z <<  ", " << m_Position.z << " << Z\n";
         if ( (*obj)->GetPosition().x == m_Position.x && (*obj)->GetPosition().z == m_Position.z
             && (*obj)->GetPosition().y < m_Position.y && (*obj)->GetPosition().y >= (m_Position.y + collider->GetVelocity()) ) {
             collider->SetCollision(true);
