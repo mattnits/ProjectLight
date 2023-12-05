@@ -89,8 +89,11 @@ void Cube::CheckCollision(std::vector<WorldObject*> objects) {
             collider->SetCollision(true);
             m_Position.y == (*obj)->GetPosition().y;
             break;
+        } else if (collider->HasCollision()) {
+            collider->SetCollision(false);  
         }
     }
+    
     m_Position.y += collider->GetVelocity();
 }
 

@@ -18,7 +18,7 @@ void World::Destroy() {
     for ( std::vector<WorldObject*>::iterator i = m_WorldObjects.begin(); i != m_WorldObjects.end(); ++i ) {
         delete *i;
     }
-    
+    delete m_Player;
     m_WorldObjects.clear(); 
 }
 
@@ -27,7 +27,7 @@ void World::CreateItems() {
     // m_WorldObjects.push_back(new Line( glm::vec3( 0.0f, 0.0f, 0.0f ), glm::vec3( 0.0f, 2.0f, 0.0f ), glm::vec4(0.0f, 1.0f, 0.0f, 1.0f ) ) );
     m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f)) );
     m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(1.0f, 0.0f, 0.0f)) );
-    m_WorldObjects.push_back(new Cube( glm::vec3(0.0f, 2.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec4(0.0f, 0.0f, 1.0f, 1.0f) ) );
+    m_Player = new Cube( glm::vec3(0.0f, 2.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec4(0.0f, 0.0f, 1.0f, 1.0f) );
 }
 
 void World::Render() {
@@ -38,8 +38,10 @@ void World::Render() {
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     }
     for (auto obj = m_WorldObjects.cbegin(); obj != m_WorldObjects.cend(); ++obj) {
-        (*obj)->CheckInput();
-        (*obj)->CheckCollision(m_WorldObjects);
         (*obj)->Render();
     }
+
+    m_Player->CheckInput();
+    m_Player->CheckCollision(m_WorldObjects);
+    m_Player->Render();
 }

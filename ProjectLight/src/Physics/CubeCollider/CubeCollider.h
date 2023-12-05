@@ -11,4 +11,5 @@ class CubeCollider : Collider {
             m_Collision = col;
             m_Velocity = 0; 
         }
+        bool HasCollision() { return m_Collision; }
 };

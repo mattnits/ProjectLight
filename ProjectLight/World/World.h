@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <memory>
 
 class WorldObject;
 
@@ -11,4 +12,6 @@ class World {
         void Render();
     private:
         std::vector<WorldObject*> m_WorldObjects;
+        WorldObject* m_Player;
+
 };
