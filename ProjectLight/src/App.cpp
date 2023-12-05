@@ -51,7 +51,7 @@ void App::Run() {
 
 void App::Update() {
     std::string s = "Delta: " + std::to_string(m_Time->GetDeltaTime()) + " Elapsed: " + std::to_string(m_Time->GetElapsedTime()) + " FrameRate: " + std::to_string(m_Time->GetFrameRate());
-    Logs::CreateLog(s.c_str(), Info);
+    // Logs::CreateLog(s.c_str(), Info);
 
     m_Time->Update();
     accumulateTime += m_Time->GetDeltaTime();

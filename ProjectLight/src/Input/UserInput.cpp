@@ -46,18 +46,36 @@ void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods
 	}
 
 	if (key == GLFW_KEY_W) {
+		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_UP);
+        // Renderer::UpdateCamera(0, 0, -0.5, 0, glm::vec3(1, 0, 0));
+	}
+	if (key == GLFW_KEY_A) {
+		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_LEFT);
+        // Renderer::UpdateCamera(-1, 0, 0, 1, glm::vec3(1, 0, 0));
+        // Renderer::UpdateCamera(-0.5, 0, 0, 0, glm::vec3(1, 0, 0));
+	}
+	if (key == GLFW_KEY_S) {
+		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_DOWN);
+        // Renderer::UpdateCamera(0, -1, 0, 1, glm::vec3(0, 1, 0));
+        // Renderer::UpdateCamera(0, 0, 0.5, 0, glm::vec3(1, 0, 0));
+	}
+	if (key == GLFW_KEY_D) {
+		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_RIGHT);
+        // Renderer::UpdateCamera(0.5, 0, 0, 0, glm::vec3(1, 0, 0));
+	}
+	if (key == GLFW_KEY_UP) {
 		// EventSystem::AddEvent(ADDRESS_RENDERER, ACTION_MOVE_UP);
         Renderer::UpdateCamera(0, 0, -0.5, 0, glm::vec3(1, 0, 0));
 	}
-	if (key == GLFW_KEY_A) {
+	if (key == GLFW_KEY_LEFT) {
         // Renderer::UpdateCamera(-1, 0, 0, 1, glm::vec3(1, 0, 0));
         Renderer::UpdateCamera(-0.5, 0, 0, 0, glm::vec3(1, 0, 0));
 	}
-	if (key == GLFW_KEY_S) {
+	if (key == GLFW_KEY_DOWN) {
         // Renderer::UpdateCamera(0, -1, 0, 1, glm::vec3(0, 1, 0));
         Renderer::UpdateCamera(0, 0, 0.5, 0, glm::vec3(1, 0, 0));
 	}
-	if (key == GLFW_KEY_D) {
+	if (key == GLFW_KEY_RIGHT) {
         Renderer::UpdateCamera(0.5, 0, 0, 0, glm::vec3(1, 0, 0));
 	}
 	if (key == GLFW_KEY_SPACE && action == GLFW_PRESS) {

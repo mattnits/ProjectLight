@@ -8,11 +8,8 @@ class Tile : public WorldObject {
         ~Tile();
 
         void Render();
+        glm::vec3 GetPosition() { return m_Position; }
     private:
         void SetVertexArray();
         void SetShaders();
-        glm::vec4 m_Color;
-        bool m_Back;
-        int m_NumIndices;
-        unsigned int m_VAO, m_VBO, m_EBO;
 };
