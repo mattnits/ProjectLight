@@ -11,6 +11,7 @@ class WorldObject {
         void virtual SetVertexArray() {}
         void virtual SetShaders() {}
         void virtual CheckCollision(std::vector<WorldObject*>) {}
+        void virtual CheckInput() {}
         glm::vec3 virtual GetPosition() { return m_Position;  }
 
     protected:

@@ -3,6 +3,8 @@
 #include "../../Renderer/Renderer.h"
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
+#include "../../Events/Events.h"
+#include "../../../Utils/Utils.cpp"
 #include <vector>
 #include <iostream>
 
@@ -81,6 +83,7 @@ void Cube::SetShaders() {
 void Cube::CheckCollision(std::vector<WorldObject*> objects) {
     collider->CheckCollision();
     for (auto obj = objects.cbegin(); obj != objects.cend(); ++obj) {
+        std::cout << (*obj)->GetPosition().x << ", "  << m_Position.x <<  "<< X >> " <<   (*obj)->GetPosition().z <<  ", " << m_Position.z << " << Z\n";
         if ( (*obj)->GetPosition().x == m_Position.x && (*obj)->GetPosition().z == m_Position.z
             && (*obj)->GetPosition().y < m_Position.y && (*obj)->GetPosition().y >= (m_Position.y + collider->GetVelocity()) ) {
             collider->SetCollision(true);
@@ -89,9 +92,16 @@ void Cube::CheckCollision(std::vector<WorldObject*> objects) {
         }
     }
     m_Position.y += collider->GetVelocity();
-    std::cout << m_Position.y << "\n";
 }
 
+void Cube::CheckInput() {
+    if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) return;
+
+    if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) { m_Position.z -= 1; }
+    if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) { m_Position.z += 1; }
+    if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) { m_Position.x -= 1; }
+    if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) { m_Position.x += 1; }
+}
 
 void Cube::Render() {
     glm::mat4 mvp = Renderer::GetModelViewMatrix();

@@ -10,6 +10,7 @@ class Cube : public WorldObject {
 
         void Render();
         void CheckCollision(std::vector<WorldObject*> objects);
+        void CheckInput();
         
         glm::vec3 GetPosition() { return m_Position; }
        
