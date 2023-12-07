@@ -16,22 +16,20 @@ struct Character {
 
 class Text {
     public:
-        Text(std::string text, float x, float y, float scale, glm::vec4 color);
+        Text();
 
-        void Render(glm::mat4 mvp);
+        void Render(std::string text, float x, float y, float scale, glm::vec4 color);
 
     private:
         std::map<GLchar, Character> Characters;
-        void SetVertexArray();
-        void SetShaders();
         
-        float m_XPos;
-        float m_yPos;
-        float m_Scale;
-        glm::vec3 m_Size;
-        glm::vec4 m_Color;
+        // float m_XPos;
+        // float m_yPos;
+        // float m_Scale;
+        // glm::vec3 m_Size;
+        // glm::vec4 m_Color;
 
         Shader* m_Shader;
-        unsigned int m_VAO, m_VBO, m_EBO;
+        unsigned int m_VAO, m_VBO;
         std::string m_Text;
 };

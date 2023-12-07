@@ -136,6 +136,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="MyTest.cpp" />
     <ClCompile Include="src\Objects\Cube\Cube.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp" />
@@ -251,6 +252,7 @@
     <ClInclude Include="external\freetype\include\freetype\tttags.h" />
     <ClInclude Include="external\freetype\include\freetype\ttunpat.h" />
     <ClInclude Include="external\freetype\include\ft2build.h" />
+    <ClInclude Include="MyTest.h" />
     <ClInclude Include="src\Objects\Cube\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
     <ClInclude Include="src\Objects\Hexagon\Hexagon.h" />

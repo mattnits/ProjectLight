@@ -12,12 +12,23 @@
 namespace fs = std::filesystem;
 
 // Adapted from https://learnopengl.com/In-Practice/Text-Rendering
-Text::Text(std::string text, float x, float y, float scale, glm::vec4 color) {
-    m_Text = text;
-    m_XPos = x;
-    m_yPos = y;
-    m_Scale = scale;
-    m_Color = color;
+Text::Text() {
+    // m_Text = text;
+    // m_XPos = x;
+    // m_yPos = y;
+    // m_Scale = scale;
+    // m_Color = color;
+
+    glEnable(GL_CULL_FACE);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(1920.f), 0.0f, static_cast<float>(1080.f));
+    m_Shader = new Shader("Font/Font.vert", "Font/Font.frag");
+    m_Shader->Bind();
+    m_Shader->UploadUniformMat4("MVP", projection);
+    
+    
     // FreeType
     // --------
     FT_Library ft;
@@ -35,7 +46,6 @@ Text::Text(std::string text, float x, float y, float scale, glm::vec4 color) {
         std::cout << "ERROR::FREETYPE: Failed to load font_name" << std::endl;
         return;
     }
-    std::cout << font_name << "\n";
 	
 	// load font as face
     FT_Face face;
@@ -93,35 +103,25 @@ Text::Text(std::string text, float x, float y, float scale, glm::vec4 color) {
     FT_Done_Face(face);
     FT_Done_FreeType(ft);
 
-    SetVertexArray();
-    SetShaders();
-}
-
-void Text::SetShaders() {
-    m_Shader = new Shader("Font/Font.vert", "Font/Font.frag");
-    m_Shader->Bind();
-}
-
-void Text::SetVertexArray() {
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_VBO);
     glBindVertexArray(m_VAO);
+
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
+
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
+
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 }
 
-void Text::Render(glm::mat4 mvp) {
-    m_Shader->UploadUniformMat4("MVP", mvp);
-    m_Shader->UploadUniformVec4("a_color", m_Color);
+void Text::Render(std::string text, float x, float y, float scale, glm::vec4 color) {
+    m_Shader->Bind();
+    m_Shader->UploadUniformVec4("a_color", color);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(m_VAO);
-    float x = m_XPos;
 
     // iterate through all characters
     std::string::const_iterator c;
@@ -129,11 +129,11 @@ void Text::Render(glm::mat4 mvp) {
     {
         Character ch = Characters[*c];
 
-        float xpos = x + ch.m_Bearing.x * m_Scale;
-        float ypos = m_yPos - (ch.m_Size.y - ch.m_Bearing.y) * m_Scale;
+        float xpos = x + ch.m_Bearing.x * scale;
+        float ypos = y - (ch.m_Size.y - ch.m_Bearing.y) * scale;
 
-        float w = ch.m_Size.x * m_Scale;
-        float h = ch.m_Size.y * m_Scale;
+        float w = ch.m_Size.x * scale;
+        float h = ch.m_Size.y * scale;
         // update VBO for each character
         float vertices[6][4] = {
             { xpos,     ypos + h,   0.0f, 0.0f },            
@@ -154,7 +154,7 @@ void Text::Render(glm::mat4 mvp) {
         // render quad
         glDrawArrays(GL_TRIANGLES, 0, 6);
         // now advance cursors for next glyph (note that advance is number of 1/64 pixels)
-        x += (ch.m_Advance >> 6) * m_Scale; // bitshift by 6 to get value in pixels (2^6 = 64 (divide amount of 1/64th pixels by 64 to get amount of pixels))
+        x += (ch.m_Advance >> 6) * scale; // bitshift by 6 to get value in pixels (2^6 = 64 (divide amount of 1/64th pixels by 64 to get amount of pixels))
     }
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);

@@ -19,5 +19,5 @@ class UI {
         bool m_Open;
 
         std::vector<DefaultTextureUI*> m_UIObjects;
-        std::vector<Text*> m_TextObjects;
+        Text* m_Text;
 };
