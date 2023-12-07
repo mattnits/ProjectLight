@@ -2,6 +2,7 @@
 
 struct GLFWwindow;
 class World;
+class UI;
 #include <memory>
 
 class ProjectWindow {
@@ -16,5 +17,6 @@ class ProjectWindow {
     private:
         GLFWwindow* m_Window;
         std::unique_ptr<World> m_World;
+        std::unique_ptr<UI> m_UI;
 };
 

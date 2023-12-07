@@ -72,10 +72,19 @@
     <ClCompile Include="src\Time\Time.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="UI\Button.cpp">
+    <ClCompile Include="src\Physics\CubeCollider\CubeCollider.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\Physics\CubeCollider\CubeCollider.cpp">
+    <ClCompile Include="UI\DefaultTextureUI\DefaultTextureUI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\UI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Button\Button.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\Text\Text.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -398,13 +407,22 @@
     <ClInclude Include="external\freetype\include\ft2build.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="UI\Button.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="src\Physics\CubeCollider\CubeCollider.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\Physics\Physics.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="UI\UI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="UI\Button\Button.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="UI\Text\Text.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -414,5 +432,9 @@
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Hexagon\Hexagon.vert" />
     <None Include="src\Shaders\Hexagon\Hexagon.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="UI\Text\Fonts\chintzy.ttf" />
+    <Font Include="UI\Text\Fonts\data-unifon.ttf" />
   </ItemGroup>
 </Project>

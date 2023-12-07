@@ -1,0 +1,23 @@
+#pragma once
+#include <glm/gtc/matrix_transform.hpp>
+#include <vector>
+
+class DefaultTextureUI;
+class Text;
+
+class UI {
+    public:
+        UI();
+
+        void Destroy();
+        void CreateItems();
+        void Render();
+    private:
+		glm::mat4 m_ProjectionMatrix;
+		glm::mat4 m_ViewMatrix;
+		glm::mat4 m_ViewProjectionMatrix;
+        bool m_Open;
+
+        std::vector<DefaultTextureUI*> m_UIObjects;
+        std::vector<Text*> m_TextObjects;
+};
