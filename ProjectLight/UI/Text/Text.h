@@ -1,11 +1,10 @@
 #pragma once
-#include <map>
 #include <glad/glad.h>
 #include <glm/glm.hpp>
+#include <map>
 #include <string>
 
 class Shader;
-class VertexArray;
 
 struct Character {
     unsigned int m_TextureID; // ID handle of the glyph texture
@@ -18,10 +17,12 @@ class Text {
     public:
         Text();
 
-        void Render(std::string text, float x, float y, float scale, glm::vec4 color);
+        void RenderText(std::string text, float x, float y, float scale, glm::vec4 color);
 
     private:
-        std::map<GLchar, Character> Characters;
+        std::map<GLchar, Character> m_Characters;
+        Shader* m_Shader;
+        unsigned int m_VAO, m_VBO;
         
         // float m_XPos;
         // float m_yPos;
@@ -29,7 +30,4 @@ class Text {
         // glm::vec3 m_Size;
         // glm::vec4 m_Color;
 
-        Shader* m_Shader;
-        unsigned int m_VAO, m_VBO;
-        std::string m_Text;
 };

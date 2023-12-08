@@ -1,34 +1,44 @@
 #include "Text.h"
-#include "../../src/Shaders/Shader.h"
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
+
+#include <GLFW/glfw3.h>
+
 #include <iostream>
 #include <string>
-#include <vector>
 #include <filesystem>
+
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+#include "../../src/Shaders/Shader.h"
+
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
-namespace fs = std::filesystem;
+
 
 // Adapted from https://learnopengl.com/In-Practice/Text-Rendering
 Text::Text() {
+    namespace fs = std::filesystem;
     // m_Text = text;
     // m_XPos = x;
     // m_yPos = y;
     // m_Scale = scale;
     // m_Color = color;
 
+    // OpenGL state
+    // ------------
     glEnable(GL_CULL_FACE);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-    glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(1920.f), 0.0f, static_cast<float>(1080.f));
+    
+    // compile and setup the shader
+    // ----------------------------
     m_Shader = new Shader("Font/Font.vert", "Font/Font.frag");
+    glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(1920.0f), 0.0f, static_cast<float>(1080.0f));
     m_Shader->Bind();
     m_Shader->UploadUniformMat4("MVP", projection);
-    
-    
+
+    namespace fs = std::filesystem;
     // FreeType
     // --------
     FT_Library ft;
@@ -40,9 +50,11 @@ Text::Text() {
     }
 
 	// find path to font
+    // std::string font_name = FileSystem::getPath("resources/fonts/Antonio-Bold.ttf");
     fs::path directoryPath = fs::current_path();
     std::string font_name = directoryPath.generic_string() + "/UI/Text/Fonts/chintzy.ttf";
-    if (font_name.empty()) {
+    if (font_name.empty())
+    {
         std::cout << "ERROR::FREETYPE: Failed to load font_name" << std::endl;
         return;
     }
@@ -61,7 +73,8 @@ Text::Text() {
         glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
         // load first 128 characters of ASCII set
-        for (unsigned char c = 0; c < 128; c++){
+        for (unsigned char c = 0; c < 128; c++)
+        {
             // Load character glyph 
             if (FT_Load_Char(face, c, FT_LOAD_RENDER))
             {
@@ -95,7 +108,7 @@ Text::Text() {
                 glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
                 static_cast<unsigned int>(face->glyph->advance.x)
             };
-            Characters.insert(std::pair<char, Character>(c, character));
+            m_Characters.insert(std::pair<char, Character>(c, character));
         }
         glBindTexture(GL_TEXTURE_2D, 0);
     }
@@ -103,31 +116,31 @@ Text::Text() {
     FT_Done_Face(face);
     FT_Done_FreeType(ft);
 
+    // configure VAO/VBO for texture quads
+    // -----------------------------------
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_VBO);
     glBindVertexArray(m_VAO);
-
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
-
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
-
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 }
 
-void Text::Render(std::string text, float x, float y, float scale, glm::vec4 color) {
+void Text::RenderText(std::string text, float x, float y, float scale, glm::vec4 color) {
+    // activate corresponding render state	
     m_Shader->Bind();
-    m_Shader->UploadUniformVec4("a_color", color);
+    m_Shader->UploadUniformVec3("textColor", color);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(m_VAO);
 
     // iterate through all characters
     std::string::const_iterator c;
-    for (c = m_Text.begin(); c != m_Text.end(); c++) 
+    for (c = text.begin(); c != text.end(); c++) 
     {
-        Character ch = Characters[*c];
+        Character ch = m_Characters[*c];
 
         float xpos = x + ch.m_Bearing.x * scale;
         float ypos = y - (ch.m_Size.y - ch.m_Bearing.y) * scale;

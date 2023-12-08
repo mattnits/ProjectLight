@@ -28,5 +28,6 @@ void UI::Render() {
     // for (auto obj = m_UIObjects.cbegin(); obj != m_UIObjects.cend(); ++obj) {
     //     (*obj)->Render(m_ViewProjectionMatrix);
     // }
-    m_Text->Render("This is a test", 200.f, 200.f, 1.0f, glm::vec4(0.3, 0.7f, 0.9f, 1.0f));
+    m_Text->RenderText("This is a test", 200.f, 200.f, 1.0f, glm::vec4(0.3, 0.7f, 0.9f, 1.0f));
+
 }
