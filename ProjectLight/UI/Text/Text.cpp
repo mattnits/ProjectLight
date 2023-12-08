@@ -14,8 +14,6 @@
 #include <ft2build.h>
 #include FT_FREETYPE_H
 
-
-
 // Adapted from https://learnopengl.com/In-Practice/Text-Rendering
 Text::Text() {
     namespace fs = std::filesystem;
@@ -127,6 +125,11 @@ Text::Text() {
     glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
+}
+
+Text::~Text() {
+    delete m_Shader;
+    m_Characters.clear();
 }
 
 void Text::RenderText(std::string text, float x, float y, float scale, glm::vec4 color) {

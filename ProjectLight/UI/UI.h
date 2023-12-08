@@ -18,6 +18,7 @@ class UI {
 		glm::mat4 m_ViewProjectionMatrix;
         bool m_Open;
 
-        std::vector<DefaultTextureUI*> m_UIObjects;
+        // std::vector<DefaultTextureUI*> m_UIObjects;
+        DefaultTextureUI* m_DefaultTexture;
         Text* m_Text;
 };

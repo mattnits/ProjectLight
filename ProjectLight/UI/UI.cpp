@@ -11,17 +11,15 @@ UI::UI() {
 }
 
 void UI::Destroy() {
-    // for ( std::vector<DefaultTextureUI*>::iterator i = m_UIObjects.begin(); i != m_UIObjects.end(); ++i ) {
-    //     delete *i;
-    // }
-    // m_UIObjects.clear();
-
+    delete m_DefaultTexture;
     delete m_Text;
 }
 
 void UI::CreateItems() {
     // m_UIObjects.push_back( new DefaultTextureUI( glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec4(0.37f, 0.37f, 0.37f, 0.68f) ) );
+    m_DefaultTexture = new DefaultTextureUI( glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec4(0.37f, 0.37f, 0.37f, 0.68f) );
     m_Text = new Text();
+
 }
 
 void UI::Render() {
@@ -29,5 +27,6 @@ void UI::Render() {
     //     (*obj)->Render(m_ViewProjectionMatrix);
     // }
     m_Text->RenderText("This is a test", 200.f, 200.f, 1.0f, glm::vec4(0.3, 0.7f, 0.9f, 1.0f));
-
+    m_Text->RenderText("This is another test", 400.f, 400.f, 1.0f, glm::vec4(0.8, 0.7f, 0.9f, 1.0f));
+    m_DefaultTexture->Render(m_ProjectionMatrix);
 }
