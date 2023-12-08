@@ -106,12 +106,13 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/include;$(SolutionDir)/ProjectLight/external/glad/include;$(SolutionDir)/ProjectLight/external/glew-2.1.0/include;$(SolutionDir)/ProjectLight/external/glm;$(SolutionDir)/ProjectLight/external/stb;$(SolutionDir)/ProjectLight/external/freetype/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/lib-vc2022;$(SolutionDir)/ProjectLight/external/glew-2.1.0/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3.lib;freetype.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/lib-vc2022;$(SolutionDir)/ProjectLight/external/glew-2.1.0/lib;$(SolutionDir)/ProjectLight/external/freetype/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -131,7 +132,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>opengl32.lib;glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/lib-vc2022;$(SolutionDir)/ProjectLight/external/glew-2.1.0/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)/ProjectLight/external/glfw-3.3.8/lib-vc2022;$(SolutionDir)/ProjectLight/external/glew-2.1.0/lib;$(SolutionDir)/ProjectLight/external/freetype/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -152,7 +153,10 @@
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
     <ClCompile Include="src\Objects\Triangle\Triangle.cpp" />
     <ClCompile Include="src\Time\Time.cpp" />
-    <ClCompile Include="UI\Button.cpp" />
+    <ClCompile Include="UI\Button\Button.cpp" />
+    <ClCompile Include="UI\DefaultTextureUI\DefaultTextureUI.cpp" />
+    <ClCompile Include="UI\Text\Text.cpp" />
+    <ClCompile Include="UI\UI.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
     <ClCompile Include="World\WorldObject.cpp" />
     <ClCompile Include="World\World.cpp" />
@@ -264,7 +268,10 @@
     <ClInclude Include="src\Window\ProjectWindow.h" />
     <ClInclude Include="src\Objects\Triangle\Triangle.h" />
     <ClInclude Include="src\Time\Time.h" />
-    <ClInclude Include="UI\Button.h" />
+    <ClInclude Include="UI\Button\Button.h" />
+    <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h" />
+    <ClInclude Include="UI\Text\Text.h" />
+    <ClInclude Include="UI\UI.h" />
     <ClInclude Include="World\WorldObject.h" />
     <ClInclude Include="World\World.h" />
   </ItemGroup>
@@ -274,6 +281,10 @@
     <None Include="src\Shaders\Line\Line.frag" />
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Triangle\Triangle.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="UI\Text\Fonts\chintzy.ttf" />
+    <Font Include="UI\Text\Fonts\data-unifon.ttf" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
