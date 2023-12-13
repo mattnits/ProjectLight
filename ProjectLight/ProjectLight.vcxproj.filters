@@ -87,6 +87,9 @@
     <ClCompile Include="UI\Text\Text.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="World\WorldReader\WorldReader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\glad\include\glad\glad.h">
@@ -425,6 +428,15 @@
     <ClInclude Include="UI\Text\Text.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="World\WorldReader\WorldReader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tests\Tests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tests\WorldReader\WorldReaderTest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="src\Shaders\Triangle\Triangle.vert" />
@@ -432,6 +444,10 @@
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Hexagon\Hexagon.vert" />
     <None Include="src\Shaders\Hexagon\Hexagon.frag" />
+    <None Include="World\Data\World1.plw" />
+    <None Include="Tests\WorldReader\WorldTest.plw" />
+    <None Include="World\Data\World2.plw" />
+    <None Include="freetype.dll" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />

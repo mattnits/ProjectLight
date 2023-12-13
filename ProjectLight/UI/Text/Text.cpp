@@ -36,7 +36,6 @@ Text::Text() {
     m_Shader->Bind();
     m_Shader->UploadUniformMat4("MVP", projection);
 
-    namespace fs = std::filesystem;
     // FreeType
     // --------
     FT_Library ft;

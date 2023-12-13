@@ -160,6 +160,7 @@
     <ClCompile Include="Utils\Utils.cpp" />
     <ClCompile Include="World\WorldObject.cpp" />
     <ClCompile Include="World\World.cpp" />
+    <ClCompile Include="World\WorldReader\WorldReader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\freetype\include\freetype\config\ftconfig.h" />
@@ -268,19 +269,26 @@
     <ClInclude Include="src\Window\ProjectWindow.h" />
     <ClInclude Include="src\Objects\Triangle\Triangle.h" />
     <ClInclude Include="src\Time\Time.h" />
+    <ClInclude Include="Tests\Tests.h" />
+    <ClInclude Include="Tests\WorldReader\WorldReaderTest.h" />
     <ClInclude Include="UI\Button\Button.h" />
     <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h" />
     <ClInclude Include="UI\Text\Text.h" />
     <ClInclude Include="UI\UI.h" />
     <ClInclude Include="World\WorldObject.h" />
     <ClInclude Include="World\World.h" />
+    <ClInclude Include="World\WorldReader\WorldReader.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="freetype.dll" />
     <None Include="src\Shaders\Hexagon\Hexagon.frag" />
     <None Include="src\Shaders\Hexagon\Hexagon.vert" />
     <None Include="src\Shaders\Line\Line.frag" />
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Triangle\Triangle.vert" />
+    <None Include="Tests\WorldReader\WorldTest.plw" />
+    <None Include="World\Data\World1.plw" />
+    <None Include="World\Data\World2.plw" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />

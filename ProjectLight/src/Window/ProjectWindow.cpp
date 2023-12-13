@@ -26,10 +26,10 @@ ProjectWindow::ProjectWindow(): m_Window(nullptr) {
 
 ProjectWindow::~ProjectWindow() {
     Logs::CreateLog("Destroying window", Warning);
-    // m_World->Destroy();
-    // m_World.release();
-    m_UI->Destroy();
-    m_UI.release();
+    m_World->Destroy();
+    m_World.release();
+    // m_UI->Destroy();
+    // m_UI.release();
     glfwDestroyWindow(m_Window);
     m_Window = nullptr;
     glfwTerminate();
@@ -66,10 +66,10 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
     Renderer::CreateRenderer(ProjectionMatrix);
     UserInput::Init(m_Window);
-    // m_World.reset(new World());
-    // m_World->CreateItems();
-    m_UI.reset(new UI());
-    m_UI->CreateItems();
+    m_World.reset(new World());
+    m_World->CreateItems();
+    // m_UI.reset(new UI());
+    // m_UI->CreateItems();
 }
 
 void ProjectWindow::Update() {
@@ -79,8 +79,8 @@ void ProjectWindow::Update() {
 
     Renderer::Clear();
 
-    // m_World->Render();
-    m_UI->Render();
+    m_World->Render();
+    // m_UI->Render();
 
 
     glfwSwapBuffers(m_Window);
