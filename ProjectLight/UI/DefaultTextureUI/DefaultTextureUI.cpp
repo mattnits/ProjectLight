@@ -26,11 +26,13 @@ void DefaultTextureUI::SetVertexArray() {
     //     -1.0f, -1.0f, 0.0f,  // bottom left
     //     -1.0f,  1.0f, 0.0f   // top left 
     // };
+    float xUnitSize = 0.172f;
+    float yUnitSize = 0.2f;
     float vertices[] = {
-        0.25f,  0.25f, 0.0f,  // top right
-        0.25f, -0.25f, 0.0f,  // bottom right
-        -0.25f, -0.25f, 0.0f,  // bottom left
-        -0.25f,  0.25f, 0.0f   // top left 
+        xUnitSize,  yUnitSize, 0.0f,  // top right
+        xUnitSize,  -0.0f,    0.0f,  // bottom right
+        -0.0f,     -0.0f,    0.0f,  // bottom left
+        -0.0f,     yUnitSize, 0.0f   // top left 
     };
 
     std::vector<unsigned int> indices = {
@@ -79,7 +81,7 @@ void DefaultTextureUI::Render(glm::mat4 mvp) {
 }
 
 void DefaultTextureUI::Render() {
-    glm::mat4 projection = glm::ortho(-1.77f, 1.77f, -1.0f, 1.0f) * glm::mat4(1.0f);
+    glm::mat4 projection = glm::ortho(0.0f, 3.44f, 0.0f, 2.0f) * glm::mat4(1.0f);
     m_Shader->UploadUniformMat4("MVP", projection);
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);

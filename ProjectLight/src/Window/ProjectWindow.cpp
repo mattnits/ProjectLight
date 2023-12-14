@@ -26,10 +26,14 @@ ProjectWindow::ProjectWindow(): m_Window(nullptr) {
 
 ProjectWindow::~ProjectWindow() {
     Logs::CreateLog("Destroying window", Warning);
-    m_World->Destroy();
-    m_World.release();
-    m_UI->Destroy();
-    m_UI.release();
+    if (m_World) {
+        m_World->Destroy();
+        m_World.release();
+    }
+    if (m_UI) {
+        m_UI->Destroy();
+        m_UI.release();
+    }
     glfwDestroyWindow(m_Window);
     m_Window = nullptr;
     glfwTerminate();
