@@ -10,6 +10,7 @@
 #include "../src/OpenGL/VertexArray.h"
 #include "../src/Shaders/Shader.h"
 #include "../src/Renderer/Renderer.h"
+#include "../UI/DefaultTextureUI/DefaultTextureUI.h"
 #include <memory>
 
 World::World() {}

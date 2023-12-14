@@ -3,6 +3,7 @@
 #include <memory>
 
 class WorldObject;
+class DefaultTextureUI;
 
 class World {
     public:
@@ -13,5 +14,6 @@ class World {
     private:
         std::vector<WorldObject*> m_WorldObjects;
         WorldObject* m_Player;
+        DefaultTextureUI* m_Test;
 
 };

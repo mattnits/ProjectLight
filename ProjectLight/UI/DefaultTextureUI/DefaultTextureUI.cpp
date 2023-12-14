@@ -20,11 +20,17 @@ DefaultTextureUI::~DefaultTextureUI() {
 }
 
 void DefaultTextureUI::SetVertexArray() {
+    // float vertices[] = {
+    //     1.0f,  1.0f, 0.0f,  // top right
+    //     1.0f, -1.0f, 0.0f,  // bottom right
+    //     -1.0f, -1.0f, 0.0f,  // bottom left
+    //     -1.0f,  1.0f, 0.0f   // top left 
+    // };
     float vertices[] = {
-        1.0f,  1.0f, 0.0f,  // top right
-        1.0f, -1.0f, 0.0f,  // bottom right
-        -1.0f, -1.0f, 0.0f,  // bottom left
-        -1.0f,  1.0f, 0.0f   // top left 
+        0.25f,  0.25f, 0.0f,  // top right
+        0.25f, -0.25f, 0.0f,  // bottom right
+        -0.25f, -0.25f, 0.0f,  // bottom left
+        -0.25f,  0.25f, 0.0f   // top left 
     };
 
     std::vector<unsigned int> indices = {
@@ -66,6 +72,15 @@ void DefaultTextureUI::SetShaders() {
 
 void DefaultTextureUI::Render(glm::mat4 mvp) {
     m_Shader->UploadUniformMat4("MVP", mvp);
+    m_Shader->UploadUniformVec4("a_color", m_Color);
+    m_Shader->UploadUniformVec3("a_transform", m_Position);
+    glBindVertexArray(m_VAO);
+    glDrawElements(GL_TRIANGLES, m_NumIndices, GL_UNSIGNED_INT, 0);
+}
+
+void DefaultTextureUI::Render() {
+    glm::mat4 projection = glm::ortho(-1.77f, 1.77f, -1.0f, 1.0f) * glm::mat4(1.0f);
+    m_Shader->UploadUniformMat4("MVP", projection);
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);
     glBindVertexArray(m_VAO);

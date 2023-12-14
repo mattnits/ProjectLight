@@ -11,6 +11,7 @@ class DefaultTextureUI {
         ~DefaultTextureUI();
 
         void Render(glm::mat4 mvp);
+        void Render();
         
         glm::vec3 GetPosition() { return m_Position; }
        
