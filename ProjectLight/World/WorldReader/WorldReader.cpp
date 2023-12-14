@@ -68,11 +68,8 @@ void ProjectLightWorldReader(std::ifstream& filePtr) {
                 parsedFloat = parsedFloat * 10 + (numChar - '0');
             }
         }
-
-        // std::cout << ch  << " " << numChar << " \n";
         lastChar = ch;
         ch = filePtr.get();
     }
-
     filePtr.close();
 }
