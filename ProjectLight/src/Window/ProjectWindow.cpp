@@ -69,8 +69,8 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
     Renderer::CreateRenderer(ProjectionMatrix);
     UserInput::Init(m_Window);
-    // m_World.reset(new World());
-    // m_World->CreateItems();
+    m_World.reset(new World());
+    m_World->CreateItems();
     m_UI.reset(new UI());
     m_UI->CreateItems();
 }
@@ -82,7 +82,7 @@ void ProjectWindow::Update() {
 
     Renderer::Clear();
 
-    // m_World->Render();
+    m_World->Render();
     m_UI->Render();
 
 
