@@ -73,6 +73,7 @@ void DefaultTextureUI::SetShaders() {
 }
 
 void DefaultTextureUI::Render(glm::mat4 mvp) {
+    m_Shader->Bind();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);
@@ -81,6 +82,7 @@ void DefaultTextureUI::Render(glm::mat4 mvp) {
 }
 
 void DefaultTextureUI::Render() {
+    m_Shader->Bind();
     glm::mat4 projection = glm::ortho(0.0f, 3.44f, 0.0f, 2.0f) * glm::mat4(1.0f);
     m_Shader->UploadUniformMat4("MVP", projection);
     m_Shader->UploadUniformVec4("a_color", m_Color);

@@ -13,7 +13,6 @@
 #include "../../World/World.h"
 #include "../../UI/UI.h"
 
-
 #include <iostream>
 
 ProjectWindow::ProjectWindow(): m_Window(nullptr) {
@@ -70,8 +69,8 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
     Renderer::CreateRenderer(ProjectionMatrix);
     UserInput::Init(m_Window);
-    m_World.reset(new World());
-    m_World->CreateItems();
+    // m_World.reset(new World());
+    // m_World->CreateItems();
     m_UI.reset(new UI());
     m_UI->CreateItems();
 }
@@ -83,7 +82,7 @@ void ProjectWindow::Update() {
 
     Renderer::Clear();
 
-    m_World->Render();
+    // m_World->Render();
     m_UI->Render();
 
 
@@ -94,3 +93,14 @@ void ProjectWindow::Update() {
         EventSystem::AddEvent(ADDRESS_APPLICATION, ACTION_OPEN_SHUTDOWN);
     }
 }
+
+/*
+glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+{
+    // make sure the viewport matches the new window dimensions; note that width and 
+    // height will be significantly larger than specified on retina displays.
+    glViewport(0, 0, width, height);
+}
+
+*/

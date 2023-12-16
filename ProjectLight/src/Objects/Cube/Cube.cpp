@@ -106,6 +106,7 @@ void Cube::CheckInput() {
 }
 
 void Cube::Render() {
+    m_Shader->Bind();
     glm::mat4 mvp = Renderer::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);
