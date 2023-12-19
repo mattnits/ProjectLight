@@ -155,6 +155,7 @@
     <ClCompile Include="src\Time\Time.cpp" />
     <ClCompile Include="UI\Button\Button.cpp" />
     <ClCompile Include="UI\DefaultTextureUI\DefaultTextureUI.cpp" />
+    <ClCompile Include="UI\Menus\MainMenu\MainMenu.cpp" />
     <ClCompile Include="UI\Text\Text.cpp" />
     <ClCompile Include="UI\UI.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
@@ -270,6 +271,7 @@
     <ClInclude Include="src\Time\Time.h" />
     <ClInclude Include="UI\Button\Button.h" />
     <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h" />
+    <ClInclude Include="UI\Menus\MainMenu\MainMenu.h" />
     <ClInclude Include="UI\Text\Text.h" />
     <ClInclude Include="UI\UI.h" />
     <ClInclude Include="World\WorldObject.h" />

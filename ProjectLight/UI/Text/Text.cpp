@@ -17,24 +17,16 @@
 // Adapted from https://learnopengl.com/In-Practice/Text-Rendering
 Text::Text() {
     namespace fs = std::filesystem;
-    // m_Text = text;
-    // m_XPos = x;
-    // m_yPos = y;
-    // m_Scale = scale;
-    // m_Color = color;
 
     // OpenGL state
     // ------------
-    glEnable(GL_CULL_FACE);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     
     // compile and setup the shader
     // ----------------------------
     m_Shader = new Shader("Font/Font.vert", "Font/Font.frag");
-    glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(1920.0f), 0.0f, static_cast<float>(1080.0f));
     m_Shader->Bind();
-    m_Shader->UploadUniformMat4("MVP", projection);
 
     namespace fs = std::filesystem;
     // FreeType
@@ -120,7 +112,7 @@ Text::Text() {
     glGenBuffers(1, &m_VBO);
     glBindVertexArray(m_VAO);
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_STATIC_DRAW);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
@@ -135,6 +127,8 @@ Text::~Text() {
 void Text::RenderText(std::string text, float x, float y, float scale, glm::vec4 color) {
     // activate corresponding render state	
     m_Shader->Bind();
+    glm::mat4 projection = glm::ortho(0.0f, 3.44f, 0.0f, 2.0f);
+    m_Shader->UploadUniformMat4("MVP", projection);
     m_Shader->UploadUniformVec3("textColor", color);
     glActiveTexture(GL_TEXTURE0);
     glBindVertexArray(m_VAO);

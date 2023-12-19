@@ -14,7 +14,7 @@ struct AllocationMetrics {
     uint32_t totalAllocated;
     uint32_t totalFreed;
 
-    void CurrentUsage() { std::cout << "[METRICS] Total usage " << totalAllocated - totalFreed << " bytes\n"; }
+    void CurrentUsage() { std::cout << "[METRICS] Current usage " << totalAllocated - totalFreed << " bytes\n"; }
 };
 
 static AllocationMetrics Metrics;
