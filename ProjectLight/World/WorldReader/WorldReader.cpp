@@ -1,6 +1,8 @@
 #include "WorldReader.h"
+#include "../WorldObject.h"
 
-void WorldReader(std::string file) {
+
+void WorldReader(std::string file, std::vector<WorldObject*>* worldObjects) {
     std::ifstream filePtr; 
     filePtr.open(file);
 
@@ -10,10 +12,10 @@ void WorldReader(std::string file) {
         return;
     }
 
-    ProjectLightWorldReader(filePtr);
+    ProjectLightWorldReader(filePtr, worldObjects);
 }
 
-void ProjectLightWorldReader(std::ifstream& filePtr) {
+void ProjectLightWorldReader(std::ifstream& filePtr, std::vector<WorldObject*>* worldObjects) {
     bool decimal = false;
     int tileIndex = 0;
     int numChar = 0;
