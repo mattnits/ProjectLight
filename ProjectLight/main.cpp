@@ -10,7 +10,7 @@ struct AllocationMetrics {
     uint32_t totalAllocated;
     uint32_t totalFreed;
 
-    void CurrentUsage() { std::cout << "[METRICS] Total usage " << totalAllocated - totalFreed << " bytes\n"; }
+    void CurrentUsage() { std::cout << "[METRICS] Current usage " << totalAllocated - totalFreed << " bytes\n"; }
 };
 
 static AllocationMetrics Metrics;
@@ -30,10 +30,10 @@ void operator delete(void* memory, size_t size) {
 int main() {
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 	Metrics.CurrentUsage();
-	// static App app;
+	static App app;
 	Metrics.CurrentUsage();
-	// app.Run();
-    Tests();
+	app.Run();
+    // Tests();
 	Metrics.CurrentUsage();
 
 	return 0;

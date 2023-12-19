@@ -9,10 +9,10 @@
 #include "../Events/Events.h"
 #include "../Renderer/Renderer.h"
 #include "../Input/UserInput.h"
+#include "../Time/Time.h"
 #include "../../Utils/Utils.cpp"
 #include "../../World/World.h"
 #include "../../UI/UI.h"
-
 
 #include <iostream>
 
@@ -26,10 +26,14 @@ ProjectWindow::ProjectWindow(): m_Window(nullptr) {
 
 ProjectWindow::~ProjectWindow() {
     Logs::CreateLog("Destroying window", Warning);
-    m_World->Destroy();
-    m_World.release();
-    // m_UI->Destroy();
-    // m_UI.release();
+    if (m_World) {
+        m_World->Destroy();
+        m_World.release();
+    }
+    if (m_UI) {
+        m_UI->Destroy();
+        m_UI.release();
+    }
     glfwDestroyWindow(m_Window);
     m_Window = nullptr;
     glfwTerminate();
@@ -44,6 +48,7 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
 
     const GLFWvidmode* mode = glfwGetVideoMode(monitors[0]);
     // glfwSetWindowMonitor(m_Window, monitors[0], 0, 0, mode->width, mode->height, mode->refreshRate);
+    glfwSetFramebufferSizeCallback(m_Window, UpdateWindowSize);
 
     if (m_Window == NULL)
     {
@@ -68,8 +73,8 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
     UserInput::Init(m_Window);
     m_World.reset(new World());
     m_World->CreateItems();
-    // m_UI.reset(new UI());
-    // m_UI->CreateItems();
+    m_UI.reset(new UI());
+    m_UI->CreateItems();
 }
 
 void ProjectWindow::Update() {
@@ -80,13 +85,23 @@ void ProjectWindow::Update() {
     Renderer::Clear();
 
     m_World->Render();
-    // m_UI->Render();
-
+    m_UI->Render();
 
     glfwSwapBuffers(m_Window);
     glfwPollEvents();
 
+    std::string s = "Delta: " + std::to_string(Time::GetDeltaTime()) + " Elapsed: " + std::to_string(Time::GetElapsedTime()) + " FrameRate: " + std::to_string(Time::GetFrameRate());
+    // Logs::CreateLog(s.c_str(), Info);
+
+    Time::Update();
+
     if (glfwWindowShouldClose(m_Window)) {
         EventSystem::AddEvent(ADDRESS_APPLICATION, ACTION_OPEN_SHUTDOWN);
     }
+}
+
+void UpdateWindowSize(GLFWwindow* window, int width, int height) {
+    // make sure the viewport matches the new window dimensions; note that width and 
+    // height will be significantly larger than specified on retina displays.
+    glViewport(0, 0, width, height);
 }

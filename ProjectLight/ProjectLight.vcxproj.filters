@@ -51,9 +51,6 @@
     <ClCompile Include="World\World.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="World\WorldObject.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\Objects\Cube\Cube.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -88,6 +85,7 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="World\WorldReader\WorldReader.cpp">
+    <ClCompile Include="UI\Menus\MainMenu\MainMenu.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -435,6 +433,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Tests\WorldReader\WorldReaderTest.h">
+    <ClInclude Include="UI\Menus\MainMenu\MainMenu.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

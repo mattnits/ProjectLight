@@ -12,6 +12,8 @@
 #include "../src/Renderer/Renderer.h"
 #include "./WorldReader/WorldReader.h"
 #include <filesystem>
+#include "../UI/DefaultTextureUI/DefaultTextureUI.h"
+#include <memory>
 
 World::World() {}
 

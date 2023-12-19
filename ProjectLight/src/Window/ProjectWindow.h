@@ -20,3 +20,4 @@ class ProjectWindow {
         std::unique_ptr<UI> m_UI;
 };
 
+void UpdateWindowSize(GLFWwindow* window, int width, int height);
