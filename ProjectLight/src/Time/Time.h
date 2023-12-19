@@ -4,25 +4,23 @@
 
 using Milliseconds = std::chrono::milliseconds;
 using HighResClock = std::chrono::high_resolution_clock;
+using TimePoint = std::chrono::time_point<HighResClock>;
 class Time {
-    using TimePoint = std::chrono::time_point<HighResClock>;
+    
+    public:
+        static void Update();
 
-    TimePoint startTime;
-    TimePoint currentTime;
-    double deltaTime;
-    double elapsedTime;
-    double elapsedUnscaledTime;
-    uint64_t timeFrame;
-    float timeScale;
-    double frameRate;
-
-public:
-    Time();
-
-    void Update();
-
-    double GetDeltaTime() const;
-    double GetElapsedTime() const;
-    uint64_t GetTimeFrame() const;
-    double GetFrameRate() const;
+        static double GetDeltaTime();
+        static double GetElapsedTime();
+        static uint64_t GetTimeFrame();
+        static double GetFrameRate();
+    private:
+        static TimePoint m_StartTime;
+        static TimePoint m_CurrentTime;
+        static double m_DeltaTime;
+        static double m_ElapsedTime;
+        static double m_ElapsedUnscaledTime;
+        static uint64_t m_TimeFrame;
+        static float m_TimeScale;
+        static double m_FrameRate;
 };

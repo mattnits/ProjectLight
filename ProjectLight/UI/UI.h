@@ -4,6 +4,8 @@
 
 class DefaultTextureUI;
 class Text;
+class Button;
+class MainMenu;
 
 class UI {
     public:
@@ -24,4 +26,6 @@ class UI {
         std::vector<DefaultTextureUI*> m_UIObjects;
         DefaultTextureUI* m_DefaultTexture;
         Text* m_Text;
+        Button* m_Button;
+        MainMenu* m_MainMenu;
 };

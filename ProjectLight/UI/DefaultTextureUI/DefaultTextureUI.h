@@ -7,7 +7,7 @@ class VertexArray;
 
 class DefaultTextureUI {
     public:
-        DefaultTextureUI(glm::vec3 position, glm::vec3 size, glm::vec4 color);
+        DefaultTextureUI(glm::vec3 position, glm::vec2 size, glm::vec4 color);
         ~DefaultTextureUI();
 
         void Render(glm::mat4 mvp);
@@ -20,7 +20,7 @@ class DefaultTextureUI {
         void SetShaders();
         
         glm::vec3 m_Position;
-        glm::vec3 m_Size;
+        glm::vec2 m_Size;
         glm::vec4 m_Color;
 
         Shader* m_Shader;

@@ -5,7 +5,6 @@
 #include "./Window/ProjectWindow.h"
 #include "./Logs/Logs.h"
 #include "../Utils/Utils.cpp"
-#include "./Time/Time.h"
 
 // The core of the engine
 // All aspects of the engine go through here
@@ -14,12 +13,10 @@
 // Initialize all parts of the engine
 App::App() :
     runningTime(0.f),
-    m_isGameRunning(false),
-    accumulateTime(0.f)
+    m_isGameRunning(false)
 {
 
     m_Screen = new ProjectWindow();
-    m_Time.reset(new Time());
     
     EventSystem::CreateQueue();
 
@@ -50,12 +47,6 @@ void App::Run() {
 }
 
 void App::Update() {
-    std::string s = "Delta: " + std::to_string(m_Time->GetDeltaTime()) + " Elapsed: " + std::to_string(m_Time->GetElapsedTime()) + " FrameRate: " + std::to_string(m_Time->GetFrameRate());
-    // Logs::CreateLog(s.c_str(), Info);
-
-    m_Time->Update();
-    accumulateTime += m_Time->GetDeltaTime();
-
     // Update time for all other classes (Ex. Events, audio, render, etc)
     // Maybe pass event to every update and then have a poll function in event that takes a component to check whether there is an event for that component
     EventSystem::Poll();

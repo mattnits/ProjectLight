@@ -8,11 +8,12 @@
 #include <vector>
 #include <iostream>
 
-DefaultTextureUI::DefaultTextureUI(glm::vec3 position, glm::vec3 size, glm::vec4 color) {
+DefaultTextureUI::DefaultTextureUI(glm::vec3 position, glm::vec2 size, glm::vec4 color) {
+    m_Position = position;
+    m_Color = color;
+    m_Size = size;
     SetVertexArray();
     SetShaders();
-    m_Color = color;
-    m_Position = position;
 }
 
 DefaultTextureUI::~DefaultTextureUI() {
@@ -29,10 +30,10 @@ void DefaultTextureUI::SetVertexArray() {
     float xUnitSize = 0.172f;
     float yUnitSize = 0.2f;
     float vertices[] = {
-        xUnitSize,  yUnitSize, 0.0f,  // top right
-        xUnitSize,  -0.0f,    0.0f,  // bottom right
-        -0.0f,     -0.0f,    0.0f,  // bottom left
-        -0.0f,     yUnitSize, 0.0f   // top left 
+        xUnitSize * m_Size.x,  yUnitSize * m_Size.y, 0.0f,  // top right
+        xUnitSize * m_Size.x,  -0.0f,                0.0f,  // bottom right
+        -0.0f,                 -0.0f,                 0.0f,  // bottom left
+        -0.0f,                 yUnitSize * m_Size.y, 0.0f   // top left 
     };
 
     std::vector<unsigned int> indices = {
