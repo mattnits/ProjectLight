@@ -15,12 +15,16 @@ glm::mat4 Renderer::ProjectionMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ViewMatrix = glm::mat4(1.0f);
 glm::mat4 Renderer::ModelMatrix = glm::mat4(1.0f);
 glm::vec3 Renderer::CameraPosition = glm::vec3(0.0f);
-float Renderer::CameraRotation = 5.556810f;
+// float Renderer::CameraRotation = 5.556810f;
+float Renderer::CameraRotation = 5.176773f;
+int Renderer::m_CameraAcceleration = 0;
 bool Renderer::WireframeActive = false;
 
 void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
     Renderer::ProjectionMatrix = ProjectionMatrix;
-    Renderer::CameraPosition = glm::vec3(0.0f, 8.0f, 6.0f);
+    // Renderer::CameraPosition = glm::vec3(0.0f, 8.0f, 6.0f);
+    Renderer::CameraPosition = glm::vec3(1.2f, 1.0f, 1.2f);
+
     glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(1, 0, 0));
     Renderer::ViewMatrix = glm::inverse(transform);
 }

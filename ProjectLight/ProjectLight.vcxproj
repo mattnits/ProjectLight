@@ -139,6 +139,7 @@
     <ClCompile Include="src\Objects\Cube\Cube.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp" />
+    <ClCompile Include="src\Objects\Land\Land.cpp" />
     <ClCompile Include="src\Objects\Line\Line.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\App.cpp" />
@@ -146,6 +147,7 @@
     <ClCompile Include="src\Input\UserInput.cpp" />
     <ClCompile Include="src\Logs\Logs.cpp" />
     <ClCompile Include="src\Objects\Tile\Tile.cpp" />
+    <ClCompile Include="src\OpenGL\Texture.cpp" />
     <ClCompile Include="src\OpenGL\VertexArray.cpp" />
     <ClCompile Include="src\Physics\CubeCollider\CubeCollider.cpp" />
     <ClCompile Include="src\Renderer\Renderer.cpp" />
@@ -255,12 +257,14 @@
     <ClInclude Include="src\Objects\Cube\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
     <ClInclude Include="src\Objects\Hexagon\Hexagon.h" />
+    <ClInclude Include="src\Objects\Land\Land.h" />
     <ClInclude Include="src\Objects\Line\Line.h" />
     <ClInclude Include="src\App.h" />
     <ClInclude Include="src\Events\Events.h" />
     <ClInclude Include="src\Input\UserInput.h" />
     <ClInclude Include="src\Logs\Logs.h" />
     <ClInclude Include="src\Objects\Tile\Tile.h" />
+    <ClInclude Include="src\OpenGL\Texture.h" />
     <ClInclude Include="src\OpenGL\VertexArray.h" />
     <ClInclude Include="src\Physics\CubeCollider\CubeCollider.h" />
     <ClInclude Include="src\Physics\Physics.h" />
@@ -284,6 +288,8 @@
     <None Include="freetype.dll" />
     <None Include="src\Shaders\Hexagon\Hexagon.frag" />
     <None Include="src\Shaders\Hexagon\Hexagon.vert" />
+    <None Include="src\Shaders\Land\Land.frag" />
+    <None Include="src\Shaders\Land\Land.vert" />
     <None Include="src\Shaders\Line\Line.frag" />
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Triangle\Triangle.vert" />
@@ -294,6 +300,9 @@
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />
     <Font Include="UI\Text\Fonts\data-unifon.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Textures\grass.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

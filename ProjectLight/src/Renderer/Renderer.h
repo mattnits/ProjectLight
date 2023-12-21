@@ -30,6 +30,7 @@ class Renderer {
         static glm::vec3 CameraPosition;
         static float CameraRotation;
         static bool WireframeActive;
+        static int m_CameraAcceleration;
 
         static void UpdateCameraRotation(float radians);
 

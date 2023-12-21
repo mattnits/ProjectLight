@@ -42,7 +42,20 @@ void Tile::SetVertexArray() {
         0.5f, -1.0f, 0.25,    // 13
     };
 
-    std::vector<unsigned int> test = {
+    std::vector<unsigned int> indices = {
+        1, 8, 2,
+        2, 8, 9,
+        2, 3, 9,
+        3, 9, 10,
+        3, 4, 10,
+        4, 10, 11,
+        4, 5, 11,
+        5, 11, 12,
+        5, 6, 12,
+        6, 12, 13,
+        6, 1, 13,
+        1, 13, 8,
+
         1, 2, 0,
         2, 3, 0,
         3, 4, 0,
@@ -56,51 +69,9 @@ void Tile::SetVertexArray() {
         11, 12, 7,
         12, 13, 7,
         8, 13, 7,
-
-        1, 8, 2,
-        2, 8, 9,
-        2, 3, 9,
-        3, 9, 10,
-        3, 4, 10,
-        4, 10, 11,
-        4, 5, 11,
-        5, 11, 12,
-        5, 6, 12,
-        6, 12, 13,
-        6, 1, 13,
-        1, 13, 8,
     };
 
-    unsigned int indices[] = {
-        1, 2, 0,
-        2, 3, 0,
-        3, 4, 0,
-        4, 5, 0,
-        5, 6, 0,
-        1, 6, 0,
-
-        8, 9, 7,
-        9, 10, 7,
-        10, 11, 7,
-        11, 12, 7,
-        12, 13, 7,
-        8, 13, 7,
-
-        1, 8, 2,
-        2, 8, 9,
-        2, 3, 9,
-        3, 9, 10,
-        3, 4, 10,
-        4, 10, 11,
-        4, 5, 11,
-        5, 11, 12,
-        5, 6, 12,
-        6, 12, 13,
-        6, 1, 13,
-        1, 13, 8,
-    };
-
-    m_NumIndices = test.size();
+    m_NumIndices = indices.size();
 
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_VBO);
@@ -111,7 +82,7 @@ void Tile::SetVertexArray() {
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 42, vertices, GL_STATIC_DRAW);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * m_NumIndices, test.data(), GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * m_NumIndices, indices.data(), GL_STATIC_DRAW);
 
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(
@@ -139,5 +110,15 @@ void Tile::Render() {
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);
     glBindVertexArray(m_VAO);
-    glDrawElements(GL_TRIANGLES, m_NumIndices, GL_UNSIGNED_INT, 0);
+
+    // m_Shader->UploadUniformVec4("a_color", glm::vec4(0.f, 1.f, 1.f, 1.f));
+    glDrawElements(GL_TRIANGLES, 18, GL_UNSIGNED_INT, (void*)(36 * sizeof(float)));
+    glDrawElements(GL_TRIANGLES, 18, GL_UNSIGNED_INT, (void*)(54 * sizeof(float)));
+
+    for (int i=0; i < 6; ++i) {
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, (void*)((i*6) * sizeof(float)));
+    }
+    
+    
+
 }
