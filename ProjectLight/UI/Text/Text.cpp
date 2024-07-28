@@ -28,7 +28,6 @@ Text::Text() {
     m_Shader = new Shader("Font/Font.vert", "Font/Font.frag");
     m_Shader->Bind();
 
-    namespace fs = std::filesystem;
     // FreeType
     // --------
     FT_Library ft;

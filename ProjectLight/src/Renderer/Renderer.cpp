@@ -11,96 +11,13 @@
 #include "../Logs/Logs.h"
 #include "../../World/WorldObject.h"
 
-glm::mat4 Renderer::ProjectionMatrix = glm::mat4(1.0f);
-glm::mat4 Renderer::ViewMatrix = glm::mat4(1.0f);
-glm::mat4 Renderer::ModelMatrix = glm::mat4(1.0f);
-glm::vec3 Renderer::CameraPosition = glm::vec3(0.0f);
-float Renderer::CameraRotation = 0.0f;
-bool Renderer::WireframeActive = false;
+bool DefaultRenderer::WireframeActive = false;
 
-void Renderer::CreateRenderer(glm::mat4 ProjectionMatrix) {
-    Renderer::ProjectionMatrix = ProjectionMatrix;
-    Renderer::CameraPosition = glm::vec3(0, 1.5, 5);
-    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, glm::vec3(1, 0, 0));
-    Renderer::ViewMatrix = glm::inverse(transform);
-}
 
-void Renderer::DestroyRenderer() {
-
-}
-
-void Renderer::SetClearColour(const glm::vec4& color) {
+void DefaultRenderer::SetClearColour(const glm::vec4& color) {
     glClearColor(color.r, color.g, color.b, color.a);
 }
 
-void Renderer::Clear() {
+void DefaultRenderer::Clear() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-}
-
-glm::mat4 Renderer::GetModelViewMatrix() {
-    glm::mat4 mvp = glm::mat4(1.0f);
-    mvp = Renderer::ProjectionMatrix * Renderer::ViewMatrix * Renderer::ModelMatrix; // Remember, matrix multiplication is the other way around
-    return mvp;
-}
-
-void Renderer::UpdateCamera(float x, float y, float z, float rotation, glm::vec3 rotationAxis) {
-    Renderer::CameraPosition = glm::vec3(Renderer::CameraPosition.x + x, Renderer::CameraPosition.y + y, Renderer::CameraPosition.z + z);
-    Renderer::UpdateCameraRotation(rotation);
-    glm::mat4 transform = glm::translate(glm::mat4(1.0f), Renderer::CameraPosition) * glm::rotate(glm::mat4(1.0f), Renderer::CameraRotation, rotationAxis);
-    Renderer::ViewMatrix = glm::inverse(transform);
-    Logs::CreateLog(std::string("Camera at position: ") + 
-        std::to_string(Renderer::CameraPosition.x) + ", " + 
-        std::to_string(Renderer::CameraPosition.y) + ", " + 
-        std::to_string(Renderer::CameraPosition.z) + " Rotation: " +
-        std::to_string(CameraRotation) + " radians = " +
-        std::to_string(RadiansToDegrees(CameraRotation)) + " degrees ",
-        Data
-    );
-}
-
-void Renderer::UpdateCameraRotation(float rotation) {
-    float radians = DegreesToRadians(rotation) + Renderer::CameraRotation;
-    if (radians < 0) {
-        radians = 6.28319 + radians;
-    } else if (radians > 6.283) {
-        radians = 6.283 - radians;
-    }
-    Renderer::CameraRotation = radians;
-}
-
-float Renderer::DegreesToRadians(float degrees) {    
-    return degrees *  glm::pi<float>() / 180;
-}
-
-float Renderer::RadiansToDegrees(float radians) {
-    return radians * 180 / glm::pi<float>();
-}
-
-void Renderer::Render(Shader* shader, unsigned int vertexArray) {
-    shader->Bind();
-    glm::mat4 mvp = GetModelViewMatrix();
-    shader->UploadUniformMat4("MVP", mvp);
-    
-	glBindVertexArray(vertexArray);
-	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
-}
-
-void Renderer::RenderBuffer(Shader* shader, VertexArray* va) {
-    shader->Bind();
-    glm::mat4 mvp = GetModelViewMatrix();
-    shader->UploadUniformMat4("MVP", mvp);
-
-    glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, va->GetVertexBuffer());
-    glVertexAttribPointer(
-        0,                  // attribute 0. No particular reason for 0, but must match the layout in the shader.
-        3,                  // size
-        GL_FLOAT,           // type
-        GL_FALSE,           // normalized?
-        0,                  // stride
-        (void*)0            // array buffer offset
-    );
-    // Draw the triangle !
-    glDrawArrays(GL_TRIANGLES, 0, 36); // Starting from vertex 0; 3 vertices total -> 1 triangle
-    glDisableVertexAttribArray(0);
 }

@@ -138,7 +138,9 @@
   <ItemGroup>
     <ClCompile Include="src\Objects\Cube\Cube.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="src\Objects\Entities\Player\Player.cpp" />
     <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp" />
+    <ClCompile Include="src\Objects\Land\Land.cpp" />
     <ClCompile Include="src\Objects\Line\Line.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\App.cpp" />
@@ -146,9 +148,11 @@
     <ClCompile Include="src\Input\UserInput.cpp" />
     <ClCompile Include="src\Logs\Logs.cpp" />
     <ClCompile Include="src\Objects\Tile\Tile.cpp" />
+    <ClCompile Include="src\OpenGL\Texture.cpp" />
     <ClCompile Include="src\OpenGL\VertexArray.cpp" />
     <ClCompile Include="src\Physics\CubeCollider\CubeCollider.cpp" />
     <ClCompile Include="src\Renderer\Renderer.cpp" />
+    <ClCompile Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.cpp" />
     <ClCompile Include="src\Shaders\Shader.cpp" />
     <ClCompile Include="src\Window\ProjectWindow.cpp" />
     <ClCompile Include="src\Objects\Triangle\Triangle.cpp" />
@@ -159,8 +163,8 @@
     <ClCompile Include="UI\Text\Text.cpp" />
     <ClCompile Include="UI\UI.cpp" />
     <ClCompile Include="Utils\Utils.cpp" />
-    <ClCompile Include="World\WorldObject.cpp" />
     <ClCompile Include="World\World.cpp" />
+    <ClCompile Include="World\WorldReader\WorldReader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\freetype\include\freetype\config\ftconfig.h" />
@@ -254,21 +258,28 @@
     <ClInclude Include="external\freetype\include\ft2build.h" />
     <ClInclude Include="src\Objects\Cube\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
+    <ClInclude Include="src\Objects\Entities\Entity.h" />
+    <ClInclude Include="src\Objects\Entities\Player\Player.h" />
     <ClInclude Include="src\Objects\Hexagon\Hexagon.h" />
+    <ClInclude Include="src\Objects\Land\Land.h" />
     <ClInclude Include="src\Objects\Line\Line.h" />
     <ClInclude Include="src\App.h" />
     <ClInclude Include="src\Events\Events.h" />
     <ClInclude Include="src\Input\UserInput.h" />
     <ClInclude Include="src\Logs\Logs.h" />
     <ClInclude Include="src\Objects\Tile\Tile.h" />
+    <ClInclude Include="src\OpenGL\Texture.h" />
     <ClInclude Include="src\OpenGL\VertexArray.h" />
     <ClInclude Include="src\Physics\CubeCollider\CubeCollider.h" />
     <ClInclude Include="src\Physics\Physics.h" />
     <ClInclude Include="src\Renderer\Renderer.h" />
+    <ClInclude Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.h" />
     <ClInclude Include="src\Shaders\Shader.h" />
     <ClInclude Include="src\Window\ProjectWindow.h" />
     <ClInclude Include="src\Objects\Triangle\Triangle.h" />
     <ClInclude Include="src\Time\Time.h" />
+    <ClInclude Include="Tests\Tests.h" />
+    <ClInclude Include="Tests\WorldReader\WorldReaderTest.h" />
     <ClInclude Include="UI\Button\Button.h" />
     <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h" />
     <ClInclude Include="UI\Menus\MainMenu\MainMenu.h" />
@@ -276,17 +287,27 @@
     <ClInclude Include="UI\UI.h" />
     <ClInclude Include="World\WorldObject.h" />
     <ClInclude Include="World\World.h" />
+    <ClInclude Include="World\WorldReader\WorldReader.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="freetype.dll" />
     <None Include="src\Shaders\Hexagon\Hexagon.frag" />
     <None Include="src\Shaders\Hexagon\Hexagon.vert" />
+    <None Include="src\Shaders\Land\Land.frag" />
+    <None Include="src\Shaders\Land\Land.vert" />
     <None Include="src\Shaders\Line\Line.frag" />
     <None Include="src\Shaders\Line\Line.vert" />
     <None Include="src\Shaders\Triangle\Triangle.vert" />
+    <None Include="Tests\WorldReader\WorldTest.plw" />
+    <None Include="World\Data\World1.plw" />
+    <None Include="World\Data\World2.plw" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />
     <Font Include="UI\Text\Fonts\data-unifon.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Textures\grass.jpg" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

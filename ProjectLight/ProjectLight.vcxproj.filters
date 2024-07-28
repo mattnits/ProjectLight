@@ -1,446 +1,177 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
+    <ClCompile Include="src\Objects\Cube\Cube.cpp" />
+    <ClCompile Include="glad.c" />
+    <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp" />
+    <ClCompile Include="src\Objects\Line\Line.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\App.cpp" />
+    <ClCompile Include="src\Events\Events.cpp" />
+    <ClCompile Include="src\Input\UserInput.cpp" />
+    <ClCompile Include="src\Logs\Logs.cpp" />
+    <ClCompile Include="src\Objects\Tile\Tile.cpp" />
+    <ClCompile Include="src\OpenGL\VertexArray.cpp" />
+    <ClCompile Include="src\Physics\CubeCollider\CubeCollider.cpp" />
+    <ClCompile Include="src\Renderer\Renderer.cpp" />
+    <ClCompile Include="src\Shaders\Shader.cpp" />
+    <ClCompile Include="src\Window\ProjectWindow.cpp" />
+    <ClCompile Include="src\Objects\Triangle\Triangle.cpp" />
+    <ClCompile Include="src\Time\Time.cpp" />
+    <ClCompile Include="UI\Button\Button.cpp" />
+    <ClCompile Include="UI\DefaultTextureUI\DefaultTextureUI.cpp" />
+    <ClCompile Include="UI\Menus\MainMenu\MainMenu.cpp" />
+    <ClCompile Include="UI\Text\Text.cpp" />
+    <ClCompile Include="UI\UI.cpp" />
+    <ClCompile Include="Utils\Utils.cpp" />
+    <ClCompile Include="World\World.cpp" />
+    <ClCompile Include="World\WorldReader\WorldReader.cpp" />
+    <ClCompile Include="src\Objects\Land\Land.cpp" />
+    <ClCompile Include="src\OpenGL\Texture.cpp" />
+    <ClCompile Include="src\Objects\Entities\Player\Player.cpp" />
+    <ClCompile Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="glad.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\App.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Logs\Logs.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Utils\Utils.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Window\ProjectWindow.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Events\Events.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\OpenGL\VertexArray.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Shaders\Shader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Renderer\Renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Input\UserInput.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="World\World.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="World\WorldObject.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Objects\Cube\Cube.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Objects\Line\Line.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Objects\Triangle\Triangle.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Objects\Hexagon\Hexagon.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Objects\Tile\Tile.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Time\Time.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Physics\CubeCollider\CubeCollider.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UI\DefaultTextureUI\DefaultTextureUI.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UI\UI.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UI\Button\Button.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UI\Text\Text.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="UI\Menus\MainMenu\MainMenu.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="external\glad\include\glad\glad.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\App.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Logs\Logs.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Window\ProjectWindow.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Events\Events.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\OpenGL\VertexArray.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Shaders\Shader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Renderer\Renderer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Input\UserInput.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="World\World.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="World\WorldObject.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Objects\Cube\Cube.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Objects\Line\Line.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Objects\Triangle\Triangle.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Objects\Hexagon\Hexagon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Objects\Tile\Tile.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Time\Time.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\config\ftconfig.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\config\ftheader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\config\ftmodule.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\config\ftoption.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\config\ftstdlib.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\freetype.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftadvanc.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftautoh.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftbbox.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftbdf.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftbitmap.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftbzip2.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftcache.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftcffdrv.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftchapters.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftcid.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\fterrdef.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\fterrors.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftfntfmt.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftgasp.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftglyph.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftgxval.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftgzip.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftimage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftincrem.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftlcdfil.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftlist.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftlzw.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftmac.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftmm.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftmodapi.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftmoderr.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftotval.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftoutln.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftpfr.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftrender.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftsizes.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftsnames.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftstroke.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftsynth.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftsystem.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\fttrigon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftttdrv.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\fttypes.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ftwinfnt.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\autohint.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftcalc.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftdebug.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftdriver.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftgloadr.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\fthash.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftmemory.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftobjs.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftpic.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftrfork.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftserv.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftstream.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\fttrace.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\ftvalid.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\internal.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\psaux.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\pshints.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svbdf.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svcid.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svfntfmt.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svgldict.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svgxval.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svkern.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svmm.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svotval.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svpfr.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svpostnm.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svprop.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svpscmap.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svpsinfo.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svsfnt.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svttcmap.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svtteng.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svttglyf.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\services\svwinfnt.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\sfnt.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\t1types.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\internal\tttypes.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\t1tables.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ttnameid.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\tttables.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\tttags.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\freetype\ttunpat.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="external\freetype\include\ft2build.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Physics\CubeCollider\CubeCollider.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\Physics\Physics.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="UI\UI.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="UI\Button\Button.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="UI\Text\Text.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="UI\Menus\MainMenu\MainMenu.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="src\Shaders\Triangle\Triangle.vert" />
-    <None Include="src\Shaders\Line\Line.frag" />
-    <None Include="src\Shaders\Line\Line.vert" />
-    <None Include="src\Shaders\Hexagon\Hexagon.vert" />
-    <None Include="src\Shaders\Hexagon\Hexagon.frag" />
+    <ClInclude Include="external\freetype\include\freetype\config\ftconfig.h" />
+    <ClInclude Include="external\freetype\include\freetype\config\ftheader.h" />
+    <ClInclude Include="external\freetype\include\freetype\config\ftmodule.h" />
+    <ClInclude Include="external\freetype\include\freetype\config\ftoption.h" />
+    <ClInclude Include="external\freetype\include\freetype\config\ftstdlib.h" />
+    <ClInclude Include="external\freetype\include\freetype\freetype.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftadvanc.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftautoh.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftbbox.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftbdf.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftbitmap.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftbzip2.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftcache.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftcffdrv.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftchapters.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftcid.h" />
+    <ClInclude Include="external\freetype\include\freetype\fterrdef.h" />
+    <ClInclude Include="external\freetype\include\freetype\fterrors.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftfntfmt.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftgasp.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftglyph.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftgxval.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftgzip.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftimage.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftincrem.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftlcdfil.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftlist.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftlzw.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftmac.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftmm.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftmodapi.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftmoderr.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftotval.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftoutln.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftpfr.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftrender.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftsizes.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftsnames.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftstroke.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftsynth.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftsystem.h" />
+    <ClInclude Include="external\freetype\include\freetype\fttrigon.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftttdrv.h" />
+    <ClInclude Include="external\freetype\include\freetype\fttypes.h" />
+    <ClInclude Include="external\freetype\include\freetype\ftwinfnt.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\autohint.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftcalc.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftdebug.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftdriver.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftgloadr.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\fthash.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftmemory.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftobjs.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftpic.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftrfork.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftserv.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftstream.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\fttrace.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\ftvalid.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\internal.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\psaux.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\pshints.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svbdf.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svcid.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svfntfmt.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svgldict.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svgxval.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svkern.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svmm.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svotval.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svpfr.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svpostnm.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svprop.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svpscmap.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svpsinfo.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svsfnt.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svttcmap.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svtteng.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svttglyf.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\services\svwinfnt.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\sfnt.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\t1types.h" />
+    <ClInclude Include="external\freetype\include\freetype\internal\tttypes.h" />
+    <ClInclude Include="external\freetype\include\freetype\t1tables.h" />
+    <ClInclude Include="external\freetype\include\freetype\ttnameid.h" />
+    <ClInclude Include="external\freetype\include\freetype\tttables.h" />
+    <ClInclude Include="external\freetype\include\freetype\tttags.h" />
+    <ClInclude Include="external\freetype\include\freetype\ttunpat.h" />
+    <ClInclude Include="external\freetype\include\ft2build.h" />
+    <ClInclude Include="src\Objects\Cube\Cube.h" />
+    <ClInclude Include="external\glad\include\glad\glad.h" />
+    <ClInclude Include="src\Objects\Hexagon\Hexagon.h" />
+    <ClInclude Include="src\Objects\Line\Line.h" />
+    <ClInclude Include="src\App.h" />
+    <ClInclude Include="src\Events\Events.h" />
+    <ClInclude Include="src\Input\UserInput.h" />
+    <ClInclude Include="src\Logs\Logs.h" />
+    <ClInclude Include="src\Objects\Tile\Tile.h" />
+    <ClInclude Include="src\OpenGL\VertexArray.h" />
+    <ClInclude Include="src\Physics\CubeCollider\CubeCollider.h" />
+    <ClInclude Include="src\Physics\Physics.h" />
+    <ClInclude Include="src\Renderer\Renderer.h" />
+    <ClInclude Include="src\Shaders\Shader.h" />
+    <ClInclude Include="src\Window\ProjectWindow.h" />
+    <ClInclude Include="src\Objects\Triangle\Triangle.h" />
+    <ClInclude Include="src\Time\Time.h" />
+    <ClInclude Include="Tests\Tests.h" />
+    <ClInclude Include="Tests\WorldReader\WorldReaderTest.h" />
+    <ClInclude Include="UI\Button\Button.h" />
+    <ClInclude Include="UI\DefaultTextureUI\DefaultTextureUI.h" />
+    <ClInclude Include="UI\Menus\MainMenu\MainMenu.h" />
+    <ClInclude Include="UI\Text\Text.h" />
+    <ClInclude Include="UI\UI.h" />
+    <ClInclude Include="World\WorldObject.h" />
+    <ClInclude Include="World\World.h" />
+    <ClInclude Include="World\WorldReader\WorldReader.h" />
+    <ClInclude Include="src\Objects\Land\Land.h" />
+    <ClInclude Include="src\OpenGL\Texture.h" />
+    <ClInclude Include="src\Objects\Entities\Entity.h" />
+    <ClInclude Include="src\Objects\Entities\Player\Player.h" />
+    <ClInclude Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.h" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />
     <Font Include="UI\Text\Fonts\data-unifon.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="freetype.dll" />
+    <None Include="src\Shaders\Hexagon\Hexagon.frag" />
+    <None Include="src\Shaders\Hexagon\Hexagon.vert" />
+    <None Include="src\Shaders\Line\Line.frag" />
+    <None Include="src\Shaders\Line\Line.vert" />
+    <None Include="src\Shaders\Triangle\Triangle.vert" />
+    <None Include="Tests\WorldReader\WorldTest.plw" />
+    <None Include="World\Data\World1.plw" />
+    <None Include="World\Data\World2.plw" />
+    <None Include="src\Shaders\Land\Land.frag" />
+    <None Include="src\Shaders\Land\Land.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Textures\grass.jpg" />
   </ItemGroup>
 </Project>

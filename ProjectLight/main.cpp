@@ -1,14 +1,10 @@
 #define _CRTDBG_MAP_ALLOC
 #include <stdlib.h>
 #include <crtdbg.h>
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
-#include <glm/glm.hpp>
-#include <iostream>
-#include <memory>
-#include <ft2build.h>
-#include FT_FREETYPE_H  
-#include "./src/App.h"
+#include <iostream>  
+#include "src/App.h"
+#include "Tests/Tests.h"
+
 
 struct AllocationMetrics {
     uint32_t totalAllocated;
@@ -37,6 +33,7 @@ int main() {
 	static App app;
 	Metrics.CurrentUsage();
 	app.Run();
+    // Tests();
 	Metrics.CurrentUsage();
 
 	return 0;

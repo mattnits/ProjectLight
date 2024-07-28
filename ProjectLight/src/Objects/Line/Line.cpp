@@ -1,6 +1,7 @@
 #include <glad/glad.h>
 #include "Line.h"
 #include "../../Renderer/Renderer.h"
+#include "../../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 #include <iostream>
@@ -43,7 +44,7 @@ void Line::SetShaders() {
 
 void Line::Render() {
     glBindVertexArray(m_VertexArray->GetArrayBuffer());
-    glm::mat4 mvp = Renderer::GetModelViewMatrix();
+    glm::mat4 mvp = ThirdPersonCamera::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     glDrawArrays(GL_LINES, 0, 2);
 }

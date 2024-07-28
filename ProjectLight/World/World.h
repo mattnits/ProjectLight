@@ -4,6 +4,8 @@
 
 class WorldObject;
 class DefaultTextureUI;
+class Land;
+class Player;
 
 class World {
     public:
@@ -13,7 +15,6 @@ class World {
         void Render();
     private:
         std::vector<WorldObject*> m_WorldObjects;
-        WorldObject* m_Player;
-        DefaultTextureUI* m_Test;
-
+        Player* m_Player;
+        Land* m_Land;
 };
