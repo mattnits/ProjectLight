@@ -1,6 +1,7 @@
 #include <glad/glad.h>
 #include "Land.h"
 #include "../../Renderer/Renderer.h"
+#include "../../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 #include "../../OpenGL/Texture.h"
@@ -28,7 +29,6 @@ void Land::SetVertexArray() {
 
     std::vector<float> vertices;
     // std::vector<float> normals;
-    std::vector<float> textureCoords;
     std::vector<int> indices;
     for (int i=0; i < m_VERTEX_COUNT; i++){
         for (int j=0; j < m_VERTEX_COUNT; j++){
@@ -38,8 +38,8 @@ void Land::SetVertexArray() {
             // normals.push_back(0);
             // normals.push_back(1);
             // normals.push_back(0);
-            vertices.push_back( (float)j/((float)m_VERTEX_COUNT - 1) );
-            vertices.push_back( (float)i/((float)m_VERTEX_COUNT - 1) );
+            vertices.push_back( (float)j/((float)m_VERTEX_COUNT - 1) * m_SIZE );
+            vertices.push_back( (float)i/((float)m_VERTEX_COUNT - 1) * m_SIZE );
         }
     }
     for (int gz = 0; gz < m_VERTEX_COUNT-1; gz++) {
@@ -101,7 +101,7 @@ void Land::SetShaders() {
 
 void Land::Render() {
     m_Shader->Bind();
-    glm::mat4 mvp = Renderer::GetModelViewMatrix();
+    glm::mat4 mvp = ThirdPersonCamera::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec3("a_transform", m_Position);
     glBindVertexArray(m_VAO);

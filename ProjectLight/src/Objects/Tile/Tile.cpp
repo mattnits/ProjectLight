@@ -1,6 +1,7 @@
 #include <glad/glad.h>
 #include "Tile.h"
 #include "../../Renderer/Renderer.h"
+#include "../../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 #include <iostream>
@@ -105,7 +106,7 @@ void Tile::SetShaders() {
 
 void Tile::Render() {
     m_Shader->Bind();
-    glm::mat4 mvp = Renderer::GetModelViewMatrix();
+    glm::mat4 mvp = ThirdPersonCamera::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);

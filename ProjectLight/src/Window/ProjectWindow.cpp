@@ -8,6 +8,7 @@
 #include "../Shaders/Shader.h"
 #include "../Events/Events.h"
 #include "../Renderer/Renderer.h"
+#include "../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 #include "../Input/UserInput.h"
 #include "../Time/Time.h"
 #include "../../Utils/Utils.cpp"
@@ -69,7 +70,8 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
     }
 
     glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
-    Renderer::CreateRenderer(ProjectionMatrix);
+    ThirdPersonCamera::CreateRenderer(ProjectionMatrix);
+    
     UserInput::Init(m_Window);
     m_World.reset(new World());
     m_World->CreateItems();
@@ -79,10 +81,9 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
 
 void ProjectWindow::Update() {
     UserInput::IsScrollWheelMoved();
-    // Renderer::SetClearColour({ 0.2f, 0.3f, 0.3f, 1.0f });
-    Renderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
-
-    Renderer::Clear();
+    
+    DefaultRenderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
+    DefaultRenderer::Clear();
 
     m_World->Render();
     m_UI->Render();

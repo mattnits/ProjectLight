@@ -13,7 +13,7 @@ class Land : public WorldObject {
         glm::vec3 GetPosition() { return m_Position; }
     private:
         const int m_VERTEX_COUNT = 128;
-        const float m_SIZE = 10;
+        const float m_SIZE = 2;
         void SetVertexArray();
         void SetShaders();
         Texture* m_Texture;
