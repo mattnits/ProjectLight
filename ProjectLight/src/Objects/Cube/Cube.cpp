@@ -98,12 +98,12 @@ void Cube::CheckCollision(std::vector<WorldObject*> objects) {
 }
 
 void Cube::CheckInput() {
-    if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) return;
+    // if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) return;
 
-    if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) { m_Position.z -= 1; }
-    if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) { m_Position.z += 1; }
-    if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) { m_Position.x -= 1; }
-    if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) { m_Position.x += 1; }
+    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) { m_Position.z -= 1; }
+    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) { m_Position.z += 1; }
+    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) { m_Position.x -= 1; }
+    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) { m_Position.x += 1; }
 }
 
 void Cube::Render() {

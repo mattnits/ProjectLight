@@ -107,45 +107,45 @@ void Player::CheckCollision(std::vector<WorldObject*> objects) {
 }
 
 void Player::CheckInput() {
-    if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) {
-        m_Moving = false;
-        m_MovementSpeed = 0.0f;
-        return;
-    }
-    std::cout << "MovementSpeed: " << m_MovementSpeed << "\n";
+    // if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) {
+    //     m_Moving = false;
+    //     m_MovementSpeed = 0.0f;
+    //     return;
+    // }
+    // std::cout << "MovementSpeed: " << m_MovementSpeed << "\n";
 
-    if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) {
-        if (m_MovementSpeed < m_MaxMovementSpeed) {
-            m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
-        }
-        m_Position.z -= m_MovementSpeed;
-        m_Moving = true;
-    }
-    else if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) {
-        if (m_MovementSpeed < m_MaxMovementSpeed) {
-            m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
-        }
-        m_Position.z += m_MovementSpeed; 
-        m_Moving = true;
-    }
-    else if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) {
-        if (m_MovementSpeed < m_MaxMovementSpeed) {
-            m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
-        }
-        m_Position.x -= m_MovementSpeed;
-        m_Moving = true;
-    }
-    else if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) {
-        if (m_MovementSpeed < m_MaxMovementSpeed) {
-            m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
-        }
-        m_Position.x += m_MovementSpeed;
-        m_Moving = true; 
-    } else { 
-        // Need to keep this so that if theres another action being done (Ex. Mining) and the player isnt moving then we cover that condition
-        m_Moving = false;
-        m_MovementSpeed = 0.0f;
-    }
+    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.z -= m_MovementSpeed;
+    //     m_Moving = true;
+    // }
+    // else if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.z += m_MovementSpeed; 
+    //     m_Moving = true;
+    // }
+    // else if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.x -= m_MovementSpeed;
+    //     m_Moving = true;
+    // }
+    // else if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.x += m_MovementSpeed;
+    //     m_Moving = true; 
+    // } else { 
+    //     // Need to keep this so that if theres another action being done (Ex. Mining) and the player isnt moving then we cover that condition
+    //     m_Moving = false;
+    //     m_MovementSpeed = 0.0f;
+    // }
 }
 
 void Player::Render() {
