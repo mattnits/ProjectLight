@@ -43,6 +43,7 @@ ProjectWindow::~ProjectWindow() {
 void ProjectWindow::Create(int height, int width, bool fullscreen) {
     m_Window = glfwCreateWindow(height, width, "GameEngine", NULL, NULL);
     glfwMakeContextCurrent(m_Window);
+    glfwSwapInterval(0); // Turns off VSync
 
     int count;
     GLFWmonitor** monitors = glfwGetMonitors(&count);
@@ -80,6 +81,7 @@ void ProjectWindow::Create(int height, int width, bool fullscreen) {
 }
 
 void ProjectWindow::Update() {
+    Time::Update();
     UserInput::IsScrollWheelMoved();
     
     DefaultRenderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
@@ -94,7 +96,7 @@ void ProjectWindow::Update() {
     std::string s = "Delta: " + std::to_string(Time::GetDeltaTime()) + " Elapsed: " + std::to_string(Time::GetElapsedTime()) + " FrameRate: " + std::to_string(Time::GetFrameRate());
     // Logs::CreateLog(s.c_str(), Info);
 
-    Time::Update();
+    
 
     if (glfwWindowShouldClose(m_Window)) {
         EventSystem::AddEvent(ADDRESS_APPLICATION, ACTION_OPEN_SHUTDOWN);

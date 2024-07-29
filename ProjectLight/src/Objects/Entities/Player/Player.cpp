@@ -108,7 +108,6 @@ void Player::CheckCollision(std::vector<WorldObject*> objects) {
 
 void Player::CheckInput() {
     if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) {
-        std::cout << " There is no action happening\n";
         m_Moving = false;
         m_MovementSpeed = 0.0f;
         return;
