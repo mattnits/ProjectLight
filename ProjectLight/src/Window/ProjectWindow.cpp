@@ -44,8 +44,8 @@ ProjectWindow::~ProjectWindow() {
 
 void ProjectWindow::Init(int height, int width, bool fullscreen) {
     m_WindowData.Title = "GameEngine";
-    m_WindowData.Width = height;
-    m_WindowData.Height = width;
+    m_WindowData.Width = width;
+    m_WindowData.Height = height;
 
     m_Window = glfwCreateWindow(m_WindowData.Height,  m_WindowData.Width, m_WindowData.Title.c_str(), NULL, NULL);
     glfwMakeContextCurrent(m_Window);
