@@ -1,7 +1,6 @@
 #pragma once
 
 struct GLFWwindow;
-class World;
 class UI;
 
 #include "src/Events/ApplicationEvents.h"
@@ -24,9 +23,9 @@ class ProjectWindow {
     private:
         void CreateWorldObjects();
         bool OnWindowClose(WindowCloseEvent& e);
+        bool OnWindowResize(WindowResizeEvent& e);
 
         GLFWwindow* m_Window;
-        std::unique_ptr<World> m_World;
         std::unique_ptr<UI> m_UI;
 
         struct WindowData {
@@ -39,5 +38,3 @@ class ProjectWindow {
 
         WindowData m_WindowData;
 };
-
-void UpdateWindowSize(GLFWwindow* window, int width, int height);

@@ -29,10 +29,7 @@ ProjectWindow::ProjectWindow(): m_Window(nullptr) {
 
 ProjectWindow::~ProjectWindow() {
     Logs::CreateLog("Destroying window", Warning);
-    if (m_World) {
-        m_World->Destroy();
-        m_World.release();
-    }
+    World::Destroy();
     if (m_UI) {
         m_UI->Destroy();
         m_UI.release();
@@ -54,7 +51,6 @@ void ProjectWindow::Init(int height, int width, bool fullscreen) {
     GLFWmonitor** monitors = glfwGetMonitors(&count);
     const GLFWvidmode* mode = glfwGetVideoMode(monitors[0]);
     // glfwSetWindowMonitor(m_Window, monitors[0], 0, 0, mode->width, mode->height, mode->refreshRate);
-    glfwSetFramebufferSizeCallback(m_Window, UpdateWindowSize);
 
     if (m_Window == NULL)
     {
@@ -80,9 +76,14 @@ void ProjectWindow::Init(int height, int width, bool fullscreen) {
     m_WindowData.EventCallback = BIND_EVENT_FN(ProjectWindow::OnEvent);
 
     glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window) {
-        std::cout << "TESTING2" << "\n";
         WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
         WindowCloseEvent event;
+        data.EventCallback(event);
+    });
+
+    glfwSetFramebufferSizeCallback(m_Window, [](GLFWwindow* window, int width, int height) {
+        WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+        WindowResizeEvent event(width, height);
         data.EventCallback(event);
     });
 
@@ -94,8 +95,7 @@ void ProjectWindow::CreateWorldObjects() {
     ThirdPersonCamera::CreateRenderer(ProjectionMatrix);
     
     UserInput::Init(m_Window);
-    m_World.reset(new World());
-    m_World->CreateItems();
+    World::Init();
     m_UI.reset(new UI());
     m_UI->CreateItems();
 }
@@ -107,34 +107,28 @@ void ProjectWindow::Update() {
     DefaultRenderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
     DefaultRenderer::Clear();
 
-    m_World->Render();
+    World::Render();
     m_UI->Render();
 
     glfwSwapBuffers(m_Window);
     glfwPollEvents();
 
     std::string s = "Delta: " + std::to_string(Time::GetDeltaTime()) + " Elapsed: " + std::to_string(Time::GetElapsedTime()) + " FrameRate: " + std::to_string(Time::GetFrameRate());
-    // Logs::CreateLog(s.c_str(), Info);
-
-    // if (glfwWindowShouldClose(m_Window)) {
-    //    EventSystem::AddEvent(ADDRESS_APPLICATION, ACTION_OPEN_SHUTDOWN);
-    // }
 }
 
 void ProjectWindow::OnEvent(Event& e) {
     EventDispatcher dispatcher(e);
     dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(ProjectWindow::OnWindowClose));
+    dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(ProjectWindow::OnWindowResize));
 }
 
-bool ProjectWindow::OnWindowClose(WindowCloseEvent& e){
-    // m_Shutdown();
+bool ProjectWindow::OnWindowClose(WindowCloseEvent& e) {
     App::OnShutdown();
     return true;
 }
 
-void UpdateWindowSize(GLFWwindow* window, int width, int height) {
-    // make sure the viewport matches the new window dimensions; note that width and 
-    // height will be significantly larger than specified on retina displays.
-    glViewport(0, 0, width, height);
+bool ProjectWindow::OnWindowResize(WindowResizeEvent& e) {
+    glViewport(0, 0, e.GetWidth(), e.GetHeight());
+    return true;
 }
 

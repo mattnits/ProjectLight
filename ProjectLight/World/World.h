@@ -9,12 +9,12 @@ class Player;
 
 class World {
     public:
-        World();
-        void Destroy();
-        void CreateItems();
-        void Render();
+        static void Init();
+        static void Destroy();
+
+        static void Render();
     private:
-        std::vector<WorldObject*> m_WorldObjects;
-        Player* m_Player;
-        Land* m_Land;
+        static std::vector<WorldObject*> m_WorldObjects;
+        static Player* m_Player;
+        static Land* m_Land;
 };

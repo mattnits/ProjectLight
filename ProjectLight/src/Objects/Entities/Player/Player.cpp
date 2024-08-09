@@ -21,7 +21,6 @@ Player::Player() {
     m_Collider.reset(new CubeCollider());
     SetVertexArray();
     SetShaders();
-    std::cout << "hits\n";
     ThirdPersonCamera::SetCameraPosition(0.0f, m_Position.y + 5.0f, m_Position.z + 4.0f);
 }
 
