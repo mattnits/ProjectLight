@@ -6,6 +6,8 @@ class WorldObject;
 class DefaultTextureUI;
 class Land;
 class Player;
+class Event;
+class KeyPressedEvent;
 
 class World {
     public:
@@ -13,6 +15,7 @@ class World {
         static void Destroy();
 
         static void Render();
+        static bool HandleInput(KeyPressedEvent& e);
     private:
         static std::vector<WorldObject*> m_WorldObjects;
         static Player* m_Player;

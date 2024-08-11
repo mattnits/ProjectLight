@@ -12,6 +12,7 @@
 #include "src/Shaders/Shader.h"
 #include "src/Objects/Entities/Player/Player.h"
 #include "src/Renderer/Renderer.h"
+#include "src/Events/KeyEvents.h"
 #include "../UI/DefaultTextureUI/DefaultTextureUI.h"
 #include "./WorldReader/WorldReader.h"
 #include <filesystem>
@@ -52,7 +53,12 @@ void World::Render() {
     // }
     m_Land->Render();
 
-    m_Player->CheckInput();
     // m_Player->CheckCollision(m_WorldObjects);
     m_Player->Render();
+}
+
+bool World::HandleInput(KeyPressedEvent& e) {
+    m_Player->CheckInput(e.GetKeyCode());
+
+    return true;
 }

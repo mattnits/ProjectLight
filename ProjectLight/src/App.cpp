@@ -4,7 +4,6 @@
 #include "./Events/Events.h"
 #include "./Window/ProjectWindow.h"
 #include "./Logs/Logs.h"
-#include "../Utils/Utils.cpp"
 
 // The core of the engine
 // All aspects of the engine go through here

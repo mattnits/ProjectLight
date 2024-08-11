@@ -11,7 +11,6 @@
 #include "../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 #include "../Input/UserInput.h"
 #include "../Time/Time.h"
-#include "../../Utils/Utils.cpp"
 #include "../../World/World.h"
 #include "../../UI/UI.h"
 
@@ -87,6 +86,30 @@ void ProjectWindow::Init(int height, int width, bool fullscreen) {
         data.EventCallback(event);
     });
 
+    glfwSetKeyCallback(m_Window, [](GLFWwindow* window, int key, int scancode, int action, int mods) {
+        WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+        switch (action) {
+            case GLFW_PRESS:
+            {
+                KeyPressedEvent event(key, 0);
+                data.EventCallback(event);
+                break;
+            }
+            case GLFW_RELEASE:
+            {
+                KeyReleasedEvent event(key);
+                data.EventCallback(event);
+                break;
+            }
+            case GLFW_REPEAT:
+            {
+                KeyPressedEvent event(key, true);
+                data.EventCallback(event);
+                break;
+            }
+        }
+    });
+
     CreateWorldObjects();
 }
 
@@ -120,6 +143,7 @@ void ProjectWindow::OnEvent(Event& e) {
     EventDispatcher dispatcher(e);
     dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(ProjectWindow::OnWindowClose));
     dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(ProjectWindow::OnWindowResize));
+    dispatcher.Dispatch<KeyPressedEvent>(BIND_EVENT_FN(ProjectWindow::OnHandleKeypress));
 }
 
 bool ProjectWindow::OnWindowClose(WindowCloseEvent& e) {
@@ -129,6 +153,11 @@ bool ProjectWindow::OnWindowClose(WindowCloseEvent& e) {
 
 bool ProjectWindow::OnWindowResize(WindowResizeEvent& e) {
     glViewport(0, 0, e.GetWidth(), e.GetHeight());
+    return true;
+}
+
+bool ProjectWindow::OnHandleKeypress(KeyPressedEvent& e) {
+    World::HandleInput(e);
     return true;
 }
 

@@ -2,8 +2,10 @@
 
 struct GLFWwindow;
 class UI;
+class World;
 
 #include "src/Events/ApplicationEvents.h"
+#include "src/Events/KeyEvents.h"
 #include <memory>
 #include <functional>
 #include <string>
@@ -24,6 +26,7 @@ class ProjectWindow {
         void CreateWorldObjects();
         bool OnWindowClose(WindowCloseEvent& e);
         bool OnWindowResize(WindowResizeEvent& e);
+        bool OnHandleKeypress(KeyPressedEvent& e);
 
         GLFWwindow* m_Window;
         std::unique_ptr<UI> m_UI;

@@ -1,6 +1,5 @@
 #include "UserInput.h"
 // #include "../Events/Events.h"
-#include "../../Utils/Utils.cpp"
 #include "../Renderer/Renderer.h"
 #include "../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 
@@ -11,9 +10,6 @@ bool UserInput::m_IsPressed = false;
 std::pair<float, float> UserInput::m_MouseDownLocation = {0, 0};
 
 void UserInput::Init(GLFWwindow* window) {
-	UserInput::m_Window = window;
-	glfwSetKeyCallback(window, KeyCallback);
-	glfwSetMouseButtonCallback(window, MouseCallback);
 }
 
 void UserInput::Destroy() {

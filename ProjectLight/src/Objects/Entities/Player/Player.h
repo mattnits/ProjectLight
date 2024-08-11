@@ -10,5 +10,5 @@ class Player : public Entity {
         void SetVertexArray();
         void SetShaders();
         void CheckCollision(std::vector<WorldObject*>);
-        void CheckInput();
+        void CheckInput(int key);
 };
