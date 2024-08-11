@@ -17,6 +17,7 @@
 #include "./WorldReader/WorldReader.h"
 #include <filesystem>
 #include <memory>
+#include <GLFW/glfw3.h>
 
 std::vector<WorldObject*> World::m_WorldObjects;
 Player* World::m_Player;
@@ -58,7 +59,15 @@ void World::Render() {
 }
 
 bool World::HandleInput(KeyPressedEvent& e) {
-    m_Player->CheckInput(e.GetKeyCode());
+    int key = e.GetKeyCode();
+    m_Player->CheckInput(key);
+    
+    // ================== DEBUG ================== //
+    if (key == GLFW_KEY_LEFT_CONTROL && !e.IsRepeat()) {
+		bool value = DefaultRenderer::GetWireframeValue();
+		std::cout << !value << "\n";
+        DefaultRenderer::SetWireframeValue(!value);
+	}
 
     return true;
 }

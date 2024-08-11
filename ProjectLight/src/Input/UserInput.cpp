@@ -21,7 +21,7 @@ void UserInput::SetMouseDownPosition(std::pair<float, float> coords) {
 }
 
 void UserInput::IsScrollWheelMoved() {
-	auto state = glfwSetScrollCallback(m_Window, ScrollCallback);
+	// auto state = glfwSetScrollCallback(m_Window, ScrollCallback);
 }
 
 std::pair<float, float> UserInput::GetMousePosition() {
@@ -86,11 +86,6 @@ void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods
 		ThirdPersonCamera::UpdateCamera(0, -0.5, 0, 0, glm::vec3(1, 0, 0));
 	}
 
-	if (key == GLFW_KEY_LEFT_CONTROL && action == GLFW_PRESS) {
-		bool value = DefaultRenderer::GetWireframeValue();
-		std::cout << value << "\n";
-        DefaultRenderer::SetWireframeValue(!value);
-	}
 }
 
 void MouseCallback(GLFWwindow* window, int button, int action, int mods) {
