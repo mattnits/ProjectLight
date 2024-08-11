@@ -40,7 +40,11 @@ void UI::Render() {
     // m_Button->Render(m_ProjectionMatrix);
     // m_DefaultTexture->Render();
     // m_Text->RenderText("This is a test", 1.f, 0.f, 0.005f, glm::vec4(0.3, 0.7f, 0.9f, 1.0f));
-    std::string fpsCounter = std::format("FPS: {:.2f}ms", Time::GetDeltaTime());
-    m_Text->RenderText(fpsCounter, 3.2f, 1.9f, 0.0005f, glm::vec4(1.0f, 0.7f, 0.9f, 1.0f));
+    std::string deltaTime = std::format("Delta Time: {:.4f}ms", Time::GetDeltaTime());
+    std::string elapsedTime = std::format("Elapsed: {:.2f}s", Time::GetElapsedTime());
+    std::string frameRate = std::format("FPS: {:.0f}", Time::GetFrameRate());
+    m_Text->RenderText(deltaTime, 3.0f, 1.9f, 0.0005f, glm::vec4(1.0f, 0.7f, 0.9f, 1.0f));
+    m_Text->RenderText(frameRate, 3.0f, 1.85f, 0.0005f, glm::vec4(1.0f, 0.7f, 0.9f, 1.0f));
+    m_Text->RenderText(elapsedTime, 3.0f, 1.80f, 0.0005f, glm::vec4(1.0f, 0.7f, 0.9f, 1.0f));
     // m_MainMenu->Render();
 }

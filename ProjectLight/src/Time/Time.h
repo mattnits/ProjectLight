@@ -10,17 +10,16 @@ class Time {
     public:
         static void Update();
 
-        static double GetDeltaTime();
-        static double GetElapsedTime();
+        static float GetDeltaTime();
+        static float GetElapsedTime();
         static uint64_t GetTimeFrame();
-        static double GetFrameRate();
+        static float GetFrameRate();
     private:
-        static TimePoint m_StartTime;
-        static TimePoint m_CurrentTime;
-        static double m_DeltaTime;
-        static double m_ElapsedTime;
-        static double m_ElapsedUnscaledTime;
+        static float m_StartTime;
+        static float m_LastFrameTime;
+        static float m_DeltaTime;
+        static float m_ElapsedTime;
+        static float m_ElapsedUnscaledTime;
         static uint64_t m_TimeFrame;
-        static float m_TimeScale;
-        static double m_FrameRate;
+        static float m_FrameRate;
 };

@@ -1,6 +1,5 @@
 #include "UserInput.h"
-#include "../Events/Events.h"
-#include "../../Utils/Utils.cpp"
+// #include "../Events/Events.h"
 #include "../Renderer/Renderer.h"
 #include "../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
 
@@ -11,9 +10,6 @@ bool UserInput::m_IsPressed = false;
 std::pair<float, float> UserInput::m_MouseDownLocation = {0, 0};
 
 void UserInput::Init(GLFWwindow* window) {
-	UserInput::m_Window = window;
-	glfwSetKeyCallback(window, KeyCallback);
-	glfwSetMouseButtonCallback(window, MouseCallback);
 }
 
 void UserInput::Destroy() {
@@ -25,7 +21,7 @@ void UserInput::SetMouseDownPosition(std::pair<float, float> coords) {
 }
 
 void UserInput::IsScrollWheelMoved() {
-	auto state = glfwSetScrollCallback(m_Window, ScrollCallback);
+	// auto state = glfwSetScrollCallback(m_Window, ScrollCallback);
 }
 
 std::pair<float, float> UserInput::GetMousePosition() {
@@ -44,7 +40,7 @@ void ScrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
 void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods) {
 	// ESCAPE
 	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-		EventSystem::AddEvent(ADDRESS_APPLICATION, ACTION_OPEN_SHUTDOWN);
+		// EventSystem::AddEvent(ADDRESS_APPLICATION, ACTION_OPEN_SHUTDOWN);
 	}
 
 	if (key == GLFW_KEY_W) {
@@ -66,21 +62,21 @@ void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods
         ThirdPersonCamera::UpdateCamera(0.10, 0, 0, 0, glm::vec3(1, 0, 0));
 	}
 	if (key == GLFW_KEY_UP) {
-		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_UP);
+		// EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_UP);
         // Renderer::UpdateCamera(0, 0, -0.5, 0, glm::vec3(1, 0, 0));
 	}
 	if (key == GLFW_KEY_LEFT) {
-		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_LEFT);
+		// EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_LEFT);
         // Renderer::UpdateCamera(-1, 0, 0, 1, glm::vec3(1, 0, 0));
         // Renderer::UpdateCamera(-0.5, 0, 0, 0, glm::vec3(1, 0, 0));
 	}
 	if (key == GLFW_KEY_DOWN) {
-		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_DOWN);
+		// EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_DOWN);
         // Renderer::UpdateCamera(0, -1, 0, 1, glm::vec3(0, 1, 0));
         // Renderer::UpdateCamera(0, 0, 0.5, 0, glm::vec3(1, 0, 0));
 	}
 	if (key == GLFW_KEY_RIGHT) {
-		EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_RIGHT);
+		// EventSystem::AddEvent(ADDRESS_PLAYER, ACTION_MOVE_RIGHT);
         // Renderer::UpdateCamera(0.5, 0, 0, 0, glm::vec3(1, 0, 0));
 	}
 	if (key == GLFW_KEY_SPACE && action == GLFW_PRESS) {
@@ -90,11 +86,6 @@ void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods
 		ThirdPersonCamera::UpdateCamera(0, -0.5, 0, 0, glm::vec3(1, 0, 0));
 	}
 
-	if (key == GLFW_KEY_LEFT_CONTROL && action == GLFW_PRESS) {
-		bool value = DefaultRenderer::GetWireframeValue();
-		std::cout << value << "\n";
-        DefaultRenderer::SetWireframeValue(!value);
-	}
 }
 
 void MouseCallback(GLFWwindow* window, int button, int action, int mods) {

@@ -7,7 +7,6 @@
     <ClCompile Include="src\Objects\Line\Line.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\App.cpp" />
-    <ClCompile Include="src\Events\Events.cpp" />
     <ClCompile Include="src\Input\UserInput.cpp" />
     <ClCompile Include="src\Logs\Logs.cpp" />
     <ClCompile Include="src\Objects\Tile\Tile.cpp" />
@@ -23,7 +22,6 @@
     <ClCompile Include="UI\Menus\MainMenu\MainMenu.cpp" />
     <ClCompile Include="UI\Text\Text.cpp" />
     <ClCompile Include="UI\UI.cpp" />
-    <ClCompile Include="Utils\Utils.cpp" />
     <ClCompile Include="World\World.cpp" />
     <ClCompile Include="World\WorldReader\WorldReader.cpp" />
     <ClCompile Include="src\Objects\Land\Land.cpp" />
@@ -153,6 +151,8 @@
     <ClInclude Include="src\Objects\Entities\Entity.h" />
     <ClInclude Include="src\Objects\Entities\Player\Player.h" />
     <ClInclude Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.h" />
+    <ClInclude Include="src\Events\ApplicationEvents.h" />
+    <ClInclude Include="src\Events\KeyEvents.h" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />

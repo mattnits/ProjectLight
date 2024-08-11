@@ -10,12 +10,11 @@ public:
     void Run();
     void Update();
     void Shutdown();
-    void CheckForEvent();
     bool IsRunning() { return m_isGameRunning; };
 
-    //class Time Clock;
+    static void OnShutdown();
 private:
-    bool m_isGameRunning;
+    static bool m_isGameRunning;
     double runningTime;
     
     class ProjectWindow* m_Screen;

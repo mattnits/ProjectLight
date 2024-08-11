@@ -2,6 +2,7 @@
 #include <memory>
 #include <glm/glm.hpp>
 #include <vector>
+#include <iostream>
 
 class CubeCollider;
 class Shader;
@@ -14,6 +15,8 @@ class Entity {
         void virtual SetShaders() {}
         void virtual CheckCollision(std::vector<WorldObject*>) {}
         void virtual CheckInput() {}
+
+        void virtual PrintPosition() {std::cout << "X: " << m_Position.x << " | Y: " << m_Position.z << "\n";}
 
     protected:
         float m_Health;
