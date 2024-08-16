@@ -41,7 +41,7 @@ Text::Text() {
 	// find path to font
     // std::string font_name = FileSystem::getPath("resources/fonts/Antonio-Bold.ttf");
     fs::path directoryPath = fs::current_path();
-    std::string font_name = directoryPath.generic_string() + "/UI/Text/Fonts/chintzy.ttf";
+    std::string font_name = directoryPath.generic_string() + "/UI/Text/Fonts/Montserrat-Regular.ttf";
     if (font_name.empty())
     {
         std::cout << "ERROR::FREETYPE: Failed to load font_name" << std::endl;

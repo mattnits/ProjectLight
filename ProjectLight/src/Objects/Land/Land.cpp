@@ -35,9 +35,6 @@ void Land::SetVertexArray() {
             vertices.push_back( (float)j/((float)m_VERTEX_COUNT - 1) * m_SIZE );
             vertices.push_back(0);
             vertices.push_back( (float)i/((float)m_VERTEX_COUNT - 1) * m_SIZE );
-            // normals.push_back(0);
-            // normals.push_back(1);
-            // normals.push_back(0);
             vertices.push_back( (float)j/((float)m_VERTEX_COUNT - 1) * m_SIZE );
             vertices.push_back( (float)i/((float)m_VERTEX_COUNT - 1) * m_SIZE );
         }

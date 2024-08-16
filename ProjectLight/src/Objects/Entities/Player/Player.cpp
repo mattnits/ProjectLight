@@ -14,11 +14,12 @@
 Player::Player() {
     m_Health = 10.0f;
     m_MaxHealth = 10.0f;
-    m_MovementSpeed = 0.5f;
+    m_MovementSpeed = 0.0f;
     m_MaxMovementSpeed = 0.2f;
     m_Acceleration = 0.02f;
     m_Color = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);
     m_Collider.reset(new CubeCollider());
+    m_Position = glm::vec3(0.5f, 0.0f, 0.5f);
     SetVertexArray();
     SetShaders();
     ThirdPersonCamera::SetCameraPosition(0.0f, m_Position.y + 5.0f, m_Position.z + 4.0f);
@@ -106,20 +107,71 @@ void Player::CheckCollision(std::vector<WorldObject*> objects) {
 }
 
 void Player::CheckInput(int key) {
+    // if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) {
+    //     std::cout << " There is no action happening\n";
+    //     m_Moving = false;
+    //     m_MovementSpeed = 0.0f;
+    //     return;
+    // }
+    // std::cout << "MovementSpeed: " << m_MovementSpeed << "\n";
+
+    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.z -= m_MovementSpeed;
+    //     m_Moving = true;
+    // }
+    // else if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.z += m_MovementSpeed; 
+    //     m_Moving = true;
+    // }
+    // else if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.x -= m_MovementSpeed;
+    //     m_Moving = true;
+    // }
+    // else if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) {
+    //     if (m_MovementSpeed < m_MaxMovementSpeed) {
+    //         m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    //     }
+    //     m_Position.x += m_MovementSpeed;
+    //     m_Moving = true; 
+    // } else { 
+    //     // Need to keep this so that if theres another action being done (Ex. Mining) and the player isnt moving then we cover that condition
+    //     m_Moving = false;
+    //     m_MovementSpeed = 0.0f;
+    // }
+
+    if (m_MovementSpeed < m_MaxMovementSpeed) {
+        m_MovementSpeed = (m_MovementSpeed + m_Acceleration > m_MaxMovementSpeed) ? m_MaxMovementSpeed : m_MovementSpeed + m_Acceleration;
+    }
+
     switch (key) {
         case GLFW_KEY_W:
             m_Position.z -= m_MovementSpeed;
+            ThirdPersonCamera::UpdateCamera(0, 0, -m_MovementSpeed, 0, glm::vec3(1, 0, 0));
             break;
         case GLFW_KEY_A:
+            
             m_Position.x -= m_MovementSpeed;
+            ThirdPersonCamera::UpdateCamera(-m_MovementSpeed, 0, 0, 0, glm::vec3(1, 0, 0));
             break;
         case GLFW_KEY_S:
             m_Position.z += m_MovementSpeed; 
+            ThirdPersonCamera::UpdateCamera(0, 0, m_MovementSpeed, 0, glm::vec3(1, 0, 0));
             break;
         case GLFW_KEY_D:
             m_Position.x += m_MovementSpeed;
+            ThirdPersonCamera::UpdateCamera(m_MovementSpeed, 0, 0, 0, glm::vec3(1, 0, 0));
             break;
     }
+    // ThirdPersonCamera::UpdateCamera(m_Position.x, 0, m_Position.z, 0, glm::vec3(1, 0, 0));
     PrintPosition();
 }
 

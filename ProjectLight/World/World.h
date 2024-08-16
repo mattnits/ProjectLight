@@ -19,5 +19,4 @@ class World {
     private:
         static std::vector<WorldObject*> m_WorldObjects;
         static Player* m_Player;
-        static Land* m_Land;
 };

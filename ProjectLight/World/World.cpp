@@ -18,19 +18,24 @@
 #include <filesystem>
 #include <memory>
 #include <GLFW/glfw3.h>
+#include <iostream>
 
 std::vector<WorldObject*> World::m_WorldObjects;
 Player* World::m_Player;
-Land* World::m_Land;
 
 void World::Init() {
     // m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 1.0f, 0.196f, 1.0f), glm::vec3(-0.5f, 0.0f, -0.75f)) );
     // m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 1.0f, 0.196f, 1.0f), glm::vec3(0.5f, 0.0f, -0.75f)) );
-    m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f)) );
+    // m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(0.0f, 0.0f, 0.0f)) );
     // m_WorldObjects.push_back( new Tile(glm::vec4(0.91f, 0.0f, 0.196f, 1.0f), glm::vec3(1.0f, 0.0f, 0.0f)) );
     // m_Player = new Cube( glm::vec3(0.0f, 2.0f, 0.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec4(0.0f, 0.0f, 1.0f, 1.0f) );
     m_Player = new Player();
-    m_Land = new Land( glm::vec3(0.0f, 0.0f, 0.0f) );
+    for (int i = 0; i < 5; i++) {
+        for (int x = 0; x < 5; x++) {
+            std::cout << i << " " << x << "\n";
+            m_WorldObjects.push_back(new Land( glm::vec3(i, 0.0f, x) ));
+        }
+    }
 }
 
 void World::Destroy() {
@@ -38,7 +43,6 @@ void World::Destroy() {
         delete *i;
     }
     delete m_Player;
-    delete m_Land;
     m_WorldObjects.clear(); 
 }
 
@@ -49,10 +53,9 @@ void World::Render() {
     else {
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     }
-    // for (auto obj = m_WorldObjects.cbegin(); obj != m_WorldObjects.cend(); ++obj) {
-    //     (*obj)->Render();
-    // }
-    m_Land->Render();
+    for (auto obj = m_WorldObjects.cbegin(); obj != m_WorldObjects.cend(); ++obj) {
+        (*obj)->Render();
+    }
 
     // m_Player->CheckCollision(m_WorldObjects);
     m_Player->Render();
@@ -65,7 +68,6 @@ bool World::HandleInput(KeyPressedEvent& e) {
     // ================== DEBUG ================== //
     if (key == GLFW_KEY_LEFT_CONTROL && !e.IsRepeat()) {
 		bool value = DefaultRenderer::GetWireframeValue();
-		std::cout << !value << "\n";
         DefaultRenderer::SetWireframeValue(!value);
 	}
 
