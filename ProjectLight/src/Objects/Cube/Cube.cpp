@@ -5,7 +5,6 @@
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
 #include "../../Events/Events.h"
-#include "../../../Utils/Utils.cpp"
 #include <vector>
 #include <iostream>
 

@@ -1,7 +1,7 @@
 #include <string>
 #include <iostream>
 #include <fstream>
-#include "../../src/Logs/Logs.h"
+#include "src/Logs/Logs.h"
 #include <glm/glm.hpp>
 #include <vector>
 

@@ -5,10 +5,11 @@
 #include <glm/ext/scalar_constants.hpp>
 #include <iostream>
 
+#include "src/Logs/Logs.h"
+
 #include "Renderer.h"
 #include "../OpenGL/VertexArray.h"
 #include "../Shaders/Shader.h"
-#include "../Logs/Logs.h"
 #include "../../World/WorldObject.h"
 
 bool DefaultRenderer::WireframeActive = false;

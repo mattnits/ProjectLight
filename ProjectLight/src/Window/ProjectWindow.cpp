@@ -2,8 +2,9 @@
 #include <GLFW/glfw3.h>
 #include <glm/ext/matrix_clip_space.hpp>
 
+#include "src/Logs/Logs.h"
+
 #include "ProjectWindow.h"
-#include "../Logs/Logs.h"
 #include "../OpenGL/VertexArray.h"
 #include "../Shaders/Shader.h"
 #include "../Events/Events.h"

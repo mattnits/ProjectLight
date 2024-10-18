@@ -66,7 +66,13 @@
         "xutility": "cpp",
         "array": "cpp",
         "charconv": "cpp",
-        "format": "cpp"
+        "format": "cpp",
+        "chrono": "cpp",
+        "filesystem": "cpp",
+        "forward_list": "cpp",
+        "map": "cpp",
+        "ratio": "cpp",
+        "xtree": "cpp"
     },
     "dotnet.defaultSolution": "ProjectLight.sln"
 }

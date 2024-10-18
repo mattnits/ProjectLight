@@ -5,10 +5,11 @@
 #include <glm/ext/scalar_constants.hpp>
 #include <iostream>
 
+#include "src/Logs/Logs.h"
+
 #include "ThirdPersonCamera.h"
 #include "../../OpenGL/VertexArray.h"
 #include "../../Shaders/Shader.h"
-#include "../../Logs/Logs.h"
 #include "../../../World/WorldObject.h"
 
 glm::mat4 ThirdPersonCamera::ProjectionMatrix = glm::mat4(1.0f);
