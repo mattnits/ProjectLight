@@ -1,3 +1,7 @@
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/ext/matrix_clip_space.hpp>
@@ -35,6 +39,9 @@ ProjectWindow::~ProjectWindow() {
         m_UI.release();
     }
     glfwDestroyWindow(m_Window);
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
     m_Window = nullptr;
     glfwTerminate();
 }
@@ -111,6 +118,13 @@ void ProjectWindow::Init(int height, int width, bool fullscreen) {
         }
     });
 
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO(); (void)io;
+    ImGui::StyleColorsDark();
+    ImGui_ImplGlfw_InitForOpenGL(m_Window, true);
+    ImGui_ImplOpenGL3_Init("#version 400");
+
     CreateWorldObjects();
 }
 
@@ -133,6 +147,17 @@ void ProjectWindow::Update() {
 
     World::Render();
     m_UI->Render();
+
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
+
+    ImGui::Begin("Test Window");
+    ImGui::Text("Hello World");
+    ImGui::End();
+
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
     glfwSwapBuffers(m_Window);
     glfwPollEvents();

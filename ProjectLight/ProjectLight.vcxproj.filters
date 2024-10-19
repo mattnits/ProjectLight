@@ -28,6 +28,13 @@
     <ClCompile Include="src\OpenGL\Texture.cpp" />
     <ClCompile Include="src\Objects\Entities\Player\Player.cpp" />
     <ClCompile Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.cpp" />
+    <ClCompile Include="external\iamgui\imgui.cpp" />
+    <ClCompile Include="external\iamgui\imgui_demo.cpp" />
+    <ClCompile Include="external\iamgui\imgui_draw.cpp" />
+    <ClCompile Include="external\iamgui\imgui_impl_glfw.cpp" />
+    <ClCompile Include="external\iamgui\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="external\iamgui\imgui_tables.cpp" />
+    <ClCompile Include="external\iamgui\imgui_widgets.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\freetype\include\freetype\config\ftconfig.h" />
@@ -153,6 +160,15 @@
     <ClInclude Include="src\Renderer\ThirdPersonCamera\ThirdPersonCamera.h" />
     <ClInclude Include="src\Events\ApplicationEvents.h" />
     <ClInclude Include="src\Events\KeyEvents.h" />
+    <ClInclude Include="external\iamgui\imconfig.h" />
+    <ClInclude Include="external\iamgui\imgui.h" />
+    <ClInclude Include="external\iamgui\imgui_impl_glfw.h" />
+    <ClInclude Include="external\iamgui\imgui_impl_opengl3.h" />
+    <ClInclude Include="external\iamgui\imgui_internal.h" />
+    <ClInclude Include="external\iamgui\imstb_rectpack.h" />
+    <ClInclude Include="external\iamgui\imstb_textedit.h" />
+    <ClInclude Include="external\iamgui\imstb_truetype.h" />
+    <ClInclude Include="external\iamgui\imgui_impl_opengl3_loader.h" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />
