@@ -46,7 +46,7 @@ void ProjectWindow::Init(int height, int width, bool fullscreen) {
 
     m_Window = glfwCreateWindow(m_WindowData.Height,  m_WindowData.Width, m_WindowData.Title.c_str(), NULL, NULL);
     glfwMakeContextCurrent(m_Window);
-    glfwSwapInterval(0); // Turns off VSync
+    glfwSwapInterval(0); // Turns off VSync (1 = on and 0 = off)
     int count;
     GLFWmonitor** monitors = glfwGetMonitors(&count);
     const GLFWvidmode* mode = glfwGetVideoMode(monitors[0]);
@@ -115,7 +115,7 @@ void ProjectWindow::Init(int height, int width, bool fullscreen) {
 }
 
 void ProjectWindow::CreateWorldObjects() {
-    glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f);
+    glm::mat4 ProjectionMatrix = glm::perspective(glm::radians(45.0f), (float)16/9, 0.1f, 100.0f); // TODO: Config
     ThirdPersonCamera::CreateRenderer(ProjectionMatrix);
     
     UserInput::Init(m_Window);
@@ -131,7 +131,7 @@ void ProjectWindow::Update() {
     DefaultRenderer::SetClearColour({ 0.0f, 0.0f, 0.0f, 1.0f });
     DefaultRenderer::Clear();
 
-    World::Render();
+    World::Render(m_Window);
     m_UI->Render();
 
     glfwSwapBuffers(m_Window);

@@ -22,8 +22,6 @@ class Entity {
         float m_Health;
         float m_MaxHealth;
         float m_MovementSpeed;
-        float m_MaxMovementSpeed;
-        float m_Acceleration;
         std::unique_ptr<CubeCollider> m_Collider;
 
         Shader* m_Shader;
