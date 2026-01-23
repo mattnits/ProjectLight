@@ -5,7 +5,6 @@ float Time::m_StartTime = 0.0f;
 float Time::m_LastFrameTime = 0.0f;
 float Time::m_DeltaTime = 0.0;
 float Time::m_ElapsedTime = 0.0;
-float Time::m_ElapsedUnscaledTime = 0.0;
 uint64_t Time::m_TimeFrame = 0.0;
 float Time::m_FrameRate = 0.0;
 
@@ -19,9 +18,9 @@ void Time::Update() {
 
     m_LastFrameTime = newTime;
     m_DeltaTime = delta;
-    m_ElapsedTime += delta;
-    m_ElapsedUnscaledTime = elapse * 0.001;
-    m_FrameRate = 1000 / (m_DeltaTime * 1000);
+    m_ElapsedTime = elapse;
+    m_FrameRate = 1 / m_DeltaTime;
+
 }
 
 float Time::GetDeltaTime()     { return m_DeltaTime; }

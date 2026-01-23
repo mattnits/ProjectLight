@@ -42,7 +42,7 @@ void World::Destroy() {
     m_WorldObjects.clear(); 
 }
 
-void World::Render() {
+void World::Render(GLFWwindow* window) {
     if (DefaultRenderer::GetWireframeValue()) {
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
@@ -55,12 +55,12 @@ void World::Render() {
     m_Land->Render();
 
     // m_Player->CheckCollision(m_WorldObjects);
-    m_Player->Render();
+    m_Player->Render(window);
 }
 
 bool World::HandleInput(KeyPressedEvent& e) {
     int key = e.GetKeyCode();
-    m_Player->CheckInput(key);
+    // m_Player->CheckInput(key);
     
     // ================== DEBUG ================== //
     if (key == GLFW_KEY_LEFT_CONTROL && !e.IsRepeat()) {

@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
+#include <GLFW/glfw3.h>
 
 class WorldObject;
 class DefaultTextureUI;
@@ -14,7 +15,7 @@ class World {
         static void Init();
         static void Destroy();
 
-        static void Render();
+        static void Render(GLFWwindow* window);
         static bool HandleInput(KeyPressedEvent& e);
     private:
         static std::vector<WorldObject*> m_WorldObjects;

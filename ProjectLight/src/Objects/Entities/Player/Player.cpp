@@ -7,6 +7,7 @@
 #include "../../../src/OpenGL/VertexArray.h"
 #include "../../../src/Shaders/Shader.h"
 #include "../../../src/Events/Events.h"
+#include "src/Time/Time.h";
 #include <vector>
 #include <iostream>
 #include <GLFW/glfw3.h>
@@ -14,9 +15,7 @@
 Player::Player() {
     m_Health = 10.0f;
     m_MaxHealth = 10.0f;
-    m_MovementSpeed = 0.5f;
-    m_MaxMovementSpeed = 0.2f;
-    m_Acceleration = 0.02f;
+    m_MovementSpeed = 5.f;
     m_Color = glm::vec4(0.0f, 0.0f, 1.0f, 1.0f);
     m_Collider.reset(new CubeCollider());
     SetVertexArray();
@@ -105,25 +104,20 @@ void Player::CheckCollision(std::vector<WorldObject*> objects) {
     m_Position.y += m_Collider->GetVelocity();
 }
 
-void Player::CheckInput(int key) {
-    switch (key) {
-        case GLFW_KEY_W:
-            m_Position.z -= m_MovementSpeed;
-            break;
-        case GLFW_KEY_A:
-            m_Position.x -= m_MovementSpeed;
-            break;
-        case GLFW_KEY_S:
-            m_Position.z += m_MovementSpeed; 
-            break;
-        case GLFW_KEY_D:
-            m_Position.x += m_MovementSpeed;
-            break;
-    }
+void Player::CheckInput(GLFWwindow* window) {
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+        m_Position.z -= m_MovementSpeed * Time::GetDeltaTime();
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+        m_Position.x -= m_MovementSpeed * Time::GetDeltaTime();
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+        m_Position.z += m_MovementSpeed * Time::GetDeltaTime();
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+        m_Position.x += m_MovementSpeed * Time::GetDeltaTime();
     PrintPosition();
 }
 
-void Player::Render() {
+void Player::Render(GLFWwindow* window) {
+    CheckInput(window);
     m_Shader->Bind();
     glm::mat4 mvp = ThirdPersonCamera::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);

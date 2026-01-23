@@ -106,7 +106,7 @@ void Shader::UploadUniformMat4(const std::string& name, const glm::mat4& matrix)
 std::string Shader::ReadShaderFile(std::string filePath) {
     std::string shaderCode;
     std::ifstream shaderFile;
-    // TODO: Can't use exact file path here
+    // TODO: Can't use exact file path here //
     const std::string pathToShaders = "C:/Users/Matthew/Desktop/Projects/ProjectLight/ProjectLight/src/Shaders/" + filePath;
     // ensure ifstream objects can throw exceptions:
     shaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
@@ -124,7 +124,7 @@ std::string Shader::ReadShaderFile(std::string filePath) {
     }
     catch (std::ifstream::failure e)
     {
-        std::cout << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ" << std::endl;
+        std::cout << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ::FILEPATH = " << pathToShaders << std::endl;
         return "";
     }
     return shaderCode;

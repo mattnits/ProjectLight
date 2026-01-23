@@ -19,7 +19,6 @@ class Time {
         static float m_LastFrameTime;
         static float m_DeltaTime;
         static float m_ElapsedTime;
-        static float m_ElapsedUnscaledTime;
         static uint64_t m_TimeFrame;
         static float m_FrameRate;
 };

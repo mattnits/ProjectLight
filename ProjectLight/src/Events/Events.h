@@ -15,9 +15,9 @@ enum class EventType {
 enum EventCategory {
     None = 0,
     EventCategoryApplication    = BIT(0), //0
-    EventCategoryInput          = BIT(1), //2
-    EventCategoryKeyboard       = BIT(2), //4
-    EventCategoryMouse          = BIT(3), //6
+    EventCategoryInput          = BIT(1), //1
+    EventCategoryKeyboard       = BIT(2), //2
+    EventCategoryMouse          = BIT(3), //4
     EventCategoryMouseButton    = BIT(4)  //8
 };
 
