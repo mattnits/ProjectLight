@@ -18,7 +18,7 @@ App::App() : runningTime(0.f) {
     Logs::CreateLog("Engine starting...", Warning);
     // intervalTime = 1.0 / 300; // The 300 is the max frames. See .h file for more (NOT USED)
 
-    m_Screen->Init(1920, 1080, false); // TODO: This will be changes when config files are made
+    m_Screen->init(1920, 1080, false); // TODO: This will be changes when config files are made
 }
 
 App::~App() {
@@ -44,7 +44,7 @@ void App::Update() {
     // Update time for all other classes (Ex. Events, audio, render, etc)
     // Maybe pass event to every update and then have a poll function in event that takes a component to check whether there is an event for that component
     if (m_isGameRunning) {
-        m_Screen->Update();
+        m_Screen->update();
     }
 }
 

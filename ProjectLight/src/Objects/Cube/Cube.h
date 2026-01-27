@@ -8,14 +8,13 @@ class Cube : public WorldObject {
         Cube(glm::vec3 position, glm::vec3 size, glm::vec4 color);
         ~Cube();
 
-        void Render();
-        void CheckCollision(std::vector<WorldObject*> objects);
-        void CheckInput();
+        void render(glm::mat4 mvp);
+        void checkCollision(std::vector<WorldObject*> objects);
         
-        glm::vec3 GetPosition() { return m_Position; }
+        glm::vec3 getPosition() { return m_Position; }
        
     private:
-        void SetVertexArray();
-        void SetShaders();
+        void setVertexArray();
+        void setShaders();
         std::unique_ptr<CubeCollider> collider;
 };

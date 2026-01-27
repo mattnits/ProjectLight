@@ -1,16 +1,15 @@
 #include <glad/glad.h>
 #include "Cube.h"
-#include "../../Renderer/Renderer.h"
-#include "../../Renderer/ThirdPersonCamera/ThirdPersonCamera.h"
-#include "../../OpenGL/VertexArray.h"
-#include "../../Shaders/Shader.h"
-#include "../../Events/Events.h"
+#include "src/Renderer/Renderer.h"
+#include "src/OpenGL/VertexArray.h"
+#include "src/Shaders/Shader.h"
+#include "src/Events/Events.h"
 #include <vector>
 #include <iostream>
 
 Cube::Cube(glm::vec3 position, glm::vec3 size, glm::vec4 color) {
-    SetVertexArray();
-    SetShaders();
+    setVertexArray();
+    setShaders();
     m_Color = color;
     m_Position = position;
     collider.reset(new CubeCollider());
@@ -20,7 +19,7 @@ Cube::~Cube() {
     delete m_Shader;
 }
 
-void Cube::SetVertexArray() {
+void Cube::setVertexArray() {
     float vertices[] = {
         -0.25f, 1.0f, 0.25f,   // 0
         -0.25f, 1.0f, -0.25f,  // 1
@@ -75,18 +74,18 @@ void Cube::SetVertexArray() {
     glBindVertexArray(0);
 }
 
-void Cube::SetShaders() {
+void Cube::setShaders() {
     m_Shader = new Shader("Cube/Cube.vert", "Cube/Cube.frag");
     m_Shader->Bind();
 }
 
-void Cube::CheckCollision(std::vector<WorldObject*> objects) {
+void Cube::checkCollision(std::vector<WorldObject*> objects) {
     collider->CheckCollision();
     for (auto obj = objects.cbegin(); obj != objects.cend(); ++obj) {
-        if ( (*obj)->GetPosition().x == m_Position.x && (*obj)->GetPosition().z == m_Position.z
-            && (*obj)->GetPosition().y < m_Position.y && (*obj)->GetPosition().y >= (m_Position.y + collider->GetVelocity()) ) {
+        if ( (*obj)->getPosition().x == m_Position.x && (*obj)->getPosition().z == m_Position.z
+            && (*obj)->getPosition().y < m_Position.y && (*obj)->getPosition().y >= (m_Position.y + collider->GetVelocity()) ) {
             collider->SetCollision(true);
-            m_Position.y == (*obj)->GetPosition().y;
+            m_Position.y == (*obj)->getPosition().y;
             break;
         } else if (collider->HasCollision()) {
             collider->SetCollision(false);  
@@ -96,18 +95,8 @@ void Cube::CheckCollision(std::vector<WorldObject*> objects) {
     m_Position.y += collider->GetVelocity();
 }
 
-void Cube::CheckInput() {
-    // if (!EventSystem::CurrentValue.Action || EventSystem::CurrentValue.Address != ADDRESS_PLAYER) return;
-
-    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_UP) { m_Position.z -= 1; }
-    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_DOWN) { m_Position.z += 1; }
-    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_LEFT) { m_Position.x -= 1; }
-    // if (EventSystem::CurrentValue.Action == ACTION_MOVE_RIGHT) { m_Position.x += 1; }
-}
-
-void Cube::Render() {
+void Cube::render(glm::mat4 mvp) {
     m_Shader->Bind();
-    glm::mat4 mvp = ThirdPersonCamera::GetModelViewMatrix();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec4("a_color", m_Color);
     m_Shader->UploadUniformVec3("a_transform", m_Position);

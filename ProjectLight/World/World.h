@@ -3,22 +3,24 @@
 #include <memory>
 #include <GLFW/glfw3.h>
 
-class WorldObject;
-class DefaultTextureUI;
-class Land;
-class Player;
-class Event;
+#include "src/Renderer/FirstPersonCamera/FirstPersonCamera.h"
+
+class OldPlayer;
 class KeyPressedEvent;
+class Cube;
+class Player;
 
 class World {
     public:
-        static void Init();
-        static void Destroy();
+        World();
+        ~World();
 
-        static void Render(GLFWwindow* window);
-        static bool HandleInput(KeyPressedEvent& e);
+        void render(GLFWwindow* window);
+        bool handleInput(KeyPressedEvent& e);
     private:
-        static std::vector<WorldObject*> m_WorldObjects;
-        static Player* m_Player;
-        static Land* m_Land;
+        // static std::vector<WorldObject*> m_WorldObjects;
+        // static Player* m_Player;
+        std::unique_ptr<Cube> m_Cube;
+        std::unique_ptr<Player> m_Player;
+        FirstPersonCamera m_Camera;
 };

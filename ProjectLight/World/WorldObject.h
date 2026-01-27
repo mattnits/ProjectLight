@@ -7,12 +7,12 @@
 class WorldObject {
     public:
         Shader GetShader() { return *m_Shader; }
-        void virtual Render() {}
-        void virtual SetVertexArray() {}
-        void virtual SetShaders() {}
-        void virtual CheckCollision(std::vector<WorldObject*>) {}
-        void virtual CheckInput() {}
-        glm::vec3 virtual GetPosition() { return m_Position;  }
+        void virtual render() {}
+        void virtual setVertexArray() {}
+        void virtual setShaders() {}
+        void virtual checkCollision(std::vector<WorldObject*>) {}
+        void virtual checkInput() {}
+        glm::vec3 virtual getPosition() { return m_Position;  }
 
     protected:
         Shader* m_Shader;

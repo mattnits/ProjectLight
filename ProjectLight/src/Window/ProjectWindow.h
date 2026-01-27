@@ -16,20 +16,21 @@ class ProjectWindow {
     public:
         ProjectWindow();
         ~ProjectWindow();
-        void Init(int height, int width, bool fullscreen = false);
-        void Update();
-        void GoFullscreen();
-        void OnEvent(Event& e);
+        void init(int height, int width, bool fullscreen = false);
+        void update();
+        void goFullscreen();
+        void onEvent(Event& e);
 
-        inline virtual void* GetWindow() const { return m_Window; }
+        inline virtual void* getWindow() const { return m_Window; }
     private:
-        void CreateWorldObjects();
-        bool OnWindowClose(WindowCloseEvent& e);
-        bool OnWindowResize(WindowResizeEvent& e);
-        bool OnHandleKeypress(KeyPressedEvent& e);
+        void createWorldObjects();
+        bool onWindowClose(WindowCloseEvent& e);
+        bool onWindowResize(WindowResizeEvent& e);
+        bool onHandleKeypress(KeyPressedEvent& e);
 
         GLFWwindow* m_Window;
         std::unique_ptr<UI> m_UI;
+        std::unique_ptr<World> m_World;
 
         struct WindowData {
             std::string Title;

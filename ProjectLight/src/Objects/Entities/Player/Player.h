@@ -1,15 +1,20 @@
 #pragma once
-#include "../Entity.h"
 #include <GLFW/glfw3.h>
+
+#include "../Entity.h"
+
 
 class Player : public Entity {
     public:
         Player();
         ~Player();
 
-        void Render(GLFWwindow* window);
-        void SetVertexArray();
-        void SetShaders();
-        void CheckCollision(std::vector<WorldObject*>);
-        void CheckInput(GLFWwindow* window);
+        void render(GLFWwindow* window);
+        void setVertexArray();
+        void setShaders();
+        void checkCollision(std::vector<WorldObject*>);
+        glm::vec3 getPosition() { return m_Position; }
+
+    private:
+        void checkInput(GLFWwindow* window);
 };
