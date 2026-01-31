@@ -16,6 +16,8 @@ public:
 	void UploadUniformVec4(const std::string& name, const glm::vec4& vec);
 	void UploadUniformMat4(const std::string& name, const glm::mat4& matrix);
 
+	uint32_t getRendererID() const { return m_RendererID; }
+
 private:
 	uint32_t m_RendererID;
 

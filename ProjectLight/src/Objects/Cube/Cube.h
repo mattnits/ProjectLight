@@ -5,11 +5,12 @@
 
 class Cube : public WorldObject {
     public:
-        Cube(glm::vec3 position, glm::vec3 size, glm::vec4 color);
+        Cube(int item, glm::vec3 position, int topItem = -1);
         ~Cube();
 
         void render(glm::mat4 mvp);
         void checkCollision(std::vector<WorldObject*> objects);
+        glm::vec4 getTextureItemCoords();
         
         glm::vec3 getPosition() { return m_Position; }
        

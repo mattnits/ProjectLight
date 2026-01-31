@@ -5,7 +5,7 @@
 Player::Player() {
     m_Health = 100.0f;
     m_MaxHealth = 100.0f;
-    m_MovementSpeed = 1.0f;
+    m_MovementSpeed = 3.0f;
     m_Position = glm::vec3(0.0f, 0.0f, 0.0f);
     m_Color = glm::vec4(0.0f, 0.5f, 1.0f, 1.0f);
     m_Moving = false;

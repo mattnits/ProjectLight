@@ -3,6 +3,7 @@
 #include "../src/Shaders/Shader.h"
 #include <memory>
 #include <vector>
+#include "src/OpenGL/Texture.h"
 
 class WorldObject {
     public:
@@ -16,11 +17,13 @@ class WorldObject {
 
     protected:
         Shader* m_Shader;
+        std::unique_ptr<Texture> m_Texture;
+        std::unique_ptr<Texture> m_TopTexture;
         std::shared_ptr<VertexArray> m_VertexArray;
         glm::vec3 m_Position;
-        glm::vec3 m_Size;
         float m_SizeRatio;
-        glm::vec4 m_Color;
         int m_NumIndices;
         unsigned int m_VAO, m_VBO, m_EBO;
+        int m_itemId;
+        int m_topItemId;
 };

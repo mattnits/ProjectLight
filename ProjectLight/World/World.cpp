@@ -8,10 +8,11 @@
 #include "src/Renderer/Renderer.h"
 #include "src/Events/KeyEvents.h"
 #include "src/Objects/Entities/Player/Player.h"
+#include "src/Objects/TextureAtlas.h"
 
 World::World() {
     m_Camera = FirstPersonCamera();
-    m_Cube.reset(new Cube({0.0f, 0.0f, -3.0f}, {1.0f, 1.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}));
+    m_Cube.reset(new Cube(DIRT, {0.0f, 0.0f, -3.0f}));
     m_Player.reset(new Player());
 }
 

@@ -30,7 +30,7 @@ class FirstPersonCamera {
         glm::mat4 m_modelMatrix;
         glm::vec3 m_cameraPosition;
         glm::vec3 m_cameraOrientation;
-        float sensitivity = 5.0f;
+        float sensitivity = 8.0f;
 
         double m_lastX, m_lastY;
         bool m_firstMouse;

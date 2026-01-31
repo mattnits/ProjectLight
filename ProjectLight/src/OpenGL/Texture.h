@@ -6,6 +6,8 @@ class Texture {
         Texture(std::string texturePath);
 
         unsigned int getTexture() { return texture; }
+        void bind(bool culling = true);
+        void unbind();
 
         int getHeight() const { return m_Height; }
         int getWidth() const { return m_Width; }

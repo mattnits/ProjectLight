@@ -107,6 +107,7 @@ std::string Shader::ReadShaderFile(std::string filePath) {
     std::string shaderCode;
     std::ifstream shaderFile;
     // TODO: Can't use exact file path here //
+    //fs::current_path().generic_string()
     const std::string pathToShaders = "C:/Users/Matthew/Desktop/Projects/ProjectLight/ProjectLight/src/Shaders/" + filePath;
     // ensure ifstream objects can throw exceptions:
     shaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
