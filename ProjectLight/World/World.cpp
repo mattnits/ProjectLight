@@ -28,8 +28,8 @@ void World::render(GLFWwindow* window) {
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     }
 
-    m_Player->render(window);
     m_Camera.checkCameraMovement(window);
+    m_Player->render(window, m_Camera.getCameraOrientation());
     m_Camera.updateCamera(m_Player->getPosition());
     m_Cube->render(m_Camera.getModelViewMatrix());
 }

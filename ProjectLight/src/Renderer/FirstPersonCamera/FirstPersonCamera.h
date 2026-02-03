@@ -23,6 +23,7 @@ class FirstPersonCamera {
         void updateCamera(glm::vec3 coords);
         void checkCameraMovement(GLFWwindow *m_Window);
         glm::mat4 getModelViewMatrix();
+        glm::vec3 getCameraOrientation() { return m_cameraOrientation; }
 
     protected:
         glm::mat4 m_projectionMatrix;
