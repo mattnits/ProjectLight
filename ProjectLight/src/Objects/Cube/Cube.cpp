@@ -8,12 +8,11 @@
 #include <vector>
 #include <iostream>
 
-Cube::Cube(int item, glm::vec3 position, int topItem) {
+Cube::Cube(BlockDef item, glm::vec3 position) {
+    m_itemFaces = item;
+    m_Position = position;
     setVertexArray();
     setShaders();
-    m_itemId = item;
-    m_topItemId = topItem;
-    m_Position = position;
     m_Texture.reset(new Texture("Terrain.png"));
     collider.reset(new CubeCollider());
 }
@@ -23,57 +22,65 @@ Cube::~Cube() {
     m_Texture.release();
 }
 
-glm::vec4 Cube::getTextureItemCoords() {
-    // Assuming each texture item is 16x16 pixels in a 256x256 texture atlas
-    const int itemSize = 16;
-    const int atlasSize = 1024;
+glm::vec4 Cube::getTextureItemCoords(TileCoord tile) {
+    const int tilePx  = 16;
+    const int atlasPx = 1024;
 
-    int itemsPerRow = atlasSize / itemSize;
+    const float du = tilePx / float(atlasPx);
+    const float dv = tilePx / float(atlasPx);
 
-    int xIndex = m_itemId % itemsPerRow;
-    int yIndex = m_itemId / itemsPerRow;
+    float u0 = tile.x * du;
 
-    float u = static_cast<float>(xIndex * itemSize) / atlasSize;
-    float v = 1 - static_cast<float>(yIndex * itemSize) / atlasSize;
+    // Flip: convert "top-based y" into OpenGL bottom-based UVs
+    float v1 = 1.0f - tile.y * dv;      // top edge of tile in UV
+    float v0 = v1 - dv;                 // bottom edge of tile in UV
 
-    return glm::vec4(u, v, u + static_cast<float>(itemSize) / atlasSize, v - static_cast<float>(itemSize) / atlasSize);
+    float u1 = u0 + du;
+
+    return glm::vec4(u0, v0, u1, v1);   // (u0,v0) bottom-left, (u1,v1) top-right
 }
 
 void Cube::setVertexArray() {
     // 24 vertices (4 per face * 6 faces), each with position (x, y, z) and tex coords (u, v)
-    glm::vec4 texCoords = getTextureItemCoords();
-    std::cout << "Texture Coords for item " << m_itemId << ": " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << std::endl;
+    glm::vec4 topCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Top)]);
+    glm::vec4 frontCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Front)]);
+    glm::vec4 rightCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Right)]);
+    glm::vec4 backCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Back)]);
+    glm::vec4 leftCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Left)]);
+    glm::vec4 bottomCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Bottom)]);
+
+    // std::cout << "Texture Coords for item " << m_itemId << ": " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << std::endl;
     float vertices[] = {
         // Front face
-        0.0f, 0.0f, 1.0f,  texCoords.x, texCoords.y, // 0
-        1.0f, 0.0f, 1.0f,  texCoords.z, texCoords.y, // 1
-        1.0f, 1.0f, 1.0f,  texCoords.z, texCoords.w, // 2
-        0.0f, 1.0f, 1.0f,  texCoords.x, texCoords.w, // 3
+        0.0f, 0.0f, 1.0f,  frontCoords.x, frontCoords.y, // 0
+        1.0f, 0.0f, 1.0f,  frontCoords.z, frontCoords.y, // 1
+        1.0f, 1.0f, 1.0f,  frontCoords.z, frontCoords.w, // 2
+        0.0f, 1.0f, 1.0f,  frontCoords.x, frontCoords.w, // 3
         // Back face
-        1.0f, 0.0f, 0.0f,  texCoords.x, texCoords.y, // 4
-        0.0f, 0.0f, 0.0f,  texCoords.z, texCoords.y, // 5
-        0.0f, 1.0f, 0.0f,  texCoords.z, texCoords.w, // 6
-        1.0f, 1.0f, 0.0f,  texCoords.z, texCoords.w, // 7
+        1.0f, 0.0f, 0.0f,  backCoords.x, backCoords.y, // 4
+        0.0f, 0.0f, 0.0f,  backCoords.z, backCoords.y, // 5
+        0.0f, 1.0f, 0.0f,  backCoords.z, backCoords.w, // 6
+        1.0f, 1.0f, 0.0f,  backCoords.z, backCoords.w, // 7
         // Left face
-        0.0f, 0.0f, 0.0f,  texCoords.x, texCoords.y , // 8
-        0.0f, 0.0f, 1.0f,  texCoords.z, texCoords.y , // 9
-        0.0f, 1.0f, 1.0f,  texCoords.z, texCoords.w, // 10
-        0.0f, 1.0f, 0.0f,  texCoords.x, texCoords.w, // 11
+        0.0f, 0.0f, 0.0f,  leftCoords.x, leftCoords.y , // 8
+        0.0f, 0.0f, 1.0f,  leftCoords.z, leftCoords.y , // 9
+        0.0f, 1.0f, 1.0f,  leftCoords.z, leftCoords.w, // 10
+        0.0f, 1.0f, 0.0f,  leftCoords.x, leftCoords.w, // 11
         // Right face
-        1.0f, 0.0f, 1.0f,  texCoords.x, texCoords.y, // 12
-        1.0f, 0.0f, 0.0f,  texCoords.z, texCoords.y, // 13
-        1.0f, 1.0f, 0.0f,  texCoords.z, texCoords.w, // 14
-        1.0f, 1.0f, 1.0f,  texCoords.x, texCoords.w, // 15
+        1.0f, 0.0f, 1.0f,  rightCoords.x, rightCoords.y, // 12
+        1.0f, 0.0f, 0.0f,  rightCoords.z, rightCoords.y, // 13
+        1.0f, 1.0f, 0.0f,  rightCoords.z, rightCoords.w, // 14
+        1.0f, 1.0f, 1.0f,  rightCoords.x, rightCoords.w, // 15
         // Top face
-        0.0f, 1.0f, 1.0f,  texCoords.x, texCoords.y, // 16
-        1.0f, 1.0f, 1.0f,  texCoords.z, texCoords.y, // 17
-        1.0f, 1.0f, 0.0f,  texCoords.z, texCoords.w, // 18
-        0.0f, 1.0f, 0.0f,  texCoords.x, texCoords.w, // 19
+        0.0f, 1.0f, 1.0f,  topCoords.x, topCoords.y, // 16
+        1.0f, 1.0f, 1.0f,  topCoords.z, topCoords.y, // 17
+        1.0f, 1.0f, 0.0f,  topCoords.z, topCoords.w, // 18
+        0.0f, 1.0f, 0.0f,  topCoords.x, topCoords.w, // 19
         // Bottom face
-        0.0f, 0.0f, 0.0f,  texCoords.x, texCoords.y, // 20
-        1.0f, 0.0f, 0.0f,  texCoords.z, texCoords.y, // 21
-        1.0f, 0.0f, 1.0f,  texCoords.z, texCoords.w, // 22
-        0.0f, 0.0f, 1.0f,  texCoords.x, texCoords.w,  // 23
+        0.0f, 0.0f, 0.0f,  bottomCoords.x, bottomCoords.y, // 20
+        1.0f, 0.0f, 0.0f,  bottomCoords.z, bottomCoords.y, // 21
+        1.0f, 0.0f, 1.0f,  bottomCoords.z, bottomCoords.w, // 22
+        0.0f, 0.0f, 1.0f,  bottomCoords.x, bottomCoords.w,  // 23
     };
 
     std::vector<unsigned int> indices = {

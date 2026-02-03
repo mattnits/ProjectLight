@@ -12,7 +12,7 @@
 
 World::World() {
     m_Camera = FirstPersonCamera();
-    m_Cube.reset(new Cube(DIRT, {0.0f, 0.0f, -3.0f}));
+    m_Cube.reset(new Cube(getBlockDef(BlockId::Dirt), {0.0f, 0.0f, -3.0f}));
     m_Player.reset(new Player());
 }
 

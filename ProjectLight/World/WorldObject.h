@@ -4,6 +4,7 @@
 #include <memory>
 #include <vector>
 #include "src/OpenGL/Texture.h"
+#include "src/Objects/TextureAtlas.h"
 
 class WorldObject {
     public:
@@ -24,6 +25,5 @@ class WorldObject {
         float m_SizeRatio;
         int m_NumIndices;
         unsigned int m_VAO, m_VBO, m_EBO;
-        int m_itemId;
-        int m_topItemId;
+        BlockDef m_itemFaces;
 };
