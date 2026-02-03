@@ -60,7 +60,7 @@ void Cube::setVertexArray() {
         1.0f, 0.0f, 0.0f,  backCoords.x, backCoords.y, // 4
         0.0f, 0.0f, 0.0f,  backCoords.z, backCoords.y, // 5
         0.0f, 1.0f, 0.0f,  backCoords.z, backCoords.w, // 6
-        1.0f, 1.0f, 0.0f,  backCoords.z, backCoords.w, // 7
+        1.0f, 1.0f, 0.0f,  backCoords.x, backCoords.w, // 7
         // Left face
         0.0f, 0.0f, 0.0f,  leftCoords.x, leftCoords.y , // 8
         0.0f, 0.0f, 1.0f,  leftCoords.z, leftCoords.y , // 9
