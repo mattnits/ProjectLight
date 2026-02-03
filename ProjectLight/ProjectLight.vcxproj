@@ -276,6 +276,7 @@
     <ClInclude Include="UI\Menus\MainMenu\MainMenu.h" />
     <ClInclude Include="UI\Text\Text.h" />
     <ClInclude Include="UI\UI.h" />
+    <ClInclude Include="utils.h" />
     <ClInclude Include="World\WorldObject.h" />
     <ClInclude Include="World\World.h" />
     <ClInclude Include="World\WorldReader\WorldReader.h" />

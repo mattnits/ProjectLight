@@ -3,6 +3,7 @@
 #include <glad/glad.h>
 #include <filesystem>
 #include "Texture.h"
+#include "utils.h"
 
 namespace fs = std::filesystem;
 
@@ -21,7 +22,7 @@ Texture::Texture(std::string texturePath) : m_Height(0), m_Width(0) {
     int nrChannels;
     stbi_set_flip_vertically_on_load(true);
     // std::string path = fs::current_path().generic_string() + "/Textures/" + texturePath.c_str();
-    std::string path = "C:/Users/Matthew/Desktop/Projects/ProjectLight/ProjectLight/Textures/" + texturePath;
+    std::string path = PROJECT_PATH + "/Textures/" + texturePath;
     std::cout << "Loading texture from: " << path << std::endl;
     unsigned char* data = stbi_load(path.c_str(), &m_Width, &m_Height, &nrChannels, 0);
     if (data) {
