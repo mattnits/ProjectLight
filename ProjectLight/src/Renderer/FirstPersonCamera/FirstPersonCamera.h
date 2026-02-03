@@ -3,30 +3,36 @@
 
 class Shader;
 class WorldObject;
+class GLFWwindow;
+
+enum RotationAxis {
+    X_AXIS,
+    Y_AXIS,
+    Z_AXIS
+};
+
+const float MAX_CAMERA_ROTATION_RADIANS = 6.28319f; // 360 degrees in radians
+const glm::vec3 UP_VECTOR = glm::vec3(0.0f, 1.0f, 0.0f);
 
 class FirstPersonCamera {
     public:
         FirstPersonCamera();
         ~FirstPersonCamera();
-        void DestroyRenderer();
-        void SetClearColour(const glm::vec4& color);
-		void Clear();
-        
-        // void SetCameraPosition(float x, float y, float z);
 
-        glm::mat4 GetModelViewMatrix();
-        float DegreesToRadians(float degrees);
-        float RadiansToDegrees(float radians);
+        void updateCamera(float x, float y, float z);
+        void updateCamera(glm::vec3 coords);
+        void checkCameraMovement(GLFWwindow *m_Window);
+        glm::mat4 getModelViewMatrix();
+        glm::vec3 getCameraOrientation() { return m_cameraOrientation; }
 
     protected:
-        glm::mat4 ProjectionMatrix;
-        glm::mat4 ViewMatrix;
-        glm::mat4 ModelMatrix;
-        glm::vec3 CameraPosition;
-        float CameraRotation;
-        int m_CameraAcceleration;
+        glm::mat4 m_projectionMatrix;
+        glm::mat4 m_viewMatrix;
+        glm::mat4 m_modelMatrix;
+        glm::vec3 m_cameraPosition;
+        glm::vec3 m_cameraOrientation;
+        float sensitivity = 8.0f;
 
-        void UpdateCameraRotation(float radians);
-        void UpdateCamera(float x, float y, float z, float rotation, glm::vec3 rotationAxis = glm::vec3(1, 0, 0));
-
+        double m_lastX, m_lastY;
+        bool m_firstMouse;
 };

@@ -5,7 +5,7 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <fstream>
 #include <sstream>
-
+#include "utils.h"
 
 Shader::Shader(std::string vertexSrc, std::string fragmentSrc) {
     std::string vertexShaderCode = ReadShaderFile(vertexSrc);
@@ -107,7 +107,8 @@ std::string Shader::ReadShaderFile(std::string filePath) {
     std::string shaderCode;
     std::ifstream shaderFile;
     // TODO: Can't use exact file path here //
-    const std::string pathToShaders = "C:/Users/Matthew/Desktop/Projects/ProjectLight/ProjectLight/src/Shaders/" + filePath;
+    //fs::current_path().generic_string()
+    const std::string pathToShaders = PROJECT_PATH + "/src/Shaders/" + filePath;
     // ensure ifstream objects can throw exceptions:
     shaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
     try
