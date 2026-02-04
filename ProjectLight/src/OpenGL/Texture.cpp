@@ -52,6 +52,7 @@ void Texture::bind(bool culling) {
     if (culling) {
         glEnable(GL_CULL_FACE);
         glCullFace(GL_BACK);
+        glFrontFace(GL_CCW); // assumes counter-clockwise winding is front
     }
 }
 void Texture::unbind() { 

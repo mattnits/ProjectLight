@@ -6,7 +6,7 @@
 
 class Cube : public WorldObject {
     public:
-        Cube(BlockDef item, glm::vec3 position);
+        Cube(BlockDef item, glm::vec3 position, std::vector<Texture>& textures);
         ~Cube();
 
         void render(glm::mat4 mvp);

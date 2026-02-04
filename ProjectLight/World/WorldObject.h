@@ -18,12 +18,11 @@ class WorldObject {
 
     protected:
         Shader* m_Shader;
-        std::unique_ptr<Texture> m_Texture;
-        std::unique_ptr<Texture> m_TopTexture;
         std::shared_ptr<VertexArray> m_VertexArray;
         glm::vec3 m_Position;
         float m_SizeRatio;
         int m_NumIndices;
         unsigned int m_VAO, m_VBO, m_EBO;
         BlockDef m_itemFaces;
+        std::vector<Texture> m_Textures;
 };

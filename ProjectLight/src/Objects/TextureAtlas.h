@@ -1,8 +1,8 @@
 #pragma once
 
 enum class Face : uint8_t { Front, Back, Left, Right, Top, Bottom };
-enum class FaceId : uint16_t { Dirt, DirtGrass, Grass, Stone};
-enum class BlockId : uint16_t { Grass, Dirt, Stone};
+enum class FaceId : uint16_t { Dirt, DirtGrass, Grass, Stone };
+enum class BlockId : uint16_t { Grass, Dirt, Stone };
 
 struct TileCoord { uint16_t x, y; }; // tile indices, not UVs
 
