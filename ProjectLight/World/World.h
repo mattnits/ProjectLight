@@ -9,6 +9,8 @@ class OldPlayer;
 class KeyPressedEvent;
 class Cube;
 class Player;
+class Chunk;
+class Texture;
 
 class World {
     public:
@@ -18,9 +20,9 @@ class World {
         void render(GLFWwindow* window);
         bool handleInput(KeyPressedEvent& e);
     private:
-        // static std::vector<WorldObject*> m_WorldObjects;
-        // static Player* m_Player;
-        std::unique_ptr<Cube> m_Cube;
+        //std::unique_ptr<Cube> m_Cube;
         std::unique_ptr<Player> m_Player;
+        std::vector<Chunk> m_Chunks;
         FirstPersonCamera m_Camera;
+        std::vector<Texture> m_Textures;
 };

@@ -1,25 +1,27 @@
 #include <glad/glad.h>
+#include <vector>
+#include <iostream>
 #include "Cube.h"
 #include "src/Renderer/Renderer.h"
 #include "src/OpenGL/VertexArray.h"
 #include "src/Shaders/Shader.h"
 #include "src/Events/Events.h"
 #include "src/Objects/TextureAtlas.h"
-#include <vector>
-#include <iostream>
 
-Cube::Cube(BlockDef item, glm::vec3 position) {
+Cube::Cube(BlockDef item, glm::vec3 position, std::vector<Texture>& textures) {
     m_itemFaces = item;
     m_Position = position;
+    m_Textures = textures;
     setVertexArray();
     setShaders();
-    m_Texture.reset(new Texture("Terrain.png"));
     collider.reset(new CubeCollider());
 }
 
 Cube::~Cube() {
+    if (m_VAO) glDeleteVertexArrays(1, &m_VAO);
+    if (m_VBO) glDeleteBuffers(1, &m_VBO);
+    if (m_EBO) glDeleteBuffers(1, &m_EBO);
     delete m_Shader;
-    m_Texture.release();
 }
 
 glm::vec4 Cube::getTextureItemCoords(TileCoord tile) {
@@ -49,7 +51,6 @@ void Cube::setVertexArray() {
     glm::vec4 leftCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Left)]);
     glm::vec4 bottomCoords = getTextureItemCoords(m_itemFaces.faceTile[static_cast<size_t>(Face::Bottom)]);
 
-    // std::cout << "Texture Coords for item " << m_itemId << ": " << texCoords.x << ", " << texCoords.y << ", " << texCoords.z << ", " << texCoords.w << std::endl;
     float vertices[] = {
         // Front face
         0.0f, 0.0f, 1.0f,  frontCoords.x, frontCoords.y, // 0
@@ -158,10 +159,10 @@ void Cube::checkCollision(std::vector<WorldObject*> objects) {
 
 void Cube::render(glm::mat4 mvp) {
     m_Shader->Bind();
-    m_Texture->bind();
+    m_Textures[0].bind();
     m_Shader->UploadUniformMat4("MVP", mvp);
     m_Shader->UploadUniformVec3("a_transform", m_Position);
     glBindVertexArray(m_VAO);
     glDrawElements(GL_TRIANGLES, m_NumIndices, GL_UNSIGNED_INT, 0);
-    m_Texture->unbind();
+    m_Textures[0].unbind();
 }
