@@ -16,7 +16,6 @@ class Cube : public WorldObject {
         glm::vec3 getPosition() { return m_Position; }
        
     private:
-        void setVertexArray();
         void setShaders();
         std::unique_ptr<CubeCollider> collider;
 };

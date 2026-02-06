@@ -137,6 +137,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\Objects\Chunk\Chunk.cpp" />
+    <ClCompile Include="src\Objects\CubeMesh\CubeMesh.cpp" />
     <ClCompile Include="src\Objects\Cube\Cube.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="src\Objects\Entities\OldPlayer\OldPlayer.cpp" />
@@ -253,6 +254,7 @@
     <ClInclude Include="src\Events\ApplicationEvents.h" />
     <ClInclude Include="src\Events\KeyEvents.h" />
     <ClInclude Include="src\Objects\Chunk\Chunk.h" />
+    <ClInclude Include="src\Objects\CubeMesh\CubeMesh.h" />
     <ClInclude Include="src\Objects\Cube\Cube.h" />
     <ClInclude Include="external\glad\include\glad\glad.h" />
     <ClInclude Include="src\Objects\Entities\Entity.h" />

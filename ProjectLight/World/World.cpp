@@ -10,10 +10,12 @@
 #include "src/Objects/Entities/Player/Player.h"
 #include "src/Objects/TextureAtlas.h"
 #include "src/Objects/Chunk/Chunk.h"
+#include "src/Objects/CubeMesh/CubeMesh.h"
 #include "src/OpenGL/Texture.h"
 
 World::World() {
     m_Camera = FirstPersonCamera();
+    CubeMesh::Init();
     // m_Cube.reset(new Cube(getBlockDef(BlockId::Dirt), {0.0f, 0.0f, -3.0f}));
     m_Player.reset(new Player());
     m_Textures.push_back(Texture("Terrain.png"));
@@ -23,7 +25,8 @@ World::World() {
 }
 
 World::~World() {
-
+    CubeMesh::Destroy();
+    
 }
 
 void World::render(GLFWwindow* window) {

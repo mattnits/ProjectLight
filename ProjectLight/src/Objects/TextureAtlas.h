@@ -2,7 +2,7 @@
 
 enum class Face : uint8_t { Front, Back, Left, Right, Top, Bottom };
 enum class FaceId : uint16_t { Dirt, DirtGrass, Grass, Stone };
-enum class BlockId : uint16_t { Grass, Dirt, Stone };
+enum class BlockId : uint16_t { Grass, Dirt, Stone, Air };
 
 struct TileCoord { uint16_t x, y; }; // tile indices, not UVs
 
@@ -17,8 +17,8 @@ constexpr BlockDef BLOCK_DEFS[] = {
         /*Back*/ {1, 0},
         /*Left */ {1, 0},
         /*Right */ {1, 0},
-        /*Top  */ {2, 0},
-        /*Bottom*/{0, 0},
+        /*Bottom  */ {0, 0},
+        /*Top*/{2, 0},
     }},
     // Dirt
     BlockDef{{
@@ -27,6 +27,9 @@ constexpr BlockDef BLOCK_DEFS[] = {
     // Stone
     BlockDef{{
         {3,0},{3,0},{3,0},{3,0},{3,0},{3,0}
+    }},
+    BlockDef{{
+        {4,0},{4,0},{4,0},{4,0},{4,0},{4,0}
     }},
 };
 

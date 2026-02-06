@@ -23,6 +23,8 @@
     <ClCompile Include="src\Objects\Entities\OldPlayer\OldPlayer.cpp" />
     <ClCompile Include="src\Objects\Entities\Player\Player.cpp" />
     <ClCompile Include="src\Renderer\FirstPersonCamera\FirstPersonCamera.cpp" />
+    <ClCompile Include="src\Objects\Chunk\Chunk.cpp" />
+    <ClCompile Include="src\Objects\CubeMesh\CubeMesh.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="external\freetype\include\freetype\config\ftconfig.h" />
@@ -145,6 +147,8 @@
     <ClInclude Include="src\Renderer\FirstPersonCamera\FirstPersonCamera.h" />
     <ClInclude Include="src\Objects\TextureAtlas.h" />
     <ClInclude Include="utils.h" />
+    <ClInclude Include="src\Objects\Chunk\Chunk.h" />
+    <ClInclude Include="src\Objects\CubeMesh\CubeMesh.h" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="UI\Text\Fonts\chintzy.ttf" />

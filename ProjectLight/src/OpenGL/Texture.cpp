@@ -50,9 +50,9 @@ Texture::Texture(std::string texturePath) : m_Height(0), m_Width(0) {
 void Texture::bind(bool culling) { 
     glBindTexture(GL_TEXTURE_2D, texture); 
     if (culling) {
-        glEnable(GL_CULL_FACE);
-        glCullFace(GL_BACK);
-        glFrontFace(GL_CCW); // assumes counter-clockwise winding is front
+        // glEnable(GL_CULL_FACE);
+        // glCullFace(GL_BACK);
+        // glFrontFace(GL_CCW); // assumes counter-clockwise winding is front
     }
 }
 void Texture::unbind() { 
