@@ -6,7 +6,7 @@
 Player::Player() {
     m_Health = 100.0f;
     m_MaxHealth = 100.0f;
-    m_MovementSpeed = 3.0f;
+    m_MovementSpeed = 6.0f;
     m_Position = glm::vec3(0.0f, 0.0f, 0.0f);
     m_Color = glm::vec4(0.0f, 0.5f, 1.0f, 1.0f);
     m_Moving = false;
@@ -35,9 +35,9 @@ void Player::checkCollision(std::vector<WorldObject*> objects) {
 
 void Player::checkInput(GLFWwindow* window, glm::vec3 cameraOrientation) {
     if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
-        m_Position.y += m_MovementSpeed * Time::GetDeltaTime();
+        m_Position.y += m_MovementSpeed * 5 * Time::GetDeltaTime();
     if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
-        m_Position.y -= m_MovementSpeed * Time::GetDeltaTime();
+        m_Position.y -= m_MovementSpeed * 5 * Time::GetDeltaTime();
 
     glm::vec3 forward = glm::normalize(cameraOrientation);
     forward.y = 0.0f;

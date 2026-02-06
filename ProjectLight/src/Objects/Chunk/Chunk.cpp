@@ -94,9 +94,10 @@ void Chunk::updateBlock(int x, int y, int z, BlockId newId) {
 
 void Chunk::addFace(std::vector<float>& vertices, std::vector<unsigned int>& indices,
                     int x, int y, int z, int face, unsigned int& indexOffset) {
+    int worldY = 0 - y;
     for (int i = 0; i < 4; ++i) {
         vertices.push_back(x + faceVertices[face][i][0]);
-        vertices.push_back(y + faceVertices[face][i][1]);
+        vertices.push_back(worldY + faceVertices[face][i][1]);
         vertices.push_back(z + faceVertices[face][i][2]);
         vertices.push_back(static_cast<float>(face));
         vertices.push_back(corners[i].x);
